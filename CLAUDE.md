@@ -340,4 +340,8 @@ photos. Three levels, one clock (`CLOCK`), a fit per level (`FITS`), the booth e
 - Open: the run kit is a guess (no photo of it on the site). The page is indexable and has a link-preview card
   (`play/card.png`, the title art from `/play?card=1`).
 
+- Push `main` on its own. On 2026-11-24 `git push origin game game:main` sent one commit to two branches at once and
+  Vercel built only the preview, so live stayed stale until `vercel promote <preview url> --yes` (run from the main
+  checkout, where `.vercel/` is linked). Check the live file after every push, not just the push output.
+
 ## Do not push without asking.
