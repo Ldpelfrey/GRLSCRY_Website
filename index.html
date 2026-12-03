@@ -85,18 +85,21 @@
       },
       {
         "@type": "MusicEvent",
-        "name": "GRLS CRY at Almost Famous",
-        "startDate": "2026-11-28",
+        "name": "GRLS CRY at New Year Recovery",
+        "startDate": "2027-01-02",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "performer": { "@id": "https://grlscry.com/#artist" },
+        "url": "https://thedropphx.com/events/new-year-recovery-01-02",
         "location": {
           "@type": "Place",
-          "name": "Almost Famous",
+          "name": "The Drop PHX",
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Scottsdale",
+            "streetAddress": "4700 N 12th St, Suite 111",
+            "addressLocality": "Phoenix",
             "addressRegion": "AZ",
+            "postalCode": "85014",
             "addressCountry": "US"
           }
         }
@@ -2010,7 +2013,7 @@
           </tr>
         </thead>
         <tbody id="c-events-tbody">
-          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Nov 28</td><td class="en">Almost Famous</td><td>Scottsdale, AZ</td><td>Opening Set</td><td><span class="tba">Booking Open</span></td></tr>
+          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Jan 2</td><td class="en">The Drop PHX</td><td>Phoenix, AZ</td><td>New Year Recovery · 21+</td><td><a href="https://thedropphx.com/events/new-year-recovery-01-02" class="da" target="_blank" rel="noopener">Tickets ↗</a></td></tr>
         </tbody>
       </table>
 
@@ -2140,7 +2143,7 @@
           <p class="t-body r d2" id="c-bio-1" style="margin-bottom:18px;">That’s where GRLSCRY comes from.</p>
           <p class="t-body r d3" id="c-bio-2" style="margin-bottom:18px;">DJ and producer building house that doesn’t ask for permission—it just takes the room. Dark, high-energy, made for 3 a.m. when the filters are off and people actually move.</p>
           <!-- v2 T3: one proof row in the display face. The set count is recounted from content.json events (status "past"). -->
-          <p class="ab-proof r d3"><span id="ab-sets">17 sets in 2026</span><span>Support for Flava D</span><span>Sold-out MogFest: Ascension</span></p>
+          <p class="ab-proof r d3"><span id="ab-sets">21 sets in 2026</span><span>Support for Flava D</span><span>Sold-out MogFest: Ascension</span></p>
           <!-- Hidden since v2 T2/T3; the loader still fills these ids. -->
           <p class="t-body r d3" id="c-bio-3" hidden>No chasing trends, no forced hype. Just clean, heavy sound that hits your chest and stays there. Raw emotion wrapped in tight rhythm. Tracks that don’t fade, sets that don’t apologize, a brand that shows up the same way every time: intentional, untouchable, a little dangerous.</p>
           <p class="t-body r d4" id="c-bio-4" hidden>Step in. Feel it. Get on the ride.</p>
@@ -2284,6 +2287,14 @@
             <col style="width:150px"><col><col style="width:200px">
           </colgroup>
           <tbody id="c-past-tbody">
+            <tr>
+              <td class="e-dot"><span class="e-status past" title="Played"></span></td>
+              <td class="ed">Nov 28</td>
+              <td class="en">Almost Famous</td>
+              <td>Scottsdale, AZ</td>
+              <td>Opening Set</td>
+              <td></td>
+            </tr>
             <tr>
               <td class="e-dot"><span class="e-status past" title="Played"></span></td>
               <td class="ed">Nov 21</td>
@@ -3832,9 +3843,12 @@
         /* Events — upcoming and played render into separate tables.
            A played set must never show "Booking Open". */
         if (c.events && c.events.length) {
-          /* v2 T3: About proof row. Event dates carry no year; every event in the list is taken as this year's. */
-          var setsPlayed = c.events.filter(function(ev) { return ev && ev.status === 'past'; }).length;
-          if (setsPlayed) setText('ab-sets', setsPlayed + ' sets in ' + new Date().getFullYear());
+          /* v2 T3: About proof row. Played sets are counted by the year each fell in (evYear), and the row names
+             whichever of this year and last has more, so early January still reads "22 sets in 2026". */
+          var cy = new Date().getFullYear(), perYear = {};
+          c.events.forEach(function(ev) { if (ev && ev.status === 'past') { var y = evYear(ev); perYear[y] = (perYear[y] || 0) + 1; } });
+          var setsYear = (perYear[cy - 1] || 0) > (perYear[cy] || 0) ? cy - 1 : cy;
+          if (perYear[setsYear]) setText('ab-sets', perYear[setsYear] + ' sets in ' + setsYear);
           var rowHtml = function(ev) {
             var status = ev.status || 'tbd';
             var isPast = status === 'past';
@@ -3950,17 +3964,32 @@
        occurrence that is at most 60 days gone: a show that ended in the last 60 days reads as played,
        and one up to about 10 months ahead ("Jan 9" listed in November) stays upcoming.
        A show turned past loses its ticket link and note, and leads the played list. */
+    /* Event dates carry no year: "Jan 2", or a run of days like "Dec 30–31" (a festival). evDate splits one
+       into month index, first day and last day (null for "TBA" or free text). evYear says which year it falls in:
+       an upcoming show its first occurrence at most 60 days gone (the autoPast rule below, so "Jan 2" listed in
+       December is next year's), a played show its latest occurrence not in the future (so in January the
+       November sets still read as last year's). Weekday, reel label, played row and the sets count all use it. */
+    function evDate(ev) {
+      var dm = String(ev && ev.date || '').trim().match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?$/);
+      var m = dm ? ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(dm[1].toLowerCase()) : -1;
+      return m < 0 ? null : { m: m, d: +dm[2], end: +(dm[3] || dm[2]) };
+    }
+    function evYear(ev) {
+      var t = evDate(ev), now = Date.now(), yy = new Date().getFullYear();
+      if (!t) return yy;
+      if (ev.status === 'past') return Date.UTC(yy, t.m, t.d) > now ? yy - 1 : yy;
+      yy -= 1;
+      /* Arizona keeps UTC-7 all year, so noon there is 19:00 UTC; a run of days flips after its last day. */
+      while (Date.UTC(yy, t.m, t.end + 1, 19) < now - 60 * 864e5) yy++;
+      return yy;
+    }
+
     function autoPast(events) {
-      var MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
       var now = Date.now(), kept = [], moved = [];
       events.forEach(function(ev) {
-        var dm = ev && ev.status !== 'past' && String(ev.date || '').trim().match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})$/);
-        var m = dm ? MON.indexOf(dm[1].toLowerCase()) : -1;
-        if (m < 0) { kept.push(ev); return; }
-        /* Arizona keeps UTC-7 all year, so noon there is 19:00 UTC. */
-        var yy = new Date().getFullYear() - 1, flip = Date.UTC(yy, m, +dm[2] + 1, 19);
-        while (flip < now - 60 * 864e5) flip = Date.UTC(++yy, m, +dm[2] + 1, 19);
-        if (now < flip) { kept.push(ev); return; }
+        var t = ev && ev.status !== 'past' ? evDate(ev) : null;
+        if (!t) { kept.push(ev); return; }
+        if (now < Date.UTC(evYear(ev), t.m, t.end + 1, 19)) { kept.push(ev); return; }
         moved.push(Object.assign({}, ev, { status: 'past', link: '', link_text: '', note: '' }));
       });
       return moved.length ? moved.reverse().concat(kept) : events;
@@ -3980,11 +4009,12 @@
       var main = shown.filter(isTix)[0] || shown.filter(hasLink)[0];
       var hn = el('hero-next'), alt = el('hero-alt');
       if (hn) {
-        var MON = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+        /* A single day gets its weekday in the show's own year ("SAT JAN 2" in 2027, not 2026's Friday);
+           a run of days ("Dec 30–31") reads as written. */
         var dayOf = function(ev) {
-          var d = String(ev.date || '').trim(), dm = d.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})$/);
-          if (!dm || MON.indexOf(dm[1].toLowerCase()) < 0) return d;
-          return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(new Date().getFullYear(), MON.indexOf(dm[1].toLowerCase()), +dm[2]).getDay()] + ' ' + d;
+          var d = String(ev.date || '').trim(), t = evDate(ev);
+          if (!t || t.end !== t.d) return d;
+          return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(evYear(ev), t.m, t.d).getDay()] + ' ' + d;
         };
         var join = function(parts) { return parts.map(function(s) { return String(s || '').trim(); }).filter(Boolean).join(' · '); };
         /* textContent only: content.json never reaches innerHTML here. */
@@ -4040,7 +4070,7 @@
       var list = events.filter(function(ev) { return ev && ev.status !== 'past'; });
       if (!list.length) return;
       box.dataset.built = '1';
-      var year = String(new Date().getFullYear()), tall = window.matchMedia('(max-width: 768px)').matches ? 't' : 'w';
+      var tall = window.matchMedia('(max-width: 768px)').matches ? 't' : 'w';
       frame.innerHTML = list.map(function(ev, i) {
         var isUp = ev.status !== 'past', key = REEL_IMG[ev.date + '|' + ev.venue] || REEL_UP[i % REEL_UP.length];
         /* Upcoming shows link to tickets; a played show keeps its link too (e.g. Watch Set). */
@@ -4048,7 +4078,7 @@
         var fly = isUp ? safeAsset(ev.flyer) : '';
         return '<article class="rp' + (fly ? ' has-flyer' : '') + '">' +
           '<img class="rp-img" src="images/reel/' + key + '-' + tall + '.webp" alt="" ' + (i > 1 ? 'loading="lazy" ' : '') + 'decoding="async">' +
-          '<div class="rp-top"><p class="rp-tag"><b>' + esc(ev.date) + '</b>' + year + ' · ' + (isUp ? 'Upcoming' : 'Played') + '</p>' +
+          '<div class="rp-top"><p class="rp-tag"><b>' + esc(ev.date) + '</b>' + evYear(ev) + ' · ' + (isUp ? 'Upcoming' : 'Played') + '</p>' +
           '<span class="rp-n">' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + '</span></div>' +
           '<div class="rp-bot">' + (fly ? '<a class="rp-flyer" href="' + fly + '" target="_blank" rel="noopener"><img src="' + fly + '" alt="' + esc(ev.venue) + ' flyer, ' + esc(ev.date) + '" ' + (i > 0 ? 'loading="lazy" ' : '') + 'decoding="async"></a>' : '') +
           '<div>' + (ev.type ? '<p class="rp-eye">' + esc(ev.type) + '</p>' : '') +
@@ -4092,7 +4122,6 @@
     function renderPlayedStrip(events) {
       var box = el('played-strip');
       if (!box) return;
-      var year = String(new Date().getFullYear());
       /* the four newest played sets we have footage of, one per room (2026-11-23: was the newest three) */
       var seen = {};
       var list = events.filter(function(ev) {
@@ -4106,7 +4135,7 @@
         return '<article class="ps-card">' +
           '<div class="ps-img"><img src="images/reel/' + key + '-w.webp" width="1600" height="900" alt="' + esc(ev.venue) + ', ' + esc(ev.date) + '" loading="lazy" decoding="async"></div>' +
           '<h4 class="ps-v">' + esc(ev.venue) + '</h4>' +
-          '<p class="ps-m"><b>' + esc(ev.date) + ' ' + year + '</b>' + (ev.type ? ' · ' + esc(ev.type) : '') + '</p>' +
+          '<p class="ps-m"><b>' + esc(ev.date) + ' ' + evYear(ev) + '</b>' + (ev.type ? ' · ' + esc(ev.type) : '') + '</p>' +
           (link ? '<a class="ps-link" href="' + link + '" target="_blank" rel="noopener noreferrer">' + esc(ev.link_text || 'Watch Set') + ' ↗</a>' : '') +
           '</article>';
       }).join('');

@@ -267,9 +267,12 @@ the booking form and admin publishing will fail locally, which is expected.
 
 - Large image pushes need `git config http.postBuffer 524288000` (already set).
 - Stale `.git/index.lock` is common: `rm -f .git/index.lock` and retry.
-- **Upcoming now (2026-11-25): Almost Famous, Sat Nov 28, Scottsdale, opening set.** No set time, ticket link or street
-  address is on the site because none was confirmed; its JSON-LD `startDate` is the date only. When it is played: set
-  `past`, empty `c-events-tbody`, drop the MusicEvent.
+- **Upcoming now (2026-12-03): New Year Recovery, Sat Jan 2 2027, The Drop PHX** (Nite Shift + Vibrations; Luke:
+  "add now"). Tickets = the venue's event page; flyer `images/flyers/new-year-recovery-jan2.jpg` (from that page).
+  No set time on the site: Vibrations posts set times the weekend of Dec 5–6. Almost Famous Nov 28 is `past` (played).
+  Decadence Arizona (Quiet Quarters presented by Geek Bar, Dec 30–31, night not known) goes on only after its 12-03
+  4 PM AZ announcement, as date "Dec 30–31". When a show is played: set `past`, drop its row from `c-events-tbody`,
+  drop its MusicEvent, add a row to the static `c-past-tbody`.
 - **Links** also carries "Sun Run Club" (sunbar-run.vercel.app) after the Voyage Phoenix row, added 2026-11-25.
 - Event data is duplicated in three places: the JSON-LD block in `<head>`, the
   hardcoded Shows table, and `content.json`. Keep all three in sync. Never emit a
@@ -279,9 +282,11 @@ the booking form and admin publishing will fail locally, which is expected.
   and puts it first in Played. A year-less date means its first occurrence at most 60 days gone, so "Jan 9" listed
   in November stays upcoming. This only fixes what visitors see: still set `past` in `content.json` (admin) and drop
   the show from the JSON-LD and the hardcoded Shows table and tickets strip at the next deploy.
-  Known gap (older than autoPast): the hero weekday (`renderTix`), the reel label, the Played photo row and the
-  "N sets in YEAR" proof row all use the current year. A show in next year's January gets this year's weekday
-  ("FRI JAN 9" for a Saturday), and from Jan 1 last year's played shows read as the new year's ("19 sets in 2027").
+  Years (fixed 2026-12-03): `evDate`/`evYear` give each event its own year (upcoming = first occurrence at most
+  60 days gone; played = latest occurrence not in the future). The hero weekday, reel label, Played photo row and
+  the "N sets in YEAR" row use it, so "Jan 2" listed in December reads "SAT JAN 2 · 2027", and the proof row names
+  whichever of this year and last has more sets. A run of days ("Dec 30–31") is allowed: no weekday, and it
+  turns past at noon AZ the day after its last day. Test with fixed clocks before changing either function.
 - Audit tools: `python3 tools/audit_shoot.py <tag>` shoots the page (desk + phone) into `tools/audit-out/<tag>/`
   with metrics; `python3 tools/audit_static.py` checks the static files (JSON-LD, robots, links) and exits 0 when clean.
 - Crate player tracks live in two places: `content.json` `tracks` (what the admin panel edits; the page applies it

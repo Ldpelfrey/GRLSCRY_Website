@@ -351,11 +351,22 @@
   ],
   "events": [
     {
+      "date": "Jan 2",
+      "venue": "The Drop PHX",
+      "location": "Phoenix, AZ",
+      "type": "New Year Recovery · 21+",
+      "status": "live",
+      "full_venue": "The Drop PHX, 4700 N 12th St",
+      "flyer": "images/flyers/new-year-recovery-jan2.jpg",
+      "link": "https://thedropphx.com/events/new-year-recovery-01-02",
+      "link_text": "Tickets"
+    },
+    {
       "date": "Nov 28",
       "venue": "Almost Famous",
       "location": "Scottsdale, AZ",
       "type": "Opening Set",
-      "status": "live",
+      "status": "past",
       "full_venue": "Old Town Scottsdale"
     },
     {
