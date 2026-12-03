@@ -101,6 +101,12 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
   stays at its default). Eyebrow, pull-quote, `.h-ctx` and the scroll cue are gone; the tagline under the logo is Luke's
   line "High-Energy house, trance, UKG. Tempe | Scottsdale, AZ" (U+00A0 and U+2060 keep "Tempe | Scottsdale, AZ" on one line;
   keep them if you edit it).
+- **2026-12-03 gap fixes:** "Code GRLSCRY" shows beside Decadence ticket links (card + Shows row keep an event note next to
+  its link); JSON-LD events carry `image` + `offers`. "Request EPK" mailto became **Press Kit ↗** to the public Drive folder
+  (1w0p788W…, Photos + Videos only, owner hidden). Booking strip says "winter and spring". Jun 18 note dropped.
+  **Vercel Web Analytics** on (Hobby = free, 50k events/mo shared across the team, pauses instead of billing; page views
+  only, custom events need Pro). Enabled with `vercel project web-analytics grlscry-site`; the tag
+  `/_vercel/insights/script.js` is in index.html and play/index.html. It 404s on localhost (Vercel-only route): expected.
 - **Ticker** = only artists GRLS CRY has played with or shared a lineup with (Luke 2026-11-20), labelled "Shared the bill
   with". 105 names on 2026-12-03, each backed by a bill. Add a name only with a bill to back it. Sources:
   - Dec 30–31 Decadence Arizona, Quiet Quarters presented by Geek Bar: the Relentless lineup flyer
