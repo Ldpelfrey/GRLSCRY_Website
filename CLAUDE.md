@@ -102,11 +102,11 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
   line "High-Energy house, trance, UKG. Tempe | Scottsdale, AZ" (U+00A0 and U+2060 keep "Tempe | Scottsdale, AZ" on one line;
   keep them if you edit it).
 - **Ticker** = only artists GRLS CRY has played with or shared a lineup with (Luke 2026-11-20), labelled "Shared the bill
-  with". 104 names on 2026-12-03, each backed by a bill. Add a name only with a bill to back it. Sources:
+  with". 105 names on 2026-12-03, each backed by a bill. Add a name only with a bill to back it. Sources:
   - Dec 30–31 Decadence Arizona, Quiet Quarters presented by Geek Bar: the Relentless lineup flyer
-    (`images/flyers/decadence-quiet-quarters.jpg`), 24 new names added 2026-12-03 (Luke: "YES"). "WHO?" on that flyer
-    is left off: it may be a surprise slot, not a DJ. Arseniic, Moose, NProgress, Symbreon, Juan Moore, James V were
-    already on.
+    (`images/flyers/decadence-quiet-quarters.jpg`), 25 new names added 2026-12-03 (Luke: "YES"). "WHO?" is an artist
+    (Luke: "WHO? is an artist add them"), not a surprise slot. Arseniic, Moose, NProgress, Symbreon, Juan Moore, James V
+    were already on.
   - Mar 20 After12: the original flyer in Photos (2026-03-17, no barcode sticker): NPROGRESS headlines, then lineup
     A-Z incl. DEAD AGAIN… (printed with the dots), K888T, NUUZ; two slots are "????" on the flyer.
   - May 1 Ascension MogFest flyer (DeathBeat, Point.Zero, JMAU5, DrawFour).
@@ -131,8 +131,14 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
     generic weekly series with an empty lineup. IDK Jul 24 was a private afters: no public flyer (After12's IG has no
     posts between Jun 15 and Aug 27). The Drop Oct 31 flyer is GRLS CRY alone.
     Not Luke's bills, so not on the ticker: Enclave "Alchemy After Dark" Oct 3, Sunbar "Casa Lokera" Apr 4.
-  The loop runs at about 16.6 px/s. When the list changes, measure half of `#marquee`'s scrollWidth and set the v3 B
-  `animation-duration` to half / 16.6 (104 names = 8124 px = 489 s).
+  The loop runs at about 32 px/s (Luke 2026-12-03: "make it scroll faster but ADA compliant"; was 16.6). When the list
+  changes, measure half of `#marquee`'s scrollWidth and set the v3 B `animation-duration` to half / 32
+  (105 names = 8175 px = 255 s).
+  Accessibility (2026-12-03): WCAG 2.2.2 needs a pause for motion over 5 s, so `#sb-pause` (a real button, right end of
+  the strip) toggles `.status-bar.paused` and its aria-label, and remembers the choice in localStorage `gc-ticker-paused`.
+  Hover still pauses (CSS only; the old mouseenter/leave JS is gone because its inline style beat the paused class).
+  `prefers-reduced-motion` stops the strip outright (`animation: none`, button hidden): the global `.01ms` rule made an
+  infinite marquee jump every frame. The names stay `aria-hidden` (decorative); the button sits outside them.
   Since 2026-11-23 the label is pinned (`.sb-label`, outside `#marquee`), and the CMS loader rebuilds only the names. Don't
   put the label back in the track: it scrolls off and reads "…ILL WITH".
 - **Hero fixes 2026-11-23** (the "hero fixes" block after v3 B, from a blind A/B judge):

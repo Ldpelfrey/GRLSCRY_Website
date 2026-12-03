@@ -1825,7 +1825,7 @@
     /* Ticker: a readable proof line (artists GRLS CRY has shared a bill with). */
     .status-bar-inner span { font-size: 11px; letter-spacing: .12em; color: var(--gray-lt); }
     .status-bar-inner span b { color: var(--sage); font-weight: 500; }
-    .status-bar-inner { animation-duration: 489s; } /* 104 names (8124 px half-loop) at ~16.6 px/s, the 15-name loop's speed; rescale with the name list */
+    .status-bar-inner { animation-duration: 255s; } /* 105 names (8175 px half-loop) at ~32 px/s (Luke 2026-12-03: "faster"; was 16.6); rescale with the name list */
     /* Links: Electric Sanctuary as a full-width band, the list in two big columns. */
     #links .lk-grid { grid-template-columns: 1fr; }
     #links .lk-feat-img { aspect-ratio: 21/9; border: 0; }
@@ -1862,6 +1862,23 @@
     .sb-label { position: relative; z-index: 1; flex: none; align-self: stretch; display: flex; align-items: center;
       padding: 0 20px 0 var(--gutter); background: var(--black); box-shadow: 18px 0 14px -6px var(--black);
       font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--sage); white-space: nowrap; }
+    /* Pause control (WCAG 2.2.2, 2026-12-03): pinned right over the names like the label on the left; sage = things you press.
+       Two bars while moving, a play triangle once paused. Target is the bar's full 32 px height, at least 34 px wide. */
+    .sb-pause { position: absolute; top: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center;
+      padding: 0 var(--gutter) 0 14px; min-width: 44px; border: 0; margin: 0; background: var(--black);
+      box-shadow: -18px 0 14px -6px var(--black); color: var(--sage); cursor: pointer; }
+    .sb-pause:hover { color: #fff; }
+    .sb-pause:focus-visible { outline: 2px solid var(--sage); outline-offset: -4px; }
+    .sb-ico { display: block; width: 10px; height: 12px; box-sizing: border-box;
+      border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+    .status-bar.paused .sb-ico { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px;
+      border-color: transparent transparent transparent currentColor; }
+    .status-bar.paused .status-bar-inner { animation-play-state: paused; }
+    /* Reduced motion: the names hold still (the global .01ms rule made this infinite loop jump every frame), so no button. */
+    @media (prefers-reduced-motion: reduce) {
+      .status-bar-inner { animation: none !important; transform: none !important; }
+      .sb-pause { display: none; }
+    }
     /* 3 + 4. A darker top edge so the nav (and the phone logo over the Sunbar sign) reads; nav links in white over the photo. */
     .hero-plate::after {
       background:
@@ -1895,12 +1912,14 @@
   <canvas id="bgc" aria-hidden="true"></canvas>
 
   <!-- STATUS TICKER -->
-  <div class="status-bar" aria-hidden="true">
-    <span class="sb-label">Shared the bill with</span><!-- 2026-11-23: pinned; it used to scroll off and read "…ILL WITH" -->
-    <div class="status-bar-inner" id="marquee">
-      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI</span>
+  <div class="status-bar">
+    <span class="sb-label" aria-hidden="true">Shared the bill with</span><!-- 2026-11-23: pinned; it used to scroll off and read "…ILL WITH" -->
+    <!-- 2026-12-03: WCAG 2.2.2 pause control. The names stay hidden from screen readers (decorative strip), the button does not. -->
+    <button type="button" class="sb-pause" id="sb-pause" aria-label="Pause scrolling names" title="Pause scrolling names"><span class="sb-ico" aria-hidden="true"></span></button>
+    <div class="status-bar-inner" id="marquee" aria-hidden="true">
+      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO?</span>
       <span>◆</span>
-      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI</span>
+      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO?</span>
       <span>◆</span>
     </div>
   </div>
@@ -2980,11 +2999,24 @@
     })();
 
     /* ── STATUS BAR ─────────────────────────────────────────────── */
+    /* Hover still pauses (CSS :hover). The button pauses for keyboard and touch users too (WCAG 2.2.2) and is
+       remembered per browser; a blocked localStorage just means it starts moving again next visit. */
     (function() {
-      const m = document.getElementById('marquee');
-      if (!m) return;
-      m.addEventListener('mouseenter', () => m.style.animationPlayState = 'paused');
-      m.addEventListener('mouseleave', () => m.style.animationPlayState = 'running');
+      const bar = document.querySelector('.status-bar'), btn = document.getElementById('sb-pause');
+      if (!bar || !btn) return;
+      const set = (paused) => {
+        bar.classList.toggle('paused', paused);
+        const label = paused ? 'Play scrolling names' : 'Pause scrolling names';
+        btn.setAttribute('aria-label', label); btn.title = label;
+      };
+      let saved = false;
+      try { saved = localStorage.getItem('gc-ticker-paused') === '1'; } catch (e) {}
+      set(saved);
+      btn.addEventListener('click', () => {
+        const paused = !bar.classList.contains('paused');
+        set(paused);
+        try { localStorage.setItem('gc-ticker-paused', paused ? '1' : '0'); } catch (e) {}
+      });
     })();
 
     /* ── BG CANVAS ───────────────────────────────────────────────── */
