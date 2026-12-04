@@ -107,6 +107,16 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
   **Vercel Web Analytics** on (Hobby = free, 50k events/mo shared across the team, pauses instead of billing; page views
   only, custom events need Pro). Enabled with `vercel project web-analytics grlscry-site`; the tag
   `/_vercel/insights/script.js` is in index.html and play/index.html. It 404s on localhost (Vercel-only route): expected.
+  Read counts without the dashboard: `GET https://api.vercel.com/v1/query/web-analytics/visits/aggregate` with the CLI
+  token, `teamId`/`projectId` from `.vercel/project.json`, `since`/`until`, `by=day|requestPath|referrerHostname`.
+  First counts 12-03: 3 phone visits (2 from l.instagram.com, 1 facebook.com).
+- **Booking spam check (2026-12-03, 4a4c392):** the old `bot-field` sat inside `[hidden]`, so spam kits skipped it.
+  Now the form also has an off-screen `website` field (`.hp`, aria-hidden, tabindex -1) and sends `t` = ms since page
+  load. `api/booking.js`: `website` or `bot-field` filled → 200 and dropped; no `t` → 400 "refresh the page and send
+  again" (a person on a stale tab sees it); `t` under 3 s (`MIN_FILL_MS`) → 200 and dropped. Drops are logged with
+  `console.warn` (Vercel runtime logs). Keep the `t` line in the submit script if you edit it.
+- **Hero opt-out:** an event with `"hero": false` stays under Shows but is skipped by `#hero-next` (admin: "Hide from the
+  hero line"). Jan 2 has it since 12-03 (Luke: "Remove the 2nd line about the drop in the hero for now").
 - **Ticker** = only artists GRLS CRY has played with or shared a lineup with (Luke 2026-11-20), labelled "Shared the bill
   with". 105 names on 2026-12-03, each backed by a bill. Add a name only with a bill to back it. Sources:
   - Dec 30–31 Decadence Arizona, Quiet Quarters presented by Geek Bar: the Relentless lineup flyer
@@ -159,7 +169,7 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
 
 v2 flow, live since 2026-11-12 (Luke picked prototype B):
 - **Hero** rests on the jelly logo: one burst of 6 cuts (0.7 s each), then 21 s of logo; first burst about 9 s in.
-  `#hero-next` names the first one or two events in `content.json` that are not `past` ("SAT NOV 14 · AFTER12 · PHOENIX, AZ";
+  `#hero-next` names the first one or two events in `content.json` that are not `past` and not `"hero": false` ("SAT NOV 14 · AFTER12 · PHOENIX, AZ";
   a show whose date has gone by counts as past, see `autoPast` under Gotchas),
   `#hero-cta` goes to that show's tickets, `#hero-alt` is a text link. No upcoming show: line hidden, Book a Set + Listen.
   The logo takes a soft room tint from the hero video (`--amb` on `#hero`, `.lp-tint`); the nav uses the flat cream mark.
