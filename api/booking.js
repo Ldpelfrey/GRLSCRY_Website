@@ -23,6 +23,7 @@ const PER_IP = [5, 10 * 60 * 1000];
 const ALL    = [40, 60 * 60 * 1000];
 
 const MAX_FIELD = 5000;
+const MIN_FILL_MS = 3000; // a person can't fill name, email and message faster than this
 let transport;
 
 module.exports = async function handler(req, res) {
@@ -38,8 +39,22 @@ module.exports = async function handler(req, res) {
   }
 
   // Honeypot: real people never fill this. Return 200 so bots learn nothing.
-  if (body['bot-field']) {
+  // "website" since 2026-12-03 (off-screen field); "bot-field" was the old [hidden] one that spam kits skip.
+  if (str(body.website) || str(body['bot-field'])) {
     console.warn('booking: honeypot tripped, discarded');
+    return res.status(200).json({ ok: true });
+  }
+
+  // Timing check (2026-12-03). The page's script sends t = ms the page was open. No t means the post did not come
+  // from the page: a bot hitting the endpoint, or a tab opened before this change. Say so out loud, so a real
+  // person with an old tab refreshes instead of losing the inquiry. Under 3 s is a script: drop it quietly.
+  const t = Number(body.t);
+  if (body.t === undefined || body.t === '' || !Number.isFinite(t)) {
+    console.warn('booking: no page timing, rejected');
+    return res.status(400).json({ error: 'Please refresh the page and send that again.' });
+  }
+  if (t < MIN_FILL_MS) {
+    console.warn('booking: sent ' + t + ' ms after page load, discarded');
     return res.status(200).json({ ok: true });
   }
 

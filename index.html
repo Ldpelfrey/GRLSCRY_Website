@@ -1290,6 +1290,7 @@
       .ps-card { flex: 0 0 78vw; scroll-snap-align: start; }
       .ps-v { margin-top: 12px; }
     }
+    .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
@@ -2058,7 +2059,7 @@
         </thead>
         <tbody id="c-events-tbody">
           <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Dec 30–31</td><td class="en">Decadence Arizona</td><td>Avondale, AZ</td><td>Quiet Quarters presented by Geek Bar · Silent Disco</td><td><a href="https://tixr.com/e/182815" class="da" target="_blank" rel="noopener">Tickets ↗</a> <span class="tba">Code GRLSCRY</span></td></tr>
-          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Jan 2</td><td class="en">The Drop PHX</td><td>Phoenix, AZ</td><td>New Year Recovery · 21+</td><td><a href="https://thedropphx.com/events/new-year-recovery-01-02" class="da" target="_blank" rel="noopener">Tickets ↗</a></td></tr>
+          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Jan 2</td><td class="en">The Drop PHX</td><td>Phoenix, AZ</td><td>New Year Recovery · 21+</td><td><a href="https://thedropphx.com/events/new-year-recovery-01-02" class="da" target="_blank" rel="noopener">Tickets ↗</a> <span class="tba">Code GRLSCRY</span></td></tr>
         </tbody>
       </table>
 
@@ -2583,11 +2584,12 @@
         </div>
         <div class="r d2">
           <form id="cf" name="booking" method="post" action="/api/booking" novalidate>
-            <!-- Spam trap: hidden from people, tempting to bots. A submission
-                 that fills this in is silently discarded by api/booking.js. -->
-            <p hidden aria-hidden="true">
-              <label>Leave this field empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
-            </p>
+            <!-- Spam trap: off-screen for people, tempting to bots. A submission that fills it in is silently
+                 discarded by api/booking.js. 2026-12-03: was "bot-field" inside [hidden], which spam kits know to
+                 skip (it's Netlify's stock name), so spam got through. Off-screen (not hidden) and named "website". -->
+            <div class="hp" aria-hidden="true">
+              <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
             <div class="fr">
               <div class="fg fl-wrap">
                 <input type="text" id="name" name="name" required aria-required="true" placeholder=" ">
@@ -3060,6 +3062,9 @@
     });
 
     /* ── FORM SUBMISSION ────────────────────────────────────────── */
+    /* 2026-12-03 spam check: the payload carries how long the page was open (t, ms). api/booking.js rejects a post
+       without it (bots posting straight to the endpoint) and drops one under 3 s (no person types that fast). */
+    const formStart = Date.now();
     document.getElementById('cf').addEventListener('submit', function(e) {
       e.preventDefault();
       const btn = this.querySelector('button[type="submit"]');
@@ -3090,6 +3095,7 @@
 
       const payload = {};
       new FormData(this).forEach((v, k) => { payload[k] = v; });
+      payload.t = Date.now() - formStart;
 
       // The previous version treated any response as success, so a 404 still
       // showed "Message received". Check the status and surface real failures.
@@ -4063,7 +4069,8 @@
       /* v2 H2/H3: name the next shows above the actions. Up to two (Luke 2026-11-20, two sets on Nov 21), one per line,
          each with its event `note` (e.g. "Free"). The sage button goes to the first named show that sells tickets;
          if none does, to the first named show's own link (a free show's "Free · Map"); else Book a Set. */
-      var shown = events.filter(function(ev) { return ev && ev.status !== 'past'; }).slice(0, 2);
+      /* ev.hero === false keeps a show out of the hero line but listed under Shows (Luke 2026-12-03: Jan 2 off the hero for now). */
+      var shown = events.filter(function(ev) { return ev && ev.status !== 'past' && ev.hero !== false; }).slice(0, 2);
       var hasLink = function(ev) { return /^https?:/i.test(String(ev.link || '').trim()) && !!safeUrl(ev.link); };
       var isTix = function(ev) { var t = String(ev.link_text || '').trim(); return hasLink(ev) && (!t || /^tickets$/i.test(t)); };
       var main = shown.filter(isTix)[0] || shown.filter(hasLink)[0];

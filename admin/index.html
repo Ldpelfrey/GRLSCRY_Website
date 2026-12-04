@@ -676,7 +676,7 @@
           <input type="text" class="e-type" placeholder="DJ Set — House" value="${esc(d.type||'')}"></div>
       </div>
       <div class="fr">
-        <div class="fg"><label>Action Text <span style="color:var(--gray);font-weight:300">(optional — replaces "Booking Open")</span></label>
+        <div class="fg"><label>Action Text <span style="color:var(--gray);font-weight:300">(optional — shown beside the link, e.g. "Code GRLSCRY"; with no link it replaces "Booking Open")</span></label>
           <input type="text" class="e-note" placeholder="Set Recording Coming Soon" value="${esc(d.note||'')}"></div>
         <div class="fg"><label>Link URL <span style="color:var(--gray);font-weight:300">(optional)</span></label>
           <input type="text" class="e-link" placeholder="https:// or #contact" value="${esc(d.link||'')}"></div>
@@ -686,6 +686,9 @@
           <input type="text" class="e-link-text" placeholder="Watch Set" value="${esc(d.link_text||'')}"></div>
         <div class="fg"><label>Flyer Image <span style="color:var(--gray);font-weight:300">(optional — path in the repo, upcoming shows only)</span></label>
           <input type="text" class="e-flyer" placeholder="images/flyers/show.jpg" value="${esc(d.flyer||'')}"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label><input type="checkbox" class="e-hide-hero"${d.hero === false ? ' checked' : ''}> Hide from the hero line (still listed under Shows)</label></div>
       </div>`;
     wrap.appendChild(card);
   }
@@ -774,6 +777,7 @@
       if (link)       ev.link       = link;
       if (link_text)  ev.link_text  = link_text;
       if (flyer)      ev.flyer      = flyer;
+      if (c.querySelector('.e-hide-hero')?.checked) ev.hero = false;
       return ev;
     });
 

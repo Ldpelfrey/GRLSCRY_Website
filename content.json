@@ -371,7 +371,9 @@
       "full_venue": "The Drop PHX, 4700 N 12th St",
       "flyer": "images/flyers/new-year-recovery-jan2.jpg",
       "link": "https://thedropphx.com/events/new-year-recovery-01-02",
-      "link_text": "Tickets"
+      "link_text": "Tickets",
+      "note": "Code GRLSCRY",
+      "hero": false
     },
     {
       "date": "Nov 28",
