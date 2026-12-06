@@ -479,7 +479,7 @@ let state = 'title', G = null, T = 0, cardT = 0, prevFit = 0, flash = 0, shake =
 try { best = JSON.parse(localStorage.getItem('gc-best') || 'null'); } catch (e) {}
 const input = { held: false, buf: 0 };
 const SKY = Q.has('sky');   // ?sky=1: option, fills the empty sky band on tall portrait screens with drifting clouds (look not decided; default is off)
-const FXQ = (Q.get('fx') || '').split(','), fxOn = n => FXQ.includes('1') || FXQ.includes(n);   // ?fx=1 all options, or ?fx=dust,flash,usb,haptic,finish
+const FXQ = (Q.get('fx') || '').split(','), fxOn = n => FXQ.includes('1') || FXQ.includes(n);   // ?fx=1 all options, or ?fx=dust,flash,usb,haptic,finish,close,sign,tense
 const LOG = Q.has('log');   // ?log=1: per-level counters on screen and in the console, for tuning from real plays
 const BOT = Q.has('bot'), TS = +Q.get('ts') || 1, CARD = Q.has('card');   // ?card=1: title art only, for the link-preview image
 
@@ -659,6 +659,10 @@ function drawPlay() {
   drawFore(G.lvl, cam);
   cx.restore();
   if (flash > 0) { cx.fillStyle = fxOn('flash') && !REDUCED ? 'rgba(255,250,240,' + Math.min(0.9, flash / 0.22 * 0.9).toFixed(2) + ')' : 'rgba(255,244,230,.5)'; cx.fillRect(0, 0, W, H); }
+  if (fxOn('tense') && G.clock < 10 && G.clock > 0) {   // OPTION tense: red edge glow in the last 10 s, pulsing (steady under reduced motion)
+    const a = REDUCED ? 0.3 : 0.2 + 0.14 * Math.sin(T * 5), g = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.hypot(W, H) * 0.55);
+    g.addColorStop(0, 'rgba(255,77,94,0)'); g.addColorStop(1, 'rgba(255,77,94,' + a.toFixed(3) + ')'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  }
   drawHUD();
 }
 function drawHUD() {
