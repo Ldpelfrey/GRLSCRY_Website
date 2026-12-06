@@ -464,6 +464,7 @@ const SFX = {
 let state = 'title', G = null, T = 0, cardT = 0, prevFit = 0, flash = 0, shake = 0, btns = [], best = null, endT = 0, paused = false;
 try { best = JSON.parse(localStorage.getItem('gc-best') || 'null'); } catch (e) {}
 const input = { held: false, buf: 0 };
+const LOG = Q.has('log');   // ?log=1: per-level counters on screen and in the console, for tuning from real plays
 const BOT = Q.has('bot'), TS = +Q.get('ts') || 1, CARD = Q.has('card');   // ?card=1: title art only, for the link-preview image
 
 function newRun(lvl = 0) {
@@ -471,10 +472,19 @@ function newRun(lvl = 0) {
     p: { x: 0, y: 0, vy: 0, air: false, energy: 1, selfie: 0, inv: 0, ph: 0, snapped: false } };
   loadLevel(lvl);
 }
+function logMark() { G.mark = { usb: G.usb, selfies: G.selfies, donuts: G.donuts, clock: G.clock, usbAll: G.usbAll }; }
+function logLevel(kind) {
+  if (!LOG) return;
+  const m = G.mark || { usb: 0, selfies: 0, donuts: 0, clock: CLOCK, usbAll: 0 };
+  G.log = G.log || [];
+  G.log.push({ level: G.lvl + 1, end: kind, usb: G.usb - m.usb, usbOf: G.ents.filter(e => e.t === 'usb').length, selfies: G.selfies - m.selfies, donuts: G.donuts - m.donuts,
+    secondsUsed: Math.round((m.clock - G.clock) * 10) / 10, clockLeft: Math.round(G.clock * 10) / 10 });
+}
 function loadLevel(i) {
   G.lvl = i; G.ents = buildLevel(i); G.usbAll += G.ents.filter(e => e.t === 'usb').length;
   Object.assign(G.p, { x: 0, y: 0, vy: 0, air: false, selfie: 0, inv: 0 });
   G.parts = [];
+  logMark();
 }
 const totalLen = LEVELS.reduce((a, l) => a + l.len, 0);
 const progress = () => (LEVELS.slice(0, G.lvl).reduce((a, l) => a + l.len, 0) + Math.min(G.p.x, LEVELS[G.lvl].len)) / totalLen;
@@ -524,7 +534,7 @@ function step(dt) {
   for (const q of G.parts) q.t += dt;
   G.parts = G.parts.filter(q => q.t < 0.9);
   if (p.x >= L.len) {
-    if (G.lvl < LEVELS.length - 1) { prevFit = L.fit; state = 'card'; cardT = 0; AU.music = false; loadLevel(G.lvl + 1); }
+    if (G.lvl < LEVELS.length - 1) { logLevel('next'); prevFit = L.fit; state = 'card'; cardT = 0; AU.music = false; loadLevel(G.lvl + 1); }
     else finish(G.usb ? 'win' : 'nousb');
   }
 }
@@ -539,6 +549,7 @@ function botThink() {
 }
 function finish(kind) {
   state = kind; endT = 0; AU.music = false;
+  if (LOG) { logLevel(kind); console.log('GC-LOG ' + kind + ' total usb ' + G.usb + '/' + G.usbAll + ', selfies ' + G.selfies + ', donuts ' + G.donuts + ', clock left ' + Math.round(G.clock * 10) / 10); console.table(G.log); }
   if (kind === 'lose') SFX.lose(); else {
     SFX.win();
     if (!best || G.usb > best.usb || (G.usb === best.usb && G.clock > best.spare)) { best = { usb: G.usb, spare: Math.round(G.clock * 10) / 10 }; try { localStorage.setItem('gc-best', JSON.stringify(best)); } catch (e) {} }
@@ -626,6 +637,7 @@ function drawHUD() {
   cx.fillStyle = PINK; cx.fillRect(bx, by, Math.round(bw2 * progress()), 2);
   let acc = 0; for (const l of LEVELS.slice(0, -1)) { acc += l.len; cx.fillStyle = CREAM; cx.fillRect(bx + Math.round(bw2 * acc / totalLen), by - 1, 1, 4); }
   cx.fillStyle = CREAM; cx.fillRect(bx + Math.round(bw2 * progress()) - 1, by - 2, 3, 6);
+  if (LOG) { const m = G.mark; text('U' + (G.usb - m.usb) + '/' + G.ents.filter(e => e.t === 'usb').length + ' S' + (G.selfies - m.selfies) + ' D' + (G.donuts - m.donuts), W / 2, by + 8, 1, GOLD, 0.5); }
   text('L' + (G.lvl + 1), bx, by + 6, 1, '#c9b6e6'); text('SUNBAR', bx + bw2, by + 6, 1, '#c9b6e6', 1);
 }
 function drawTitle() {
@@ -706,6 +718,7 @@ function drawEnd() {
     text(G.usb + '/' + G.usbAll + ' USBS   ' + fmt(G.clock) + ' EARLY', W / 2, sy, 1, GOLD, 0.5);
     if (tall) text(G.selfies + ' SELFIE' + (G.selfies === 1 ? '' : 'S') + '   ' + G.donuts + ' DONUT' + (G.donuts === 1 ? '' : 'S'), W / 2, sy + 11, 1, '#c9b6e6', 0.5);
   }
+  if (LOG && H > 300 && G.log) G.log.forEach((r, i) => text('L' + r.level + ' U' + r.usb + '/' + r.usbOf + ' S' + r.selfies + ' D' + r.donuts + ' T' + r.secondsUsed, W / 2, H - 14 - safe.b - (G.log.length - 1 - i) * 9, 1, '#c9b6e6', 0.5));
   if (endT > 0.7) {
     const side = W >= 260, bw = side ? 110 : Math.min(150, W - 24), bh = tall ? 24 : 20;
     const by = Math.min(H - (side ? bh : bh * 2 + 6) - (tall ? 10 : 4) - safe.b, lose ? gy + 28 : top + 40 + 46 * (tall ? (W >= 240 ? 4 : 3) : 2) + 40);
@@ -801,7 +814,7 @@ else {
   if (BOT) { start(); }
   const end = Q.get('end');
   if (end) { newRun(); G.lvl = 2; G.usb = end === 'nousb' ? 0 : 31; G.usbAll = 58; G.clock = end === 'lose' ? 0 : 11.4; G.selfies = 2; G.donuts = 9; G.p.x = 1400; BG[2] = buildBG(2); state = end; endT = 1; }
-  window.__gc = { get state() { return state; }, get G() { return G; }, get paused() { return paused; }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
+  window.__gc = { get log() { return G && G.log; }, get state() { return state; }, get G() { return G; }, get paused() { return paused; }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
   requestAnimationFrame(frame);
 }
 })();
