@@ -636,13 +636,13 @@ function drawTitle() {
   const sc = W >= 300 ? 4 : 3, ty = Math.max(18 + safe.t, Math.round(gy * 0.16));
   text('GRLS CRY', W / 2, ty, sc, CREAM, 0.5, '#7a2a55');
   text('RUN TO SUNBAR', W / 2, ty + sc * 7 + 6, 1 + (W >= 300), PINK, 0.5);
-  const wide = H < 260 && W >= 340;                         // phone on its side: legend left, prompts right, so nothing sits on the runners
-  const ly = ty + sc * 7 + 6 + (W >= 300 ? 26 : 18), lx = Math.round(W / 2 - (wide ? 130 : 52));
+  const wide = H < 260 && W >= 280, wx = W >= 340 ? Math.round(W / 2 - 130) : 10;                         // phone on its side: legend left, prompts right, so nothing sits on the runners
+  const ly = ty + sc * 7 + 6 + (W >= 300 ? 26 : 18), lx = wide ? wx : Math.round(W / 2 - 52);
   cx.drawImage(USB, lx, ly - 2); text('GRAB THE USBS', lx + 16, ly + 2, 1);
   cx.drawImage(DONUT, lx - 2, ly + 15); text('DONUTS = PACE', lx + 16, ly + 17, 1);
   cx.drawImage(HEART, lx, ly + 30); text('JUMP THE SELFIES', lx + 16, ly + 31, 1);
   if (CARD) return;
-  const hy = wide ? ly + 4 : H - gy > 100 ? gy + 50 : ly + 48, hx = wide ? Math.round(W / 2 + 80) : W / 2;
+  const hy = wide ? ly + 4 : H - gy > 100 ? gy + 50 : ly + 48, hx = wide ? (W >= 340 ? Math.round(W / 2 + 80) : W - 74) : W / 2;
   if (Math.floor(T * 1.6) % 2) text(('ontouchstart' in window) ? 'TAP TO RUN' : 'TAP OR PRESS SPACE', hx, hy, 1, CREAM, 0.5);
   text('HOLD FOR A HIGHER JUMP', hx, hy + 12, 1, '#c9b6e6', 0.5);
   if (best && H - gy > 100) text('BEST ' + best.usb + ' USBS, ' + fmt(best.spare) + ' EARLY', W / 2, hy + 26, 1, GOLD, 0.5);
