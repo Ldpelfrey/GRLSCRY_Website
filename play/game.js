@@ -388,10 +388,21 @@ function drawBar(L, bg, sx, t) {
 }
 const DOOR = 151;     // door centre inside the Sunbar art
 
+const CLOUDS = [[0.10, 0.20, 26, 0.020], [0.55, 0.30, 38, 0.030], [0.85, 0.45, 20, 0.025], [0.30, 0.58, 32, 0.040], [0.70, 0.70, 44, 0.050]];
+function clouds(L, cam, t) {
+  const top = 56 + safe.t, span = gy - 100 - top;      // the band between the HUD and the mountains
+  CLOUDS.forEach(([fx, fy, w, sp], k) => {
+    const y = Math.round(top + span * fy), len = W + w * 2 + 40, x = Math.round(((fx * len - cam * sp - t * 3 * (k + 1)) % len + len) % len) - w - 20;
+    const base = skyColor(L, y / gy), hi = mix(base, L.stars ? '#6a5aa8' : '#ffd9c0', 0.30), lo = mix(base, L.stars ? '#0b0b2e' : '#3a2060', 0.25), h = Math.round(w / 5) + 2;
+    cx.fillStyle = lo; cx.fillRect(x + 2, y + h - 1, w - 4, 2);
+    cx.fillStyle = hi; cx.fillRect(x, y + h - 3, w, 3); cx.fillRect(x + Math.round(w * 0.15), y + h - 5, Math.round(w * 0.45), 2); cx.fillRect(x + Math.round(w * 0.3), y + h - 7, Math.round(w * 0.25), 2);
+  });
+}
 function drawWorld(i, cam, t) {
   const L = LEVELS[i], bg = BG[i] || (BG[i] = buildBG(i));
   cx.drawImage(bg.sky, 0, 0);
   const tile = (img, f, y) => { const o = -Math.floor((cam * f) % TILE); for (let x = o; x < W; x += TILE) cx.drawImage(img, x, y); };
+  if (SKY && gy > 230) clouds(L, cam, t);
   tile(bg.mtn, 0.06, gy - 80 - 14);
   tile(bg.city, 0.2, gy - 90);
   tile(bg.near, 0.5, gy - 96);
@@ -464,6 +475,7 @@ const SFX = {
 let state = 'title', G = null, T = 0, cardT = 0, prevFit = 0, flash = 0, shake = 0, btns = [], best = null, endT = 0, paused = false;
 try { best = JSON.parse(localStorage.getItem('gc-best') || 'null'); } catch (e) {}
 const input = { held: false, buf: 0 };
+const SKY = Q.has('sky');   // ?sky=1: option, fills the empty sky band on tall portrait screens with drifting clouds (look not decided; default is off)
 const LOG = Q.has('log');   // ?log=1: per-level counters on screen and in the console, for tuning from real plays
 const BOT = Q.has('bot'), TS = +Q.get('ts') || 1, CARD = Q.has('card');   // ?card=1: title art only, for the link-preview image
 
