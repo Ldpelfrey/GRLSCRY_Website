@@ -372,8 +372,11 @@ function buildBG(i) {
   return o;
 }
 function drawBar(L, bg, sx, t) {
-  cx.drawImage(bg.bar, sx, gy - 120);
-  text('SUNBAR', sx + 115, gy - 116, 2, CREAM, 0.5, '#7a2a55');
+  // OPTION sign: on a short canvas the pink SUNBAR sign sits under the HUD route bar, so the sign comes down onto the facade (?fx=sign)
+  const dy = fxOn('sign') && gy - 120 < safe.t + 6 + 46 ? 28 : 0;
+  if (dy) { cx.drawImage(bg.bar, 0, 22, 230, 98, sx, gy - 98, 230, 98); cx.drawImage(bg.bar, 0, 0, 230, 22, sx, gy - 120 + dy, 230, 22); }
+  else cx.drawImage(bg.bar, sx, gy - 120);
+  text('SUNBAR', sx + 115, gy - 116 + dy, 2, CREAM, 0.5, '#7a2a55');
   const cols = [PINK, '#ffb36b', CREAM];
   cx.lineWidth = 1;
   [[30, 62], [46, 80], [30, 98], [196, 70], [212, 88]].forEach(([x, y], k) => { cx.strokeStyle = cols[k % 3]; hexPath(cx, sx + x, gy - 120 + y, 10); cx.stroke(); });
