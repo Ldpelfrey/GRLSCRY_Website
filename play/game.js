@@ -778,7 +778,10 @@ function resize() {
   safe = { t: n('paddingTop'), r: n('paddingRight'), b: n('paddingBottom'), l: n('paddingLeft') };
   for (const k in BG) delete BG[k];
 }
-addEventListener('resize', resize); addEventListener('orientationchange', resize);
+/* build the backdrops one per tick while the title is up, so the level change does not freeze a phone for ~0.4 s */
+let warmT = 0;
+function warm() { clearTimeout(warmT); let i = 0; const next = () => { if (i < LEVELS.length) { if (!BG[i]) BG[i] = buildBG(i); i++; warmT = setTimeout(next, 120); } }; warmT = setTimeout(next, 250); }
+addEventListener('resize', () => { resize(); warm(); }); addEventListener('orientationchange', () => { resize(); warm(); });
 
 /* ---------- sprite sheet (debug + the outfit line-up) ---------- */
 function sheet() {
@@ -794,7 +797,7 @@ function sheet() {
 
 if (Q.has('sheet')) sheet();
 else {
-  resize();
+  resize(); warm();
   if (BOT) { start(); }
   const end = Q.get('end');
   if (end) { newRun(); G.lvl = 2; G.usb = end === 'nousb' ? 0 : 31; G.usbAll = 58; G.clock = end === 'lose' ? 0 : 11.4; G.selfies = 2; G.donuts = 9; G.p.x = 1400; BG[2] = buildBG(2); state = end; endT = 1; }
