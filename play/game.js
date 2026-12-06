@@ -553,6 +553,7 @@ function step(dt) {
       if (e.done) continue;
       if (e.mode === 'walk') e.x -= 22 * dt;
       if (e.mode === 'rush') { if (dx < 150) e.act = true; if (e.act) e.x -= 60 * dt; }
+      if (fxOn('close') && !e.cl && dx < -9 && p.air && p.y < 32) { e.cl = true; say('CLOSE!', p.x, 44, '#9fe8ff'); puff(p.x - 4, p.y + 4, 6, { k: 1, s: 2, c: '#9fe8ff', l: 0.35, v: 70, vy: 0, vu: 30, g: -20, sp: 0 }); }
       if (p.inv <= 0 && p.selfie <= 0 && Math.abs(dx) < 9 && p.y < 23) {
         e.done = true; e.sel = 1.25; e.x = p.x + 12; p.selfie = 1.25; G.selfies++; shake = REDUCED ? 0 : 0.2;
         SFX.oops(); say('SELFIE!', p.x, 50, PINK); buzz(70);
