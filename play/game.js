@@ -516,6 +516,12 @@ function updateFx(dt) {
 
 function step(dt) {
   const p = G.p, L = LEVELS[G.lvl];
+  if (G.fin > 0) {                                  // OPTION finish: a short run through the Sunbar gate before the end screen
+    G.fin -= dt; p.x += 36 * dt; p.ph += 36 * dt / 50 * TAU; updateFx(dt);
+    for (const q of G.parts) q.t += dt;
+    if (G.fin <= 0) { G.fin = -1; finish(G.usb ? 'win' : 'nousb'); }
+    return;
+  }
   G.clock -= dt;
   if (G.clock <= 0) { G.clock = 0; return finish('lose'); }
   if (G.clock < 10 && Math.floor(G.clock) !== Math.floor(G.clock + dt)) SFX.tick();
@@ -563,7 +569,10 @@ function step(dt) {
   G.parts = G.parts.filter(q => q.t < 0.9);
   if (p.x >= L.len) {
     if (G.lvl < LEVELS.length - 1) { logLevel('next'); prevFit = L.fit; state = 'card'; cardT = 0; AU.music = false; loadLevel(G.lvl + 1); }
-    else finish(G.usb ? 'win' : 'nousb');
+    else if (fxOn('finish') && !G.fin) {
+      G.fin = 0.95; SFX.win(); say('MADE IT!', p.x, 52, GOLD);
+      [PINK, GOLD, CREAM, '#9fe8ff'].forEach(c => puff(p.x + 16, 62, 16, { k: 0, s: 2, c, l: 1.1, v: 160, vy: 50, vu: 120, g: -190, sp: 40 }));
+    } else finish(G.usb ? 'win' : 'nousb');
   }
 }
 function botThink() {
