@@ -552,12 +552,12 @@ function step(dt) {
       }
     } else if (!e.got && Math.abs(dx) < 11 && p.y < e.y + 7 && p.y + 30 > e.y - 7) {
       e.got = true;
-      if (e.t === 'usb') { G.usb++; SFX.usb(); }
-      else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); }
+      if (e.t === 'usb') { G.usb++; SFX.usb(); if (fxOn('usb')) { puff(e.x, e.y, 7, { k: 1, s: 2, c: '#ff8cc0', l: 0.4, v: 80, vy: 0, vu: 40, g: -20, sp: 0 }); puff(e.x, e.y, 3, { k: 1, s: 1, c: '#ffffff', l: 0.3, v: 50, vy: 10, vu: 30, g: -20, sp: 0 }); say('+1', e.x, e.y + 8, '#ff8cc0'); G.pop = 0.18; } }
+      else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); if (fxOn('usb')) puff(e.x, e.y, 8, { k: 1, s: 2, c: GOLD, l: 0.45, v: 90, vy: 0, vu: 50, g: -20, sp: 0 }); }
     }
   }
   if (fxOn('dust') && !p.air && p.selfie <= 0 && Math.floor(G.clock * 7) !== Math.floor((G.clock + dt) * 7)) puff(p.x - 9, 1, 1, { vx: -25, v: 10, vy: 6, vu: 8, l: 0.3, s: 1 });
-  updateFx(dt);
+  updateFx(dt); G.pop = Math.max(0, (G.pop || 0) - dt);
   for (const q of G.parts) q.t += dt;
   G.parts = G.parts.filter(q => q.t < 0.9);
   if (p.x >= L.len) {
@@ -663,7 +663,7 @@ function drawHUD() {
   const rx = W - 6 - safe.r;
   cx.fillStyle = INK; cx.fillRect(rx - 13, y0 - 1, 14, 14); cx.fillStyle = CREAM; cx.fillRect(rx - 9, y0 + 2, 2, 8); cx.fillRect(rx - 5, y0 + 2, 2, 8);
   btns.push({ x: rx - 22, y: 0, w: 28 + safe.r, h: y0 + 22, fn: () => { paused = true; AU.music = false; } });
-  text(String(G.usb), rx - 20, y0 + 3, 1, CREAM, 1); cx.drawImage(USB, rx - 20 - textW(String(G.usb)) - 12, y0 - 1);
+  text(String(G.usb), rx - 20, y0 + 3, 1, fxOn('usb') && G.pop > 0 ? '#ff8cc0' : CREAM, 1); cx.drawImage(USB, rx - 20 - textW(String(G.usb)) - 12, y0 - 1);
   // route
   const by = y0 + 30, bx = x0, bw2 = W - x0 - 6 - safe.r;
   cx.fillStyle = INK; cx.fillRect(bx - 1, by - 1, bw2 + 2, 4); cx.fillStyle = '#3a2760'; cx.fillRect(bx, by, bw2, 2);
