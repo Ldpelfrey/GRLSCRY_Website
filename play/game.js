@@ -476,11 +476,12 @@ let state = 'title', G = null, T = 0, cardT = 0, prevFit = 0, flash = 0, shake =
 try { best = JSON.parse(localStorage.getItem('gc-best') || 'null'); } catch (e) {}
 const input = { held: false, buf: 0 };
 const SKY = Q.has('sky');   // ?sky=1: option, fills the empty sky band on tall portrait screens with drifting clouds (look not decided; default is off)
+const FXQ = (Q.get('fx') || '').split(','), fxOn = n => FXQ.includes('1') || FXQ.includes(n);   // ?fx=1 all options, or ?fx=dust,flash,usb,haptic,finish
 const LOG = Q.has('log');   // ?log=1: per-level counters on screen and in the console, for tuning from real plays
 const BOT = Q.has('bot'), TS = +Q.get('ts') || 1, CARD = Q.has('card');   // ?card=1: title art only, for the link-preview image
 
 function newRun(lvl = 0) {
-  G = { lvl, clock: CLOCK, usb: 0, usbAll: 0, selfies: 0, donuts: 0, parts: [], ents: [], dist: 0,
+  G = { lvl, fx: [], clock: CLOCK, usb: 0, usbAll: 0, selfies: 0, donuts: 0, parts: [], ents: [], dist: 0,
     p: { x: 0, y: 0, vy: 0, air: false, energy: 1, selfie: 0, inv: 0, ph: 0, snapped: false } };
   loadLevel(lvl);
 }
@@ -502,6 +503,15 @@ const totalLen = LEVELS.reduce((a, l) => a + l.len, 0);
 const progress = () => (LEVELS.slice(0, G.lvl).reduce((a, l) => a + l.len, 0) + Math.min(G.p.x, LEVELS[G.lvl].len)) / totalLen;
 const speedOf = p => p.selfie > 0 ? 0 : 66 + 52 * Math.sqrt(p.energy);
 const say = (s, x, y, c = CREAM) => G.parts.push({ s, x, y, c, t: 0 });
+/* OPTION fx: small world-space particles (x along the road, y above the ground) */
+function puff(x, y, n, o = {}) {
+  if (REDUCED) return;
+  for (let i = 0; i < n; i++) G.fx.push({ x: x + (rnd() - 0.5) * (o.sp || 6), y, vx: (o.vx || 0) + (rnd() - 0.5) * (o.v || 40), vy: (o.vy || 10) + rnd() * (o.vu || 22), g: o.g == null ? -30 : o.g, t: 0, l: (o.l || 0.35) * (0.7 + rnd() * 0.6), c: o.c || '#f2e3c8', s: o.s || 2, k: o.k || 0 });
+}
+function updateFx(dt) {
+  for (const f of G.fx) { f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt; }
+  G.fx = G.fx.filter(f => f.t < f.l); if (G.fx.length > 80) G.fx.splice(0, G.fx.length - 80);
+}
 
 function step(dt) {
   const p = G.p, L = LEVELS[G.lvl];
@@ -516,11 +526,11 @@ function step(dt) {
     p.selfie -= dt;
     if (!p.snapped && p.selfie < 0.7) { p.snapped = true; flash = 0.1; SFX.snap(); }
     if (p.selfie <= 0) { p.inv = 0.8; p.snapped = false; }
-  } else if (input.buf > 0 && !p.air) { p.vy = 310; p.air = true; input.buf = 0; SFX.jump(); }
+  } else if (input.buf > 0 && !p.air) { p.vy = 310; p.air = true; input.buf = 0; SFX.jump(); if (fxOn('dust')) puff(p.x - 6, 1, 5, { vx: -20, v: 50 }); }
   if (p.air) {
     if (!input.held && p.vy > 200) p.vy = 200;
     p.vy -= 950 * dt; p.y += p.vy * dt;
-    if (p.y <= 0) { p.y = 0; p.vy = 0; p.air = false; }
+    if (p.y <= 0) { if (fxOn('dust')) puff(p.x - 2, 2, 9, { v: 100, vy: 8, vu: 22, l: 0.45, s: 3 }); p.y = 0; p.vy = 0; p.air = false; }
   }
   const v = speedOf(p);
   p.x += v * dt; p.ph += v * dt / 50 * TAU;
@@ -543,6 +553,8 @@ function step(dt) {
       else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); }
     }
   }
+  if (fxOn('dust') && !p.air && p.selfie <= 0 && Math.floor(G.clock * 7) !== Math.floor((G.clock + dt) * 7)) puff(p.x - 9, 1, 1, { vx: -25, v: 10, vy: 6, vu: 8, l: 0.3, s: 1 });
+  updateFx(dt);
   for (const q of G.parts) q.t += dt;
   G.parts = G.parts.filter(q => q.t < 0.9);
   if (p.x >= L.len) {
@@ -620,6 +632,12 @@ function drawPlay() {
   const fit = L.fit, img = playerSprite(p, fit);
   shadow(px, p.air ? 8 : 12);
   if (!(p.inv > 0 && Math.floor(T * 14) % 2)) cx.drawImage(img, px - 16, gy - GROUND - 1 - Math.round(p.y));
+  for (const f of G.fx) {
+    cx.globalAlpha = Math.max(0, 1 - f.t / f.l); cx.fillStyle = f.c;
+    const fx = X(f.x), fy = Math.round(gy - f.y);
+    if (f.k === 1) { cx.fillRect(fx - f.s, fy, f.s * 2 + 1, 1); cx.fillRect(fx, fy - f.s, 1, f.s * 2 + 1); } else cx.fillRect(Math.round(fx), fy, f.s, f.s);
+  }
+  cx.globalAlpha = 1;
   for (const q of G.parts) text(q.s, X(q.x), gy - q.y - q.t * 26, 1, q.c, 0.5);
   drawFore(G.lvl, cam);
   cx.restore();
