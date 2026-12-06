@@ -636,14 +636,15 @@ function drawTitle() {
   const sc = W >= 300 ? 4 : 3, ty = Math.max(18 + safe.t, Math.round(gy * 0.16));
   text('GRLS CRY', W / 2, ty, sc, CREAM, 0.5, '#7a2a55');
   text('RUN TO SUNBAR', W / 2, ty + sc * 7 + 6, 1 + (W >= 300), PINK, 0.5);
-  const ly = ty + sc * 7 + 6 + (W >= 300 ? 26 : 18), lx = Math.round(W / 2 - 52);
+  const wide = H < 260 && W >= 340;                         // phone on its side: legend left, prompts right, so nothing sits on the runners
+  const ly = ty + sc * 7 + 6 + (W >= 300 ? 26 : 18), lx = Math.round(W / 2 - (wide ? 130 : 52));
   cx.drawImage(USB, lx, ly - 2); text('GRAB THE USBS', lx + 16, ly + 2, 1);
   cx.drawImage(DONUT, lx - 2, ly + 15); text('DONUTS = PACE', lx + 16, ly + 17, 1);
   cx.drawImage(HEART, lx, ly + 30); text('JUMP THE SELFIES', lx + 16, ly + 31, 1);
   if (CARD) return;
-  const hy = H - gy > 100 ? gy + 50 : ly + 48;
-  if (Math.floor(T * 1.6) % 2) text(('ontouchstart' in window) ? 'TAP TO RUN' : 'TAP OR PRESS SPACE', W / 2, hy, 1, CREAM, 0.5);
-  text('HOLD FOR A HIGHER JUMP', W / 2, hy + 12, 1, '#c9b6e6', 0.5);
+  const hy = wide ? ly + 4 : H - gy > 100 ? gy + 50 : ly + 48, hx = wide ? Math.round(W / 2 + 80) : W / 2;
+  if (Math.floor(T * 1.6) % 2) text(('ontouchstart' in window) ? 'TAP TO RUN' : 'TAP OR PRESS SPACE', hx, hy, 1, CREAM, 0.5);
+  text('HOLD FOR A HIGHER JUMP', hx, hy + 12, 1, '#c9b6e6', 0.5);
   if (best && H - gy > 100) text('BEST ' + best.usb + ' USBS, ' + fmt(best.spare) + ' EARLY', W / 2, hy + 26, 1, GOLD, 0.5);
   const bw = 74, by = H - 22 - safe.b;
   button('SOUND ' + (AU.on ? 'ON' : 'OFF'), 6 + safe.l, by, bw, 16, () => setSound(!AU.on));
@@ -675,7 +676,7 @@ function drawEnd() {
     text('LATE.', W / 2, top + 6, 3, RED, 0.5);
     text('SET TIME CAME AND WENT.', W / 2, top + 34, 1, CREAM, 0.5);
     big(DUDE[LEVELS[G.lvl].fit].stand, W / 2 - CW * sc / 2, gy - GROUND * sc - sc, sc);
-    text(Math.round(progress() * 100) + '% OF THE WAY TO SUNBAR', W / 2, gy + 10, 1, '#c9b6e6', 0.5);
+    text(Math.round(progress() * 100) + '% OF THE WAY TO SUNBAR', W / 2, tall ? gy + 10 : top + 46, 1, '#c9b6e6', 0.5);
   } else {
     // the booth, side on like the Sunbar photos
     const u = tall ? (W >= 240 ? 4 : 3) : 2, floor = top + (tall ? 40 : 30) + 46 * u, mx = Math.round(W / 2);
@@ -706,8 +707,8 @@ function drawEnd() {
     if (tall) text(G.selfies + ' SELFIE' + (G.selfies === 1 ? '' : 'S') + '   ' + G.donuts + ' DONUT' + (G.donuts === 1 ? '' : 'S'), W / 2, sy + 11, 1, '#c9b6e6', 0.5);
   }
   if (endT > 0.7) {
-    const side = W >= 260, bw = side ? 110 : Math.min(150, W - 24), bh = 24;
-    const by = Math.min(H - (side ? bh : bh * 2 + 6) - 10 - safe.b, lose ? gy + 28 : top + 40 + 46 * (tall ? (W >= 240 ? 4 : 3) : 2) + 40);
+    const side = W >= 260, bw = side ? 110 : Math.min(150, W - 24), bh = tall ? 24 : 20;
+    const by = Math.min(H - (side ? bh : bh * 2 + 6) - (tall ? 10 : 4) - safe.b, lose ? gy + 28 : top + 40 + 46 * (tall ? (W >= 240 ? 4 : 3) : 2) + 40);
     button('RUN IT BACK', side ? W / 2 - bw - 4 : Math.round(W / 2 - bw / 2), by, bw, bh, start, true);
     button('SEE THE SHOWS', side ? W / 2 + 4 : Math.round(W / 2 - bw / 2), side ? by : by + bh + 6, bw, bh, () => { location.href = '/#events'; });
   }
