@@ -503,6 +503,7 @@ const totalLen = LEVELS.reduce((a, l) => a + l.len, 0);
 const progress = () => (LEVELS.slice(0, G.lvl).reduce((a, l) => a + l.len, 0) + Math.min(G.p.x, LEVELS[G.lvl].len)) / totalLen;
 const speedOf = p => p.selfie > 0 ? 0 : 66 + 52 * Math.sqrt(p.energy);
 const say = (s, x, y, c = CREAM) => G.parts.push({ s, x, y, c, t: 0 });
+const buzz = ms => { if (fxOn('haptic') && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };   // OPTION haptic: Android only, iOS Safari has no vibrate
 /* OPTION fx: small world-space particles (x along the road, y above the ground) */
 function puff(x, y, n, o = {}) {
   if (REDUCED) return;
@@ -526,10 +527,10 @@ function step(dt) {
     p.selfie -= dt;
     if (!p.snapped && p.selfie < 0.7) {
       p.snapped = true; flash = fxOn('flash') ? 0.22 : 0.1; SFX.snap();
-      if (fxOn('flash')) { const f = G.ents.find(e => e.t === 'fan' && e.sel > 0); if (f) { puff(f.x - 11, 27, 1, { k: 1, s: 6, c: '#ffffff', l: 0.28, vx: 0, vy: 0, vu: 0, g: 0, v: 0, sp: 0 }); puff(f.x - 11, 27, 6, { k: 1, s: 2, c: '#fff4c0', l: 0.4, v: 90, vy: 0, vu: 50, g: 0, sp: 0 }); } say('SNAP!', p.x, 78, '#ffffff'); }
+      if (fxOn('flash')) { const f = G.ents.find(e => e.t === 'fan' && e.sel > 0); if (f) { puff(f.x - 11, 27, 1, { k: 1, s: 6, c: '#ffffff', l: 0.28, vx: 0, vy: 0, vu: 0, g: 0, v: 0, sp: 0 }); puff(f.x - 11, 27, 6, { k: 1, s: 2, c: '#fff4c0', l: 0.4, v: 90, vy: 0, vu: 50, g: 0, sp: 0 }); } say('SNAP!', p.x, 62, '#ffffff'); buzz([30, 40, 30]); }
     }
     if (p.selfie <= 0) { p.inv = 0.8; p.snapped = false; }
-  } else if (input.buf > 0 && !p.air) { p.vy = 310; p.air = true; input.buf = 0; SFX.jump(); if (fxOn('dust')) puff(p.x - 6, 1, 5, { vx: -20, v: 50 }); }
+  } else if (input.buf > 0 && !p.air) { buzz(6); p.vy = 310; p.air = true; input.buf = 0; SFX.jump(); if (fxOn('dust')) puff(p.x - 6, 1, 5, { vx: -20, v: 50 }); }
   if (p.air) {
     if (!input.held && p.vy > 200) p.vy = 200;
     p.vy -= 950 * dt; p.y += p.vy * dt;
@@ -548,12 +549,12 @@ function step(dt) {
       if (e.mode === 'rush') { if (dx < 150) e.act = true; if (e.act) e.x -= 60 * dt; }
       if (p.inv <= 0 && p.selfie <= 0 && Math.abs(dx) < 9 && p.y < 23) {
         e.done = true; e.sel = 1.25; e.x = p.x + 12; p.selfie = 1.25; G.selfies++; shake = REDUCED ? 0 : 0.2;
-        SFX.oops(); say('SELFIE!', p.x, 50, PINK);
+        SFX.oops(); say('SELFIE!', p.x, 50, PINK); buzz(70);
       }
     } else if (!e.got && Math.abs(dx) < 11 && p.y < e.y + 7 && p.y + 30 > e.y - 7) {
       e.got = true;
-      if (e.t === 'usb') { G.usb++; SFX.usb(); if (fxOn('usb')) { puff(e.x, e.y, 7, { k: 1, s: 2, c: '#ff8cc0', l: 0.4, v: 80, vy: 0, vu: 40, g: -20, sp: 0 }); puff(e.x, e.y, 3, { k: 1, s: 1, c: '#ffffff', l: 0.3, v: 50, vy: 10, vu: 30, g: -20, sp: 0 }); say('+1', e.x, e.y + 8, '#ff8cc0'); G.pop = 0.18; } }
-      else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); if (fxOn('usb')) puff(e.x, e.y, 8, { k: 1, s: 2, c: GOLD, l: 0.45, v: 90, vy: 0, vu: 50, g: -20, sp: 0 }); }
+      if (e.t === 'usb') { G.usb++; SFX.usb(); buzz(8); if (fxOn('usb')) { puff(e.x, e.y, 7, { k: 1, s: 2, c: '#ff8cc0', l: 0.4, v: 80, vy: 0, vu: 40, g: -20, sp: 0 }); puff(e.x, e.y, 3, { k: 1, s: 1, c: '#ffffff', l: 0.3, v: 50, vy: 10, vu: 30, g: -20, sp: 0 }); say('+1', e.x, e.y + 8, '#ff8cc0'); G.pop = 0.18; } }
+      else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); buzz(15); if (fxOn('usb')) puff(e.x, e.y, 8, { k: 1, s: 2, c: GOLD, l: 0.45, v: 90, vy: 0, vu: 50, g: -20, sp: 0 }); }
     }
   }
   if (fxOn('dust') && !p.air && p.selfie <= 0 && Math.floor(G.clock * 7) !== Math.floor((G.clock + dt) * 7)) puff(p.x - 9, 1, 1, { vx: -25, v: 10, vy: 6, vu: 8, l: 0.3, s: 1 });
