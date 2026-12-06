@@ -535,7 +535,7 @@ function step(dt) {
   if (p.selfie > 0) {
     p.selfie -= dt;
     if (!p.snapped && p.selfie < 0.7) {
-      p.snapped = true; flash = fxOn('flash') ? 0.22 : 0.1; SFX.snap();
+      p.snapped = true; flash = fxOn('flash') && !REDUCED ? 0.22 : 0.1; SFX.snap();
       if (fxOn('flash')) { const f = G.ents.find(e => e.t === 'fan' && e.sel > 0); if (f) { puff(f.x - 11, 27, 1, { k: 1, s: 6, c: '#ffffff', l: 0.28, vx: 0, vy: 0, vu: 0, g: 0, v: 0, sp: 0 }); puff(f.x - 11, 27, 6, { k: 1, s: 2, c: '#fff4c0', l: 0.4, v: 90, vy: 0, vu: 50, g: 0, sp: 0 }); } say('SNAP!', p.x, 62, '#ffffff'); buzz([30, 40, 30]); }
     }
     if (p.selfie <= 0) { p.inv = 0.8; p.snapped = false; }
@@ -658,7 +658,7 @@ function drawPlay() {
   for (const q of G.parts) text(q.s, X(q.x), gy - q.y - q.t * 26, 1, q.c, 0.5);
   drawFore(G.lvl, cam);
   cx.restore();
-  if (flash > 0) { cx.fillStyle = fxOn('flash') ? 'rgba(255,250,240,' + Math.min(0.9, flash / 0.22 * 0.9).toFixed(2) + ')' : 'rgba(255,244,230,.5)'; cx.fillRect(0, 0, W, H); }
+  if (flash > 0) { cx.fillStyle = fxOn('flash') && !REDUCED ? 'rgba(255,250,240,' + Math.min(0.9, flash / 0.22 * 0.9).toFixed(2) + ')' : 'rgba(255,244,230,.5)'; cx.fillRect(0, 0, W, H); }
   drawHUD();
 }
 function drawHUD() {
