@@ -293,6 +293,11 @@ the booking form and admin publishing will fail locally, which is expected.
 
 - Large image pushes need `git config http.postBuffer 524288000` (already set).
 - Stale `.git/index.lock` is common: `rm -f .git/index.lock` and retry.
+- **Dec 26 2026, Sunbar (added 2026-12-16):** Just Show Up Christmas House Party, Sunbar Patio, 9 PM–2 AM, with Manilo,
+  Cy Heck and Lore. Details link = Sunbar's own event page (https://www.sunbaraz.com/event-info/christmas-house-party);
+  flyer `images/flyers/sunbar-christmas-dec26.jpg` from that page. The page gives no price or age limit, so the site
+  says neither. GRLS CRY's own set time isn't on the public flyer, so it stays off the site. When it's played: set `past`, drop its row
+  and MusicEvent as below, and add MANILO, CY HECK and LORE to the ticker.
 - **Upcoming now (2026-12-03): New Year Recovery, Sat Jan 2 2027, The Drop PHX** (Nite Shift + Vibrations; Luke:
   "add now"). Tickets = the venue's event page; flyer `images/flyers/new-year-recovery-jan2.jpg` (from that page).
   No set time on the site: Vibrations posts set times the weekend of Dec 5–6. Almost Famous Nov 28 is `past` (played).
