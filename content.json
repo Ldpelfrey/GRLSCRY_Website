@@ -351,6 +351,17 @@
   ],
   "events": [
     {
+      "date": "Dec 26",
+      "venue": "Sunbar",
+      "location": "Tempe, AZ",
+      "type": "Just Show Up: Christmas House Party · 9 PM–2 AM",
+      "status": "live",
+      "full_venue": "Sunbar Patio, 24 W 5th St",
+      "flyer": "images/flyers/sunbar-christmas-dec26.jpg",
+      "link": "https://www.sunbaraz.com/event-info/christmas-house-party",
+      "link_text": "Details"
+    },
+    {
       "date": "Dec 30–31",
       "venue": "Decadence Arizona",
       "location": "Avondale, AZ",
