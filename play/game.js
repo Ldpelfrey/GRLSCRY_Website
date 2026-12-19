@@ -372,8 +372,11 @@ function buildBG(i) {
   return o;
 }
 function drawBar(L, bg, sx, t) {
-  cx.drawImage(bg.bar, sx, gy - 120);
-  text('SUNBAR', sx + 115, gy - 116, 2, CREAM, 0.5, '#7a2a55');
+  // OPTION sign: on a short canvas the pink SUNBAR sign sits under the HUD route bar, so the sign comes down onto the facade (?fx=sign)
+  const dy = fxOn('sign') && gy - 120 < safe.t + 6 + 46 ? 28 : 0;
+  if (dy) { cx.drawImage(bg.bar, 0, 22, 230, 98, sx, gy - 98, 230, 98); cx.drawImage(bg.bar, 0, 0, 230, 22, sx, gy - 120 + dy, 230, 22); }
+  else cx.drawImage(bg.bar, sx, gy - 120);
+  text('SUNBAR', sx + 115, gy - 116 + dy, 2, CREAM, 0.5, '#7a2a55');
   const cols = [PINK, '#ffb36b', CREAM];
   cx.lineWidth = 1;
   [[30, 62], [46, 80], [30, 98], [196, 70], [212, 88]].forEach(([x, y], k) => { cx.strokeStyle = cols[k % 3]; hexPath(cx, sx + x, gy - 120 + y, 10); cx.stroke(); });
@@ -388,10 +391,21 @@ function drawBar(L, bg, sx, t) {
 }
 const DOOR = 151;     // door centre inside the Sunbar art
 
+const CLOUDS = [[0.10, 0.20, 26, 0.020], [0.55, 0.30, 38, 0.030], [0.85, 0.45, 20, 0.025], [0.30, 0.58, 32, 0.040], [0.70, 0.70, 44, 0.050]];
+function clouds(L, cam, t) {
+  const top = 56 + safe.t, span = gy - 100 - top;      // the band between the HUD and the mountains
+  CLOUDS.forEach(([fx, fy, w, sp], k) => {
+    const y = Math.round(top + span * fy), len = W + w * 2 + 40, x = Math.round(((fx * len - cam * sp - t * 3 * (k + 1)) % len + len) % len) - w - 20;
+    const base = skyColor(L, y / gy), hi = mix(base, L.stars ? '#6a5aa8' : '#ffd9c0', 0.30), lo = mix(base, L.stars ? '#0b0b2e' : '#3a2060', 0.25), h = Math.round(w / 5) + 2;
+    cx.fillStyle = lo; cx.fillRect(x + 2, y + h - 1, w - 4, 2);
+    cx.fillStyle = hi; cx.fillRect(x, y + h - 3, w, 3); cx.fillRect(x + Math.round(w * 0.15), y + h - 5, Math.round(w * 0.45), 2); cx.fillRect(x + Math.round(w * 0.3), y + h - 7, Math.round(w * 0.25), 2);
+  });
+}
 function drawWorld(i, cam, t) {
   const L = LEVELS[i], bg = BG[i] || (BG[i] = buildBG(i));
   cx.drawImage(bg.sky, 0, 0);
   const tile = (img, f, y) => { const o = -Math.floor((cam * f) % TILE); for (let x = o; x < W; x += TILE) cx.drawImage(img, x, y); };
+  if (SKY && gy > 230) clouds(L, cam, t);
   tile(bg.mtn, 0.06, gy - 80 - 14);
   tile(bg.city, 0.2, gy - 90);
   tile(bg.near, 0.5, gy - 96);
@@ -464,25 +478,53 @@ const SFX = {
 let state = 'title', G = null, T = 0, cardT = 0, prevFit = 0, flash = 0, shake = 0, btns = [], best = null, endT = 0, paused = false;
 try { best = JSON.parse(localStorage.getItem('gc-best') || 'null'); } catch (e) {}
 const input = { held: false, buf: 0 };
+const SKY = Q.has('sky');   // ?sky=1: option, fills the empty sky band on tall portrait screens with drifting clouds (look not decided; default is off)
+const FXQ = (Q.get('fx') || '').split(','), fxOn = n => FXQ.includes('1') || FXQ.includes(n);   // ?fx=1 all options, or ?fx=dust,flash,usb,haptic,finish,close,sign,tense
+const LOG = Q.has('log');   // ?log=1: per-level counters on screen and in the console, for tuning from real plays
 const BOT = Q.has('bot'), TS = +Q.get('ts') || 1, CARD = Q.has('card');   // ?card=1: title art only, for the link-preview image
 
 function newRun(lvl = 0) {
-  G = { lvl, clock: CLOCK, usb: 0, usbAll: 0, selfies: 0, donuts: 0, parts: [], ents: [], dist: 0,
+  G = { lvl, fx: [], clock: CLOCK, usb: 0, usbAll: 0, selfies: 0, donuts: 0, parts: [], ents: [], dist: 0,
     p: { x: 0, y: 0, vy: 0, air: false, energy: 1, selfie: 0, inv: 0, ph: 0, snapped: false } };
   loadLevel(lvl);
+}
+function logMark() { G.mark = { usb: G.usb, selfies: G.selfies, donuts: G.donuts, clock: G.clock, usbAll: G.usbAll }; }
+function logLevel(kind) {
+  if (!LOG) return;
+  const m = G.mark || { usb: 0, selfies: 0, donuts: 0, clock: CLOCK, usbAll: 0 };
+  G.log = G.log || [];
+  G.log.push({ level: G.lvl + 1, end: kind, usb: G.usb - m.usb, usbOf: G.ents.filter(e => e.t === 'usb').length, selfies: G.selfies - m.selfies, donuts: G.donuts - m.donuts,
+    secondsUsed: Math.round((m.clock - G.clock) * 10) / 10, clockLeft: Math.round(G.clock * 10) / 10 });
 }
 function loadLevel(i) {
   G.lvl = i; G.ents = buildLevel(i); G.usbAll += G.ents.filter(e => e.t === 'usb').length;
   Object.assign(G.p, { x: 0, y: 0, vy: 0, air: false, selfie: 0, inv: 0 });
   G.parts = [];
+  logMark();
 }
 const totalLen = LEVELS.reduce((a, l) => a + l.len, 0);
 const progress = () => (LEVELS.slice(0, G.lvl).reduce((a, l) => a + l.len, 0) + Math.min(G.p.x, LEVELS[G.lvl].len)) / totalLen;
 const speedOf = p => p.selfie > 0 ? 0 : 66 + 52 * Math.sqrt(p.energy);
 const say = (s, x, y, c = CREAM) => G.parts.push({ s, x, y, c, t: 0 });
+const buzz = ms => { if (fxOn('haptic') && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };   // OPTION haptic: Android only, iOS Safari has no vibrate
+/* OPTION fx: small world-space particles (x along the road, y above the ground) */
+function puff(x, y, n, o = {}) {
+  if (REDUCED) return;
+  for (let i = 0; i < n; i++) G.fx.push({ x: x + (rnd() - 0.5) * (o.sp || 6), y, vx: (o.vx || 0) + (rnd() - 0.5) * (o.v || 40), vy: (o.vy || 10) + rnd() * (o.vu || 22), g: o.g == null ? -30 : o.g, t: 0, l: (o.l || 0.35) * (0.7 + rnd() * 0.6), c: o.c || '#f2e3c8', s: o.s || 2, k: o.k || 0 });
+}
+function updateFx(dt) {
+  for (const f of G.fx) { f.t += dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += f.g * dt; }
+  G.fx = G.fx.filter(f => f.t < f.l); if (G.fx.length > 80) G.fx.splice(0, G.fx.length - 80);
+}
 
 function step(dt) {
   const p = G.p, L = LEVELS[G.lvl];
+  if (G.fin > 0) {                                  // OPTION finish: a short run through the Sunbar gate before the end screen
+    G.fin -= dt; p.x += 36 * dt; p.ph += 36 * dt / 50 * TAU; updateFx(dt);
+    for (const q of G.parts) q.t += dt;
+    if (G.fin <= 0) { G.fin = -1; finish(G.usb ? 'win' : 'nousb'); }
+    return;
+  }
   G.clock -= dt;
   if (G.clock <= 0) { G.clock = 0; return finish('lose'); }
   if (G.clock < 10 && Math.floor(G.clock) !== Math.floor(G.clock + dt)) SFX.tick();
@@ -492,13 +534,16 @@ function step(dt) {
   if (BOT) botThink();
   if (p.selfie > 0) {
     p.selfie -= dt;
-    if (!p.snapped && p.selfie < 0.7) { p.snapped = true; flash = 0.1; SFX.snap(); }
+    if (!p.snapped && p.selfie < 0.7) {
+      p.snapped = true; flash = fxOn('flash') && !REDUCED ? 0.22 : 0.1; SFX.snap();
+      if (fxOn('flash')) { const f = G.ents.find(e => e.t === 'fan' && e.sel > 0); if (f) { puff(f.x - 11, 27, 1, { k: 1, s: 6, c: '#ffffff', l: 0.28, vx: 0, vy: 0, vu: 0, g: 0, v: 0, sp: 0 }); puff(f.x - 11, 27, 6, { k: 1, s: 2, c: '#fff4c0', l: 0.4, v: 90, vy: 0, vu: 50, g: 0, sp: 0 }); } say('SNAP!', p.x, 62, '#ffffff'); buzz([30, 40, 30]); }
+    }
     if (p.selfie <= 0) { p.inv = 0.8; p.snapped = false; }
-  } else if (input.buf > 0 && !p.air) { p.vy = 310; p.air = true; input.buf = 0; SFX.jump(); }
+  } else if (input.buf > 0 && !p.air) { buzz(6); p.vy = 310; p.air = true; input.buf = 0; SFX.jump(); if (fxOn('dust')) puff(p.x - 6, 1, 5, { vx: -20, v: 50 }); }
   if (p.air) {
     if (!input.held && p.vy > 200) p.vy = 200;
     p.vy -= 950 * dt; p.y += p.vy * dt;
-    if (p.y <= 0) { p.y = 0; p.vy = 0; p.air = false; }
+    if (p.y <= 0) { if (fxOn('dust')) puff(p.x - 2, 2, 9, { v: 100, vy: 8, vu: 22, l: 0.45, s: 3 }); p.y = 0; p.vy = 0; p.air = false; }
   }
   const v = speedOf(p);
   p.x += v * dt; p.ph += v * dt / 50 * TAU;
@@ -511,21 +556,27 @@ function step(dt) {
       if (e.done) continue;
       if (e.mode === 'walk') e.x -= 22 * dt;
       if (e.mode === 'rush') { if (dx < 150) e.act = true; if (e.act) e.x -= 60 * dt; }
+      if (fxOn('close') && !e.cl && dx < -9 && p.air && p.y < 32) { e.cl = true; say('CLOSE!', p.x, 44, '#9fe8ff'); puff(p.x - 4, p.y + 4, 6, { k: 1, s: 2, c: '#9fe8ff', l: 0.35, v: 70, vy: 0, vu: 30, g: -20, sp: 0 }); }
       if (p.inv <= 0 && p.selfie <= 0 && Math.abs(dx) < 9 && p.y < 23) {
         e.done = true; e.sel = 1.25; e.x = p.x + 12; p.selfie = 1.25; G.selfies++; shake = REDUCED ? 0 : 0.2;
-        SFX.oops(); say('SELFIE!', p.x, 50, PINK);
+        SFX.oops(); say('SELFIE!', p.x, 50, PINK); buzz(70);
       }
     } else if (!e.got && Math.abs(dx) < 11 && p.y < e.y + 7 && p.y + 30 > e.y - 7) {
       e.got = true;
-      if (e.t === 'usb') { G.usb++; SFX.usb(); }
-      else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); }
+      if (e.t === 'usb') { G.usb++; SFX.usb(); buzz(8); if (fxOn('usb')) { puff(e.x, e.y, 7, { k: 1, s: 2, c: '#ff8cc0', l: 0.4, v: 80, vy: 0, vu: 40, g: -20, sp: 0 }); puff(e.x, e.y, 3, { k: 1, s: 1, c: '#ffffff', l: 0.3, v: 50, vy: 10, vu: 30, g: -20, sp: 0 }); say('+1', e.x, e.y + 8, '#ff8cc0'); G.pop = 0.18; } }
+      else { p.energy = Math.min(1, p.energy + 0.45); G.donuts++; SFX.donut(); say('REFUEL', p.x, 48, GOLD); buzz(15); if (fxOn('usb')) puff(e.x, e.y, 8, { k: 1, s: 2, c: GOLD, l: 0.45, v: 90, vy: 0, vu: 50, g: -20, sp: 0 }); }
     }
   }
+  if (fxOn('dust') && !p.air && p.selfie <= 0 && Math.floor(G.clock * 7) !== Math.floor((G.clock + dt) * 7)) puff(p.x - 9, 1, 1, { vx: -25, v: 10, vy: 6, vu: 8, l: 0.3, s: 1 });
+  updateFx(dt); G.pop = Math.max(0, (G.pop || 0) - dt);
   for (const q of G.parts) q.t += dt;
   G.parts = G.parts.filter(q => q.t < 0.9);
   if (p.x >= L.len) {
-    if (G.lvl < LEVELS.length - 1) { prevFit = L.fit; state = 'card'; cardT = 0; AU.music = false; loadLevel(G.lvl + 1); }
-    else finish(G.usb ? 'win' : 'nousb');
+    if (G.lvl < LEVELS.length - 1) { logLevel('next'); prevFit = L.fit; state = 'card'; cardT = 0; AU.music = false; loadLevel(G.lvl + 1); }
+    else if (fxOn('finish') && !G.fin) {
+      G.fin = 0.95; SFX.win(); say('MADE IT!', p.x, 52, GOLD);
+      [PINK, GOLD, CREAM, '#9fe8ff'].forEach(c => puff(p.x + 16, 62, 16, { k: 0, s: 2, c, l: 1.1, v: 160, vy: 50, vu: 120, g: -190, sp: 40 }));
+    } else finish(G.usb ? 'win' : 'nousb');
   }
 }
 function botThink() {
@@ -539,6 +590,7 @@ function botThink() {
 }
 function finish(kind) {
   state = kind; endT = 0; AU.music = false;
+  if (LOG) { logLevel(kind); console.log('GC-LOG ' + kind + ' total usb ' + G.usb + '/' + G.usbAll + ', selfies ' + G.selfies + ', donuts ' + G.donuts + ', clock left ' + Math.round(G.clock * 10) / 10); console.table(G.log); }
   if (kind === 'lose') SFX.lose(); else {
     SFX.win();
     if (!best || G.usb > best.usb || (G.usb === best.usb && G.clock > best.spare)) { best = { usb: G.usb, spare: Math.round(G.clock * 10) / 10 }; try { localStorage.setItem('gc-best', JSON.stringify(best)); } catch (e) {} }
@@ -597,10 +649,20 @@ function drawPlay() {
   const fit = L.fit, img = playerSprite(p, fit);
   shadow(px, p.air ? 8 : 12);
   if (!(p.inv > 0 && Math.floor(T * 14) % 2)) cx.drawImage(img, px - 16, gy - GROUND - 1 - Math.round(p.y));
+  for (const f of G.fx) {
+    cx.globalAlpha = Math.max(0, 1 - f.t / f.l); cx.fillStyle = f.c;
+    const fx = X(f.x), fy = Math.round(gy - f.y);
+    if (f.k === 1) { cx.fillRect(fx - f.s, fy, f.s * 2 + 1, 1); cx.fillRect(fx, fy - f.s, 1, f.s * 2 + 1); } else cx.fillRect(Math.round(fx), fy, f.s, f.s);
+  }
+  cx.globalAlpha = 1;
   for (const q of G.parts) text(q.s, X(q.x), gy - q.y - q.t * 26, 1, q.c, 0.5);
   drawFore(G.lvl, cam);
   cx.restore();
-  if (flash > 0) { cx.fillStyle = 'rgba(255,244,230,.5)'; cx.fillRect(0, 0, W, H); }
+  if (flash > 0) { cx.fillStyle = fxOn('flash') && !REDUCED ? 'rgba(255,250,240,' + Math.min(0.9, flash / 0.22 * 0.9).toFixed(2) + ')' : 'rgba(255,244,230,.5)'; cx.fillRect(0, 0, W, H); }
+  if (fxOn('tense') && G.clock < 10 && G.clock > 0) {   // OPTION tense: red edge glow in the last 10 s, pulsing (steady under reduced motion)
+    const a = REDUCED ? 0.3 : 0.2 + 0.14 * Math.sin(T * 5), g = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.32, W / 2, H / 2, Math.hypot(W, H) * 0.55);
+    g.addColorStop(0, 'rgba(255,77,94,0)'); g.addColorStop(1, 'rgba(255,77,94,' + a.toFixed(3) + ')'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  }
   drawHUD();
 }
 function drawHUD() {
@@ -619,13 +681,14 @@ function drawHUD() {
   const rx = W - 6 - safe.r;
   cx.fillStyle = INK; cx.fillRect(rx - 13, y0 - 1, 14, 14); cx.fillStyle = CREAM; cx.fillRect(rx - 9, y0 + 2, 2, 8); cx.fillRect(rx - 5, y0 + 2, 2, 8);
   btns.push({ x: rx - 22, y: 0, w: 28 + safe.r, h: y0 + 22, fn: () => { paused = true; AU.music = false; } });
-  text(String(G.usb), rx - 20, y0 + 3, 1, CREAM, 1); cx.drawImage(USB, rx - 20 - textW(String(G.usb)) - 12, y0 - 1);
+  text(String(G.usb), rx - 20, y0 + 3, 1, fxOn('usb') && G.pop > 0 ? '#ff8cc0' : CREAM, 1); cx.drawImage(USB, rx - 20 - textW(String(G.usb)) - 12, y0 - 1);
   // route
   const by = y0 + 30, bx = x0, bw2 = W - x0 - 6 - safe.r;
   cx.fillStyle = INK; cx.fillRect(bx - 1, by - 1, bw2 + 2, 4); cx.fillStyle = '#3a2760'; cx.fillRect(bx, by, bw2, 2);
   cx.fillStyle = PINK; cx.fillRect(bx, by, Math.round(bw2 * progress()), 2);
   let acc = 0; for (const l of LEVELS.slice(0, -1)) { acc += l.len; cx.fillStyle = CREAM; cx.fillRect(bx + Math.round(bw2 * acc / totalLen), by - 1, 1, 4); }
   cx.fillStyle = CREAM; cx.fillRect(bx + Math.round(bw2 * progress()) - 1, by - 2, 3, 6);
+  if (LOG) { const m = G.mark; text('U' + (G.usb - m.usb) + '/' + G.ents.filter(e => e.t === 'usb').length + ' S' + (G.selfies - m.selfies) + ' D' + (G.donuts - m.donuts), W / 2, by + 8, 1, GOLD, 0.5); }
   text('L' + (G.lvl + 1), bx, by + 6, 1, '#c9b6e6'); text('SUNBAR', bx + bw2, by + 6, 1, '#c9b6e6', 1);
 }
 function drawTitle() {
@@ -636,14 +699,15 @@ function drawTitle() {
   const sc = W >= 300 ? 4 : 3, ty = Math.max(18 + safe.t, Math.round(gy * 0.16));
   text('GRLS CRY', W / 2, ty, sc, CREAM, 0.5, '#7a2a55');
   text('RUN TO SUNBAR', W / 2, ty + sc * 7 + 6, 1 + (W >= 300), PINK, 0.5);
-  const ly = ty + sc * 7 + 6 + (W >= 300 ? 26 : 18), lx = Math.round(W / 2 - 52);
+  const wide = H < 260 && W >= 280, wx = W >= 340 ? Math.round(W / 2 - 130) : 10;                         // phone on its side: legend left, prompts right, so nothing sits on the runners
+  const ly = ty + sc * 7 + 6 + (W >= 300 ? 26 : 18), lx = wide ? wx : Math.round(W / 2 - 52);
   cx.drawImage(USB, lx, ly - 2); text('GRAB THE USBS', lx + 16, ly + 2, 1);
   cx.drawImage(DONUT, lx - 2, ly + 15); text('DONUTS = PACE', lx + 16, ly + 17, 1);
   cx.drawImage(HEART, lx, ly + 30); text('JUMP THE SELFIES', lx + 16, ly + 31, 1);
   if (CARD) return;
-  const hy = H - gy > 100 ? gy + 50 : ly + 48;
-  if (Math.floor(T * 1.6) % 2) text(('ontouchstart' in window) ? 'TAP TO RUN' : 'TAP OR PRESS SPACE', W / 2, hy, 1, CREAM, 0.5);
-  text('HOLD FOR A HIGHER JUMP', W / 2, hy + 12, 1, '#c9b6e6', 0.5);
+  const hy = wide ? ly + 4 : H - gy > 100 ? gy + 50 : ly + 48, hx = wide ? (W >= 340 ? Math.round(W / 2 + 80) : W - 74) : W / 2;
+  if (Math.floor(T * 1.6) % 2) text(('ontouchstart' in window) ? 'TAP TO RUN' : 'TAP OR PRESS SPACE', hx, hy, 1, CREAM, 0.5);
+  text('HOLD FOR A HIGHER JUMP', hx, hy + 12, 1, '#c9b6e6', 0.5);
   if (best && H - gy > 100) text('BEST ' + best.usb + ' USBS, ' + fmt(best.spare) + ' EARLY', W / 2, hy + 26, 1, GOLD, 0.5);
   const bw = 74, by = H - 22 - safe.b;
   button('SOUND ' + (AU.on ? 'ON' : 'OFF'), 6 + safe.l, by, bw, 16, () => setSound(!AU.on));
@@ -675,7 +739,7 @@ function drawEnd() {
     text('LATE.', W / 2, top + 6, 3, RED, 0.5);
     text('SET TIME CAME AND WENT.', W / 2, top + 34, 1, CREAM, 0.5);
     big(DUDE[LEVELS[G.lvl].fit].stand, W / 2 - CW * sc / 2, gy - GROUND * sc - sc, sc);
-    text(Math.round(progress() * 100) + '% OF THE WAY TO SUNBAR', W / 2, gy + 10, 1, '#c9b6e6', 0.5);
+    text(Math.round(progress() * 100) + '% OF THE WAY TO SUNBAR', W / 2, tall ? gy + 10 : top + 46, 1, '#c9b6e6', 0.5);
   } else {
     // the booth, side on like the Sunbar photos
     const u = tall ? (W >= 240 ? 4 : 3) : 2, floor = top + (tall ? 40 : 30) + 46 * u, mx = Math.round(W / 2);
@@ -705,9 +769,10 @@ function drawEnd() {
     text(G.usb + '/' + G.usbAll + ' USBS   ' + fmt(G.clock) + ' EARLY', W / 2, sy, 1, GOLD, 0.5);
     if (tall) text(G.selfies + ' SELFIE' + (G.selfies === 1 ? '' : 'S') + '   ' + G.donuts + ' DONUT' + (G.donuts === 1 ? '' : 'S'), W / 2, sy + 11, 1, '#c9b6e6', 0.5);
   }
+  if (LOG && H > 300 && G.log) G.log.forEach((r, i) => text('L' + r.level + ' U' + r.usb + '/' + r.usbOf + ' S' + r.selfies + ' D' + r.donuts + ' T' + r.secondsUsed, W / 2, H - 14 - safe.b - (G.log.length - 1 - i) * 9, 1, '#c9b6e6', 0.5));
   if (endT > 0.7) {
-    const side = W >= 260, bw = side ? 110 : Math.min(150, W - 24), bh = 24;
-    const by = Math.min(H - (side ? bh : bh * 2 + 6) - 10 - safe.b, lose ? gy + 28 : top + 40 + 46 * (tall ? (W >= 240 ? 4 : 3) : 2) + 40);
+    const side = W >= 260, bw = side ? 110 : Math.min(150, W - 24), bh = tall ? 24 : 20;
+    const by = Math.min(H - (side ? bh : bh * 2 + 6) - (tall ? 10 : 4) - safe.b, lose ? gy + 28 : top + 40 + 46 * (tall ? (W >= 240 ? 4 : 3) : 2) + 40);
     button('RUN IT BACK', side ? W / 2 - bw - 4 : Math.round(W / 2 - bw / 2), by, bw, bh, start, true);
     button('SEE THE SHOWS', side ? W / 2 + 4 : Math.round(W / 2 - bw / 2), side ? by : by + bh + 6, bw, bh, () => { location.href = '/#events'; });
   }
@@ -777,7 +842,10 @@ function resize() {
   safe = { t: n('paddingTop'), r: n('paddingRight'), b: n('paddingBottom'), l: n('paddingLeft') };
   for (const k in BG) delete BG[k];
 }
-addEventListener('resize', resize); addEventListener('orientationchange', resize);
+/* build the backdrops one per tick while the title is up, so the level change does not freeze a phone for ~0.4 s */
+let warmT = 0;
+function warm() { clearTimeout(warmT); let i = 0; const next = () => { if (i < LEVELS.length) { if (!BG[i]) BG[i] = buildBG(i); i++; warmT = setTimeout(next, 120); } }; warmT = setTimeout(next, 250); }
+addEventListener('resize', () => { resize(); warm(); }); addEventListener('orientationchange', () => { resize(); warm(); });
 
 /* ---------- sprite sheet (debug + the outfit line-up) ---------- */
 function sheet() {
@@ -793,11 +861,11 @@ function sheet() {
 
 if (Q.has('sheet')) sheet();
 else {
-  resize();
+  resize(); warm();
   if (BOT) { start(); }
   const end = Q.get('end');
   if (end) { newRun(); G.lvl = 2; G.usb = end === 'nousb' ? 0 : 31; G.usbAll = 58; G.clock = end === 'lose' ? 0 : 11.4; G.selfies = 2; G.donuts = 9; G.p.x = 1400; BG[2] = buildBG(2); state = end; endT = 1; }
-  window.__gc = { get state() { return state; }, get G() { return G; }, get paused() { return paused; }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
+  window.__gc = { get log() { return G && G.log; }, get state() { return state; }, get G() { return G; }, get paused() { return paused; }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
   requestAnimationFrame(frame);
 }
 })();
