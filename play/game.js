@@ -479,7 +479,7 @@ let state = 'title', G = null, T = 0, cardT = 0, prevFit = 0, flash = 0, shake =
 try { best = JSON.parse(localStorage.getItem('gc-best') || 'null'); } catch (e) {}
 const input = { held: false, buf: 0 };
 const SKY = Q.has('sky');   // ?sky=1: option, fills the empty sky band on tall portrait screens with drifting clouds (look not decided; default is off)
-const FXQ = (Q.get('fx') || '').split(','), fxOn = n => FXQ.includes('1') || FXQ.includes(n);   // ?fx=1 all options, or ?fx=dust,flash,usb,haptic,finish,close,sign,tense
+const FXQ = (Q.get('fx') || '').split(','), FXDEF = ['sign'], fxOn = n => FXQ.includes('1') || FXQ.includes(n) || (FXDEF.includes(n) && !FXQ.includes('-' + n));   // ?fx=1 all options, or ?fx=dust,flash,usb,haptic,finish,close,sign,tense; sign is on by default (Luke 12-20), ?fx=-sign turns it off
 const LOG = Q.has('log');   // ?log=1: per-level counters on screen and in the console, for tuning from real plays
 const BOT = Q.has('bot'), TS = +Q.get('ts') || 1, CARD = Q.has('card');   // ?card=1: title art only, for the link-preview image
 
