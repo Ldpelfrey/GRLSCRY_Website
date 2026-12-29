@@ -262,13 +262,14 @@ stylesheet; it overrides the older rules above it.
 
 ## Shop
 
-Since 2026-12-29 a store section, `#shop` (`grlscry.com/#shop` works as an Instagram bio link): a lead (the tee's back print as
-headline, rooftop photo with a baby tee card), a product grid (`#c-shop-grid`), and a "Two fits, made to order" block. Luke
-pasted the layout to iterate on ("PAUSE." editorial shop); the look is the site's own. CSS: the "STORE 2026-12-29" block.
+`#shop` (`grlscry.com/#shop` works as an Instagram bio link) copies the layout of lowheads.com (Luke 2026-12-29: "its too wordy
+and messy go copy lowheads"; that replaced an editorial version from the same day). A white wall of tee cut-outs with no words on
+it; a tap opens one full-screen product view. Keep it that short: no headline, no intro, no selling copy. CSS: the
+"STORE 2026-12-29" block.
 
-- **Products** live in `content.json` `shop.products[]`: `sku, name, blurb, price, shipping, ships_note, sizes, images` (first one
-  shows first), `image_labels, dims` ("S, length, chest, shoulder, sleeve" in inches), `sold_out, stripe_payment_links`. No sizes
-  = one link under the key `one`. The grid lays out three or four products.
+- **Products** live in `content.json` `shop.products[]`: `sku, name, blurb, price, shipping, ships_note, sizes, images` (cut-outs:
+  the first is the big one on the wall, the second the small one), `image_labels, photos` (worn photos, product view only),
+  `dims` ("S, length, chest, shoulder, sleeve" in inches), `sold_out, stripe_payment_links`. No sizes = one link under the key `one`.
 
 | sku | Product | Price | Blank (Tapstitch, USA fulfilment) |
 |---|---|---|---|
@@ -276,12 +277,19 @@ pasted the layout to iterate on ("PAUSE." editorial shop); the look is the site'
 | `BABY-GG` | Baby Tee, Good Girls, S-L | $35 + $6 | `RU0007` Baby Tee Seamless, 200 gsm |
 | `BABY-BD` | Baby Tee, But Daddy, S-L | $35 + $6 | `RU0007` |
 
-- **After changing a product or `shopCard()`:** `python3 tools/store_static.py` (rewrites the static cards in `index.html` from
-  `content.json`), then `python3 tools/csp_hashes.py`. `tools/audit_static.py` checks both. An admin save changes only
-  `content.json`: the page shows it at once, the static copy catches up at the next run.
-- **Checkout:** Stripe hosted, a **Payment Link per size** (plain `<a>` to `https://buy.stripe.com/...`, same tab), with
+- **Wall** (`.sw`, pieces `.sw-i`): all first images, then all second images, placed by `:nth-child` slots (`--x --y --w` in percent,
+  `--r` degrees), one set for desktop and one for phones. 7 or 8 pieces get `.more` (taller on phones), over 8 get `.many` (a plain
+  grid). The names are in the image alts.
+- **Product view:** one `<dialog class="pdv" id="shop-<sku>">` each. Opening adds `#shop-<sku>` to the address, so Back closes it and
+  the address can be shared. Lenis and the page scroll stop while it is open.
+- **White section:** `#shop` sits above the `#bgc` canvas (`z-index: 1`), and `html.on-white` hides the scanlines, grain and dither
+  while it is on screen; without either the white turns grey.
+- **After changing a product or `shopView()` / `shopHtml()`:** `python3 tools/store_static.py` (rewrites the static store in
+  `index.html` from `content.json`), then `python3 tools/csp_hashes.py`. `tools/audit_static.py` checks both. An admin save changes
+  only `content.json`: the page shows it at once, the static copy catches up at the next run.
+- **Checkout:** Stripe hosted, a **Payment Link per size** (`https://buy.stripe.com/...`, same tab), with
   `?client_reference_id=<sku>-<size>`. Each Stripe product is named with its size, so the size prints on the receipt. No Stripe
-  script, no publishable key, no overlay cart (it fights Lenis for the scroll lock). **Never add a Stripe size dropdown.**
+  script, no publishable key, no cart. **Never add a Stripe size dropdown.**
   The amount charged is set in Stripe; `price` and `shipping` in `content.json` are page text only.
 - `tools/stripe_setup.py test|live` (re)creates products, prices, the shipping rate and links for skus `TEE` and `BABY-*`,
   using `STRIPE_{TEST,LIVE}_RESTRICTED_KEY` from the credentials file; in live mode it fills empty links in `content.json`.
@@ -289,9 +297,9 @@ pasted the layout to iterate on ("PAUSE." editorial shop); the look is the site'
   holds Sleeper's *test-mode* "Trend Radar" product.
 - **Fulfilment is manual.** Tapstitch has no public API; orders are typed in by hand. **Change `dims` if a blank changes.**
   Tapstitch allows 1-3 cm of variation.
-- **Photos:** `images/shop/` (the baby tee shoot; Good Girls back is cropped above the waistband). The photographer's name is
-  not known. `images/tee-{back,front}.jpg` are the boxy mockups (4:5 `#1A1A1A` cards).
-- `sold_out: true` on a product swaps its button for "Sold Out" and hides its sizes and chart.
+- **Pictures** (`images/shop/`): `cut-*` are cut from the Tapstitch mockups (`~/Client-Sites/grls-cry/mockups/`) and Luke's boxy
+  mockup PSD; the rest is the baby tee shoot (Good Girls back is cropped above the waistband; photographer not known).
+- `sold_out: true` on a product swaps its button for "Sold out" and hides its sizes. A product with no link reads "Coming soon".
 - **Autographed Plan B** ($15 + shipping, Luke 12-29) is not on the page: what the item is, its shipping price, stock and a
   photo are open questions for Luke.
 - Store policies (shipping / refunds / terms / privacy / contact) are a collapsible block in the footer. Stripe expects these.

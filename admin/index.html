@@ -739,6 +739,8 @@
         <div class="fg"><label>Second Image Shows</label>
           <input type="text" class="p-lb2" placeholder="front" value="${esc(lb[1]||'')}"></div>
       </div>
+      <div class="fg"><label>Photos <span style="color:var(--gray);font-weight:300">(optional, one path per line; shown when the product is open)</span></label>
+        <textarea class="p-photos" placeholder="images/shop/…">${esc((d.photos||[]).join('\n'))}</textarea></div>
       <div class="fg"><label>Sizes <span style="color:var(--gray);font-weight:300">(comma separated, in display order; empty = one size)</span></label>
         <input type="text" class="p-sizes" placeholder="S, M, L" value="${esc((d.sizes||[]).join(', '))}"></div>
       <div class="fg"><label>Size Chart <span style="color:var(--gray);font-weight:300">(one line per size, inches: size, length, chest, shoulder, sleeve)</span></label>
@@ -758,6 +760,7 @@
       price: v('.p-price'), shipping: v('.p-shipping'), ships_note: v('.p-ships'),
       sizes: splitList(v('.p-sizes')),
       images: pics.map(x => x[0]), image_labels: pics.map(x => x[1]),
+      photos: v('.p-photos').split('\n').map(x => x.trim()).filter(Boolean),
       dims: v('.p-dims').split('\n').map(x => x.trim()).filter(Boolean),
       sold_out: v('.p-sold') === 'true',
       stripe_payment_links: linksOf(card)

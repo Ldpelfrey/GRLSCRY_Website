@@ -550,25 +550,6 @@
     .bg { background: transparent; color: var(--sage); border: 1px solid var(--bm); padding: 10px 22px; }
     .bg:hover { background: var(--sage-bg); border-color: var(--sage); }
 
-    /* ─── SHOP ───────────────────────────────────────────────────── */
-    .shop-size {
-      min-width: 46px; min-height: 44px; padding: 0 12px;
-      font-family: var(--mono); font-size: 12px; letter-spacing: .05em;
-      background: transparent; color: var(--gray-lt); border: 1px solid var(--border);
-      cursor: pointer; transition: all .2s var(--ease);
-    }
-    .shop-size:hover { border-color: var(--bm); color: var(--white); }
-    .shop-size[aria-pressed="true"] { background: var(--sage); border-color: var(--sage); color: #1F1F1F; }
-    .shop-buy { min-height: 52px; }
-    /* Disabled = dark fill + light grey text (7:1), not a faded sage fill (was opacity .38, 2.2:1). */
-    .shop-buy .btn[disabled] { background: var(--s2); color: var(--gray-lt); border: 1px solid var(--bm); cursor: not-allowed; pointer-events: none; }
-    .shop-soldout {
-      display: inline-flex; align-items: center; min-height: 52px;
-      font-family: var(--display); font-stretch: 112%; font-size: 20px; font-weight: 800;
-      letter-spacing: .22em; text-transform: uppercase; color: #f2e3c8; /* v2 F3: was pink */
-    }
-    .shop-fine { font-family: var(--mono); font-size: 12px; line-height: 1.8; letter-spacing: .02em; color: var(--gray-tx); margin-top: 16px; }
-
     /* ─── POLICIES (footer) ──────────────────────────────────────── */
     /* footer is a wrapping flexbox — claim a full row or this collapses
        into a narrow column beside the nav grid. */
@@ -1808,7 +1789,6 @@
     /* One left edge: every section's text starts on the gutter; past 1440px the gutter grows so content stays 1440 wide. */
     :root { --gutter: max(clamp(24px,5vw,64px), calc((100vw - 1440px) / 2)); }
     .w { max-width: none; margin: 0; padding: 0; } /* the sections already carry the gutter */
-    #shop { padding: clamp(56px,8vw,96px) var(--gutter) 0; } /* the one section that took its gutter from .w; heading no longer hugs Book's edge */
     @media (min-width: 1100px) { .ps { margin-left: 0; margin-right: 0; } #played-h { margin-left: 0; } }
     /* Running text in Archivo; IBM Plex Mono stays for data (times, durations, dates). */
     body { font-family: var(--display); font-size: 16px; line-height: 1.6; }
@@ -1848,7 +1828,7 @@
     /* Played strip bleeds to the screen edge by one gutter now that .w carries none. */
     @media (max-width: 768px) { .ps { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); } }
     /* Remaining running text: store policies, the Stripe note, contact links. */
-    .policy p, .shop-fine { font-family: var(--display); font-size: 15px; line-height: 1.6; letter-spacing: 0; text-transform: none; }
+    .policy p { font-family: var(--display); font-size: 15px; line-height: 1.6; letter-spacing: 0; text-transform: none; }
     .si { font-size: 14px; }
     .cd { font-size: 17px; font-weight: 400; line-height: 1.6; color: #e7e1d6; }
     /* Footer spans the page; Give Back lives here now. */
@@ -1944,22 +1924,6 @@
     }
     .sp-now-more a { display: inline-flex; align-items: center; min-height: 44px; }
     #fs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-    .shop-dims { margin: -10px 0 6px; max-width: 460px; }
-    .shop-dims > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: 15px; color: var(--sage); }
-    .shop-dims > summary span { text-decoration: underline; text-underline-offset: 3px; }
-    .shop-dims > summary::-webkit-details-marker { display: none; }
-    .shop-dims > summary::after { content: '+'; display: inline-block; font-family: var(--mono); }
-    .shop-dims[open] > summary::after { content: '−'; }
-    .shop-dims > summary:hover { color: var(--white); }
-    .shop-dims p { margin: 4px 0 12px; font-size: 14px; line-height: 1.6; color: var(--gray-lt); }
-    .shop-dims table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
-    .shop-dims th, .shop-dims td { padding: 9px 4px; text-align: right; font-weight: 400; color: #e7e1d6; border-bottom: 1px solid var(--border); }
-    .shop-dims th:first-child { text-align: left; padding-left: 0; }
-    .shop-dims tr > :last-child { padding-right: 0; }
-    .shop-dims thead th { font-size: 12px; color: var(--gray-lt); }
-    .shop-dims tbody th { font-weight: 500; color: var(--white); }
-    .shop-ask { margin: 16px 0 22px; font-size: 14px; line-height: 1.6; color: var(--gray-lt); }
-    .shop-ask a { color: var(--sage); text-decoration: underline; text-underline-offset: 3px; }
     #hero.cutting .ht, #hero.cutting #hero-next, #hero.cutting .hc { background: none; box-shadow: none; }
     .hero-cuts::after { content: ''; position: absolute; inset: auto 0 0; height: 62%; background: linear-gradient(to top, rgba(14,14,14,.93) 0 62%, rgba(14,14,14,0)); opacity: 0; }
     #hero.cutting .hero-cuts::after { opacity: 1; }
@@ -1968,7 +1932,7 @@
     .nb { font-family: var(--mono); }
     .reel-frame, .reel.stack .rp { border-radius: 10px; }
     footer { border-radius: 0; }
-    .bo, .shop-size { border-color: rgba(215,239,194,.45); }
+    .bo { border-color: rgba(215,239,194,.45); }
     .fg input, .fg select, .fg textarea { border-color: rgba(215,239,194,.4); }
     .cg { grid-template-rows: auto 1fr; }
     .cg > .r.d2 { grid-column: 2; grid-row: 1 / span 2; }
@@ -2004,75 +1968,122 @@
     .mob-book-row:has(.on)::before { opacity: 1; }
     .mob-book-row .mob-book { position: relative; left: auto; right: auto; bottom: auto; }
     .f-err { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #f2e3c8; }
-    #shop { scroll-margin-top: 32px; }
     @media (min-width: 901px) { .foot-email { font-size: clamp(15px, 1.35vw, 20px); white-space: nowrap; } .foot-email br { display: none; } .foot-email + .foot-give { display: block; margin-top: 14px; } }
     @media (max-width: 768px) and (max-height: 700px) { .reel.stack .rp-flyer:not(.two) img { max-height: 40svh; } }
     @media (max-width: 600px) { .evt td:nth-child(n) { width: auto; } }
     .reel:not(.stack) .reel-pin, .reel:not(.stack) .reel-frame { overflow: clip; }
 
-    /* ═══ STORE 2026-12-29 ═══ lead, product grid (content.json shop.products), fit block. */
-    #shop { padding-bottom: clamp(56px,8vw,96px); }
     /* Phone show cards: his photo is a band across the top, the flyer sits under it, so neither hides the other. */
     .reel.stack .rp-img { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 10; object-position: 50% 40%; }
     .reel.stack .rp::after { inset: 0 0 auto; height: auto; aspect-ratio: 16 / 10; background: linear-gradient(to top, #0b0b0b 0%, rgba(11,11,11,.1) 45%, rgba(11,11,11,.5) 100%); }
     .reel.stack .rp-top { position: absolute; }
     .reel.stack .rp-flyer { margin-top: -56px; }
     .reel.stack .rp-flyer:not(.two) img { max-height: 42svh; }
-    .st-lead { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: clamp(28px,5vw,72px); align-items: end; }
-    .st-line { font-family: var(--poster); font-stretch: 125%; font-weight: 800; font-size: clamp(44px,7.3vw,112px); line-height: .94; letter-spacing: -.02em; color: #f2e3c8; }
-    .st-line span { display: block; white-space: nowrap; }
-    .st-sub { margin: 28px 0 26px; max-width: 34ch; font-size: clamp(18px,1.5vw,21px); line-height: 1.5; color: #e7e1d6; }
-    .st-lead-p { position: relative; margin: 0; aspect-ratio: 3 / 4; overflow: hidden; background: var(--s1); }
-    .st-lead-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .st-feat { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding: 12px 12px 12px 20px; background: var(--black); color: #f2e3c8; text-decoration: none; }
-    .st-feat b { display: block; font-size: 17px; font-weight: 700; line-height: 1.3; }
-    .st-feat span span { font-size: 15px; color: #cfc8bb; }
-    .st-feat i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; background: var(--sage); color: #1F1F1F; font-style: normal; font-size: 20px; transition: background .25s var(--ease); }
-    .st-feat:hover i { background: var(--white); }
-    .st-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 24px; margin: clamp(72px,9vw,128px) 0 -56px; scroll-margin-top: 128px; }
-    .st-grid[data-n="1"] { grid-template-columns: minmax(0,440px); }
-    .st-grid[data-n="2"], .st-grid[data-n="4"] { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    @media (min-width: 1200px) { .st-grid[data-n="4"] { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-    .st-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; align-content: start; min-width: 0; margin-bottom: 56px; scroll-margin-top: 128px; }
-    .st-pic { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0; border: 0; overflow: hidden; background: var(--s1); cursor: pointer; }
-    .st-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s var(--ease), transform .6s var(--ease); }
-    .st-pic img + img { opacity: 0; }
-    .st-pic.flip img { opacity: 0; } .st-pic.flip img + img { opacity: 1; }
-    .st-pic:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
-    .st-turn { position: absolute; right: 0; top: 0; display: flex; align-items: center; min-height: 44px; padding: 0 16px; background: var(--black); color: var(--sage); font-size: 15px; }
-    .st-pic:hover .st-turn { color: var(--white); }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) { .st-pic:hover img { transform: scale(1.03); } }
-    .st-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin-top: 20px; color: #f2e3c8; }
-    .st-head h3 { font-size: 20px; font-weight: 700; line-height: 1.25; }
-    .st-price { font-size: 20px; font-weight: 700; line-height: 1.25; }
-    .st-price span { margin-left: 6px; font-size: 15px; font-weight: 400; color: #cfc8bb; }
-    .st-blurb, .st-ships { text-wrap: pretty; font-size: 16px; line-height: 1.55; color: #e7e1d6; }
-    .st-blurb { margin-top: 8px; }
-    .st-ships { color: #cfc8bb; }
-    .shop-sizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px,1fr)); align-content: start; gap: 8px; margin: 20px 0 12px; }
-    .shop-size { min-width: 0; padding: 0; font-size: 14px; }
-    .shop-buy .btn { width: 100%; min-height: 52px; font-size: 14px; }
-    .st-card .shop-dims { margin: 4px 0 0; max-width: none; }
-    .st-fit { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(40px,7vw,104px); align-items: center; margin-top: clamp(72px,9vw,128px); }
-    .st-h3 { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: clamp(28px,3.4vw,48px); line-height: 1.05; text-wrap: balance; color: #f2e3c8; }
-    .st-facts { display: grid; gap: 20px; margin: 32px 0 8px; }
-    .st-facts dt { font-size: 18px; font-weight: 700; color: #f2e3c8; }
-    .st-facts dd { margin: 4px 0 0; max-width: 46ch; font-size: 17px; line-height: 1.55; color: #e7e1d6; }
-    .st-fit .shop-ask { font-size: 16px; } .st-fit .shop-fine { margin-top: 0; }
-    .st-fit-p { position: relative; aspect-ratio: 1 / 1; }
-    .st-fit-p img { position: absolute; display: block; object-fit: cover; }
-    .st-fit-p img:first-child { top: 0; right: 0; width: 72%; height: 86%; }
-    .st-fit-p img:last-child { left: 0; bottom: 0; width: 46%; height: 46%; box-shadow: 0 0 0 10px var(--black); }
-    @media (max-width: 980px) { .st-grid, .st-grid[data-n="4"] { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+
+    /* ═══ STORE 2026-12-29 ═══ white wall of cut-outs, one full-screen view per product (content.json shop.products). */
+    #shop { position: relative; z-index: 1; scroll-margin-top: 32px; background: #fff; color: #000; }
+    html.on-white body::after, html.on-white #grain, html.on-white #dither { opacity: 0; }
+    html.on-white .sb-label, html.on-white #sb-pause { box-shadow: none; }
+    .sw { position: relative; max-width: 1760px; margin: 0 auto; aspect-ratio: 1440 / 830; }
+    .sw-i { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); transform: rotate(calc(var(--r) * 1deg)); transition: transform .3s var(--ease); }
+    .sw-i img { width: 100%; height: auto; }
+    .sw-i:nth-child(1) { --x: 32; --y: 13; --w: 37; --r: -4; }
+    .sw-i:nth-child(2) { --x: 3;  --y: 47; --w: 25; --r: 5; }
+    .sw-i:nth-child(3) { --x: 73; --y: 45; --w: 24; --r: -7; }
+    .sw-i:nth-child(4) { --x: 11; --y: 12; --w: 14; --r: 0; }
+    .sw-i:nth-child(5) { --x: 78; --y: 14; --w: 11; --r: 6; }
+    .sw-i:nth-child(6) { --x: 48; --y: 77; --w: 14; --r: 3; }
+    .sw-i:nth-child(7) { --x: 31; --y: 76; --w: 11; --r: -5; }
+    .sw-i:nth-child(8) { --x: 91; --y: 26; --w: 7;  --r: 0; }
+    .sw.many { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6vw 4vw; align-items: center; aspect-ratio: auto; padding: 7vw 4vw; }
+    .sw.many .sw-i { position: static; width: auto; }
+    .no-shop .lk-row[href="#shop"] { display: none; }
+    .sw-i:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
+    @media (hover: hover) { .sw-i:hover { transform: rotate(calc(var(--r) * 1deg)) scale(1.05); } }
     @media (max-width: 768px) {
-      .st-lead, .st-fit, .st-grid, .st-grid[data-n] { grid-template-columns: minmax(0,1fr); }
-      .st-line { font-size: 13vw; }
-      .st-sub { margin: 20px 0 22px; }
-      .st-lead-p { aspect-ratio: 4 / 5; }
-      .st-feat { left: 12px; right: 12px; bottom: 12px; }
-      .st-card { grid-row: auto; grid-template-rows: none; }
-      .shop-sizes { grid-template-columns: repeat(4, 1fr); }
-      .st-fit-p { order: -1; }
+      .sw { aspect-ratio: 390 / 700; }
+      .sw-i:nth-child(1) { --x: 24; --y: 7; --w: 70; --r: -4; }
+      .sw-i:nth-child(2) { --x: 4; --y: 43; --w: 52; --r: 5; }
+      .sw-i:nth-child(3) { --x: 39; --y: 70; --w: 56; --r: -6; }
+      .sw-i:nth-child(4) { --x: 68; --y: 48; --w: 27; --r: 4; }
+      .sw-i:nth-child(5) { --x: 7; --y: 75; --w: 23; --r: -3; }
+      .sw-i:nth-child(6) { --x: 5; --y: 29; --w: 18; --r: 0; }
+      .sw-i:nth-child(7) { --x: 70; --y: 62; --w: 21; --r: 5; }
+      .sw-i:nth-child(8) { --x: 9; --y: 89; --w: 19; --r: 0; }
+      .sw.more { aspect-ratio: 390 / 900; }
+      .sw.more .sw-i:nth-child(1) { --y: 5; }
+      .sw.more .sw-i:nth-child(2) { --y: 35; }
+      .sw.more .sw-i:nth-child(3) { --y: 58; }
+      .sw.more .sw-i:nth-child(4) { --x: 62; --y: 37; --w: 32; }
+      .sw.more .sw-i:nth-child(5) { --y: 62; }
+      .sw.more .sw-i:nth-child(6) { --y: 23; }
+      .sw.more .sw-i:nth-child(7) { --x: 12; --y: 82; --w: 25; }
+      .sw.more .sw-i:nth-child(8) { --x: 60; --y: 81; --w: 24; }
+      .sw.many { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; aspect-ratio: auto; padding: 48px 20px; }
+    }
+
+    .pdv:focus { outline: none; }
+    .pdv { position: fixed; inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0;
+      overflow: hidden auto; overscroll-behavior: contain; background: #fff; color: #000; cursor: auto;
+      font: 400 13px/1.55 var(--display); letter-spacing: .02em; text-transform: uppercase; }
+    .pdv[open] { animation: fi .16s linear; }
+    .pdv button, .pdv select, .pdv a, .pdv summary { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+    .pdv button { padding: 0; border: 0; border-radius: 0; background: none; }
+    .pdv :focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+    .pdv-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: center; height: 60px; background: #fff; }
+    .pdv-bar i { width: 84px; height: 46px; background: #000; -webkit-mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; }
+    .pdv .pdv-x { position: absolute; left: 8px; top: 8px; min-width: 44px; height: 44px; padding: 0 12px; }
+    .pdv-g { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,44vw) minmax(0,1fr); align-items: start; }
+    .pdv-mid { grid-column: 2; grid-row: 1; padding-bottom: 72px; }
+    .pdv-head, .pdv-buy { position: sticky; top: 60px; display: flex; flex-direction: column; padding: max(24px, 50vh - 250px) clamp(20px,2.6vw,44px) 24px; }
+    .pdv-head { grid-column: 1; grid-row: 1; } .pdv-buy { grid-column: 3; grid-row: 1; }
+    .pdv-pics img { width: 100%; }
+    .pdv-pics .cut { height: calc(100vh - 160px); height: calc(100dvh - 160px); max-height: 46vw; padding: 0 2vw; object-fit: contain; }
+    .pdv-pics .ph { aspect-ratio: 4 / 5; margin-top: 36px; object-fit: cover; }
+    .pdv-nav { display: none; }
+    .pdv-brand { text-decoration: underline; text-underline-offset: 3px; }
+    .pdv h3 { font: inherit; }
+    .pdv-blurb { margin-top: 18px; max-width: 34ch; }
+    .pdv .g { color: #6b6b6b; }
+    .pdv-buy label { margin: 22px 0 6px; }
+    .pdv-sel { position: relative; }
+    .pdv-sel::after { content: ''; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid #000; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+    .pdv-sel select { width: 100%; height: 44px; padding: 0 36px 0 12px; border: 1px solid #000; border-radius: 0; background: #fff; -webkit-appearance: none; appearance: none; }
+    .pdv-msg { min-height: 26px; padding-top: 4px; }
+    .pdv .pdv-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; background: #000; color: #fff; }
+    .pdv .pdv-btn:hover { background: #333; }
+    .pdv .pdv-btn[disabled] { background: #e6e6e6; color: #595959; cursor: default; }
+    .pdv-buy p { text-wrap: balance; }
+    .pdv-end { display: grid; justify-items: start; margin-top: 26px; }
+    .pdv-end p { padding: 6px 0; }
+    .pdv-end a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; }
+    .pdv-dims { width: 100%; }
+    .pdv-dims summary { display: flex; width: max-content; align-items: center; min-height: 32px; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+    .pdv-dims summary::-webkit-details-marker { display: none; }
+    .pdv-dims table { width: 100%; margin: 4px 0 6px; border-collapse: collapse; font-size: 12px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+    .pdv-dims th, .pdv-dims td { padding: 4px 0; text-align: right; font-weight: 400; }
+    .pdv-dims th:first-child { text-align: left; }
+    .pdv-dims p { font-size: 12px; }
+    @media (max-width: 768px) {
+      .pdv-g { display: block; padding-bottom: 40px; }
+      .pdv-mid { padding: 0; }
+      .pdv-pics { display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+      .pdv-pics::-webkit-scrollbar { display: none; }
+      .pdv-pics img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+      .pdv-pics .cut, .pdv-pics .ph { height: min(104vw, 52vh); height: min(104vw, 52svh); max-height: none; margin: 0; aspect-ratio: auto; }
+      .pdv-pics .cut { padding: 0 20px; } .pdv-pics .ph { object-fit: contain; }
+      .pdv-nav { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 16px; }
+      .pdv-dots { display: flex; gap: 8px; }
+      .pdv-dots i { width: 6px; height: 6px; border: 1px solid #000; border-radius: 50%; } .pdv-dots i.on { background: #000; }
+      .pdv-nav button { width: 44px; height: 44px; font-size: 22px; line-height: 1; }
+      .pdv-nav svg { display: block; margin: auto; }
+      .pdv-head, .pdv-buy { position: static; display: block; padding: 0 16px; }
+      .pdv-head { margin-top: 14px; }
+      .pdv-blurb { margin: 0; max-width: none; }
+      .pdv-buy { margin-top: 12px; }
+      .pdv-buy label { display: block; margin-top: 16px; }
+      .pdv-sel select { height: 48px; font-size: 16px; } .pdv .pdv-btn { height: 48px; }
+      .pdv-end a, .pdv-dims summary { min-height: 44px; }
     }
   </style>
   <link rel="stylesheet" href="clips.css">
@@ -2825,41 +2836,7 @@
   <!-- ═════════════════════════════════════════════════════════════ -->
   <section id="shop" aria-labelledby="shop-h">
     <h2 class="sr-only" id="shop-h">Shop</h2>
-
-    <div class="st-lead">
-      <div class="r">
-        <p class="st-line"><span>Bad Girls</span> <span>Go To</span> <span>GRLS CRY</span></p>
-        <p class="st-sub">That's the back of the tee. Get it boxy or cropped, $35 each.</p>
-        <a class="btn bs" href="#c-shop-grid">Shop the tees</a>
-      </div>
-      <div class="st-lead-p r d2">
-        <img src="images/shop/lead-roof.webp" width="1200" height="1600" alt="A model on a rooftop at night in the black GRLS CRY baby tee" loading="lazy" decoding="async">
-        <a class="st-feat" href="#shop-baby-gg"><span><b>The baby tee</b><span>S to L, $35</span></span><i aria-hidden="true">↓</i></a>
-      </div>
-    </div>
-
-    <div class="st-grid r" id="c-shop-grid" data-n="3"><!--store-cards-->
-<article class="st-card" id="shop-tee"><button class="st-pic" type="button" data-a="back" data-b="front" aria-label="Boxy Tee: see the front"><img src="images/tee-back.jpg" width="1000" height="1250" alt="Boxy Tee, back" loading="lazy" decoding="async"><img src="images/tee-front.jpg" width="1000" height="1250" alt="Boxy Tee, front" loading="lazy" decoding="async"><span class="st-turn" aria-hidden="true">See the front</span></button><div class="st-head"><h3>Boxy Tee</h3><p class="st-price">$35 <span>+ $6 shipping</span></p></div><p class="st-blurb">Heavyweight loose fit. Front and back print.</p><p class="st-ships">Made to order, ships in 2–3 weeks.</p><div class="shop-sizes" role="group" aria-label="Boxy Tee size"><button type="button" class="shop-size" aria-pressed="false" data-size="XS">XS</button><button type="button" class="shop-size" aria-pressed="false" data-size="S">S</button><button type="button" class="shop-size" aria-pressed="false" data-size="M">M</button><button type="button" class="shop-size" aria-pressed="false" data-size="L">L</button><button type="button" class="shop-size" aria-pressed="false" data-size="XL">XL</button><button type="button" class="shop-size" aria-pressed="false" data-size="2XL">2XL</button><button type="button" class="shop-size" aria-pressed="false" data-size="3XL">3XL</button></div><div class="shop-buy" aria-live="polite"><button class="btn bs" type="button" disabled>Select a size</button></div><details class="shop-dims"><summary><span>Size chart</span></summary><p>Inches, with the shirt laid flat. Chest is armpit to armpit. Compare it with a tee you own. Shirts can vary by up to 1.2 inches.</p><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody><tr><th scope="row">XS</th><td>24.8</td><td>22.8</td><td>21.7</td><td>7.9</td></tr><tr><th scope="row">S</th><td>25.6</td><td>23.6</td><td>22.4</td><td>8.3</td></tr><tr><th scope="row">M</th><td>26.4</td><td>24.4</td><td>23.2</td><td>8.7</td></tr><tr><th scope="row">L</th><td>27.2</td><td>25.2</td><td>24.0</td><td>9.1</td></tr><tr><th scope="row">XL</th><td>28.0</td><td>26.0</td><td>24.8</td><td>9.4</td></tr><tr><th scope="row">2XL</th><td>28.7</td><td>26.8</td><td>25.6</td><td>9.8</td></tr><tr><th scope="row">3XL</th><td>29.5</td><td>27.6</td><td>26.4</td><td>10.2</td></tr></tbody></table></details></article>
-<article class="st-card" id="shop-baby-gg"><button class="st-pic" type="button" data-a="back" data-b="front" aria-label="Baby Tee, Good Girls: see the front"><img src="images/shop/baby-good-girls-back.webp" width="1000" height="1250" alt="Baby Tee, Good Girls, back" loading="lazy" decoding="async"><img src="images/shop/baby-front.webp" width="1000" height="1250" alt="Baby Tee, Good Girls, front" loading="lazy" decoding="async"><span class="st-turn" aria-hidden="true">See the front</span></button><div class="st-head"><h3>Baby Tee, Good Girls</h3><p class="st-price">$35 <span>+ $6 shipping</span></p></div><p class="st-blurb">Cropped fit, 200 gsm. Front and back print.</p><p class="st-ships">Made to order, ships in 2–3 weeks.</p><div class="shop-sizes" role="group" aria-label="Baby Tee, Good Girls size"><button type="button" class="shop-size" aria-pressed="false" data-size="S">S</button><button type="button" class="shop-size" aria-pressed="false" data-size="M">M</button><button type="button" class="shop-size" aria-pressed="false" data-size="L">L</button></div><div class="shop-buy" aria-live="polite"><button class="btn bs" type="button" disabled>Select a size</button></div><details class="shop-dims"><summary><span>Size chart</span></summary><p>Inches, with the shirt laid flat. Chest is armpit to armpit. Compare it with a tee you own. Shirts can vary by up to 1.2 inches.</p><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody><tr><th scope="row">S</th><td>17.1</td><td>18.7</td><td>15.8</td><td>6.3</td></tr><tr><th scope="row">M</th><td>17.5</td><td>19.1</td><td>16.5</td><td>6.5</td></tr><tr><th scope="row">L</th><td>17.9</td><td>19.5</td><td>16.9</td><td>6.7</td></tr></tbody></table></details></article>
-<article class="st-card" id="shop-baby-bd"><button class="st-pic" type="button" data-a="back" data-b="front" aria-label="Baby Tee, But Daddy: see the front"><img src="images/shop/baby-but-daddy-back.webp" width="1000" height="1250" alt="Baby Tee, But Daddy, back" loading="lazy" decoding="async"><img src="images/shop/baby-front-2.webp" width="1000" height="1250" alt="Baby Tee, But Daddy, front" loading="lazy" decoding="async"><span class="st-turn" aria-hidden="true">See the front</span></button><div class="st-head"><h3>Baby Tee, But Daddy</h3><p class="st-price">$35 <span>+ $6 shipping</span></p></div><p class="st-blurb">Cropped fit, 200 gsm. Front and back print.</p><p class="st-ships">Made to order, ships in 2–3 weeks.</p><div class="shop-sizes" role="group" aria-label="Baby Tee, But Daddy size"><button type="button" class="shop-size" aria-pressed="false" data-size="S">S</button><button type="button" class="shop-size" aria-pressed="false" data-size="M">M</button><button type="button" class="shop-size" aria-pressed="false" data-size="L">L</button></div><div class="shop-buy" aria-live="polite"><button class="btn bs" type="button" disabled>Select a size</button></div><details class="shop-dims"><summary><span>Size chart</span></summary><p>Inches, with the shirt laid flat. Chest is armpit to armpit. Compare it with a tee you own. Shirts can vary by up to 1.2 inches.</p><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody><tr><th scope="row">S</th><td>17.1</td><td>18.7</td><td>15.8</td><td>6.3</td></tr><tr><th scope="row">M</th><td>17.5</td><td>19.1</td><td>16.5</td><td>6.5</td></tr><tr><th scope="row">L</th><td>17.9</td><td>19.5</td><td>16.9</td><td>6.7</td></tr></tbody></table></details></article>
-<!--/store-cards--></div>
-
-    <div class="st-fit">
-      <div class="r">
-        <h3 class="st-h3">Two fits, made to order</h3>
-        <dl class="st-facts">
-          <div><dt>Baby tee</dt><dd>Cropped, 200 gsm. A medium is 17.5 inches long.</dd></div>
-          <div><dt>Boxy tee</dt><dd>Loose and heavyweight. A medium is 26.4 inches long.</dd></div>
-          <div><dt>Made to order</dt><dd>Nothing is printed until you buy it. We ship to US addresses.</dd></div>
-        </dl>
-        <p class="shop-ask">Not sure on size? <a href="mailto:GRLSCRYOfficial@gmail.com?subject=Tee%20size">Email before you order</a>. Size exchanges aren't offered.</p>
-        <p class="shop-fine">Secure checkout by Stripe. Refund and shipping terms are in the footer.</p>
-      </div>
-      <div class="st-fit-p r d2">
-        <img src="images/shop/fisheye.webp" width="1000" height="1250" alt="A model reaching for the camera in the GRLS CRY baby tee" loading="lazy" decoding="async">
-        <img src="images/shop/print-close.webp" width="900" height="900" alt="Close view of the white GRLS CRY print on black fabric" loading="lazy" decoding="async">
-      </div>
-    </div>
+    <!--store--><div id="c-shop"><div class="sw"><a class="sw-i" href="#shop-tee"><img src="images/shop/cut-boxy-back.webp" alt="Boxy Tee, back, $35" loading="lazy" decoding="async"></a><a class="sw-i" href="#shop-baby-gg"><img src="images/shop/cut-baby-gg-back.webp" alt="Baby Tee, Good Girls, back, $35" loading="lazy" decoding="async"></a><a class="sw-i" href="#shop-baby-bd"><img src="images/shop/cut-baby-bd-back.webp" alt="Baby Tee, But Daddy, back, $35" loading="lazy" decoding="async"></a><a class="sw-i" href="#shop-tee"><img src="images/shop/cut-boxy-front.webp" alt="Boxy Tee, front, $35" loading="lazy" decoding="async"></a><a class="sw-i" href="#shop-baby-gg"><img src="images/shop/cut-baby-gg-front.webp" alt="Baby Tee, Good Girls, front, $35" loading="lazy" decoding="async"></a><a class="sw-i" href="#shop-baby-bd"><img src="images/shop/cut-baby-bd-front.webp" alt="Baby Tee, But Daddy, front, $35" loading="lazy" decoding="async"></a></div><dialog class="pdv" id="shop-tee" aria-label="Boxy Tee" tabindex="-1" data-lenis-prevent><div class="pdv-bar"><button class="pdv-x" type="button">Close</button><i aria-hidden="true"></i></div><div class="pdv-g"><div class="pdv-mid"><div class="pdv-pics" role="group" aria-label="Photos"><img class="cut" src="images/shop/cut-boxy-back.webp" alt="Boxy Tee, back" loading="lazy" decoding="async"><img class="cut" src="images/shop/cut-boxy-front.webp" alt="Boxy Tee, front" loading="lazy" decoding="async"></div><div class="pdv-nav"><span class="pdv-dots" aria-hidden="true"><i class="on"></i><i></i></span><span><button type="button" data-go="-1" aria-label="Previous photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M23 8H2M9 1 2 8l7 7"/></svg></button><button type="button" data-go="1" aria-label="Next photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h21M15 1l7 7-7 7"/></svg></button></span></div></div><div class="pdv-head"><p class="pdv-brand">GRLS CRY</p><h3>Boxy Tee</h3><p class="pdv-blurb">Heavyweight loose fit. Front and back print.</p></div><div class="pdv-buy"><p>$35</p><p class="g">+ $6 shipping, US only</p><p class="g">Made to order, ships in 2–3 weeks.</p><label for="shop-tee-size">Size:</label><div class="pdv-sel"><select id="shop-tee-size" autocomplete="off"><option value="">Select a size</option><option value="XS" data-href="https://buy.stripe.com/cNieVeex10BR5ERfVS2ZO00?client_reference_id=TEE-XS">XS</option><option value="S" data-href="https://buy.stripe.com/14A14o74zgAPffrbFC2ZO01?client_reference_id=TEE-S">S</option><option value="M" data-href="https://buy.stripe.com/3cI4gA0Gb0BRd7j4da2ZO02?client_reference_id=TEE-M">M</option><option value="L" data-href="https://buy.stripe.com/8x200k60v70faZbcJG2ZO03?client_reference_id=TEE-L">L</option><option value="XL" data-href="https://buy.stripe.com/6oU00k74z4S7gjvbFC2ZO04?client_reference_id=TEE-XL">XL</option><option value="2XL" data-href="https://buy.stripe.com/fZu8wQ2Oj70f6IV4da2ZO05?client_reference_id=TEE-2XL">2XL</option><option value="3XL" data-href="https://buy.stripe.com/5kQ4gA9cH0BR1oBbFC2ZO06?client_reference_id=TEE-3XL">3XL</option></select></div><p class="pdv-msg" role="status"></p><div class="pdv-cta"><button class="pdv-btn" type="button">Buy</button></div><div class="pdv-end g"><details class="pdv-dims"><summary>Size chart</summary><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody><tr><th scope="row">XS</th><td>24.8</td><td>22.8</td><td>21.7</td><td>7.9</td></tr><tr><th scope="row">S</th><td>25.6</td><td>23.6</td><td>22.4</td><td>8.3</td></tr><tr><th scope="row">M</th><td>26.4</td><td>24.4</td><td>23.2</td><td>8.7</td></tr><tr><th scope="row">L</th><td>27.2</td><td>25.2</td><td>24.0</td><td>9.1</td></tr><tr><th scope="row">XL</th><td>28.0</td><td>26.0</td><td>24.8</td><td>9.4</td></tr><tr><th scope="row">2XL</th><td>28.7</td><td>26.8</td><td>25.6</td><td>9.8</td></tr><tr><th scope="row">3XL</th><td>29.5</td><td>27.6</td><td>26.4</td><td>10.2</td></tr></tbody></table><p>Inches, laid flat. Can vary by 1.2.</p></details><a href="#shop-policies">Shipping and refunds</a><p>No size exchanges.</p></div></div></div></dialog><dialog class="pdv" id="shop-baby-gg" aria-label="Baby Tee, Good Girls" tabindex="-1" data-lenis-prevent><div class="pdv-bar"><button class="pdv-x" type="button">Close</button><i aria-hidden="true"></i></div><div class="pdv-g"><div class="pdv-mid"><div class="pdv-pics" role="group" aria-label="Photos"><img class="cut" src="images/shop/cut-baby-gg-back.webp" alt="Baby Tee, Good Girls, back" loading="lazy" decoding="async"><img class="cut" src="images/shop/cut-baby-gg-front.webp" alt="Baby Tee, Good Girls, front" loading="lazy" decoding="async"><img class="ph" src="images/shop/baby-good-girls-back.webp" alt="Baby Tee, Good Girls, worn, photo 1" loading="lazy" decoding="async"><img class="ph" src="images/shop/baby-front-2.webp" alt="Baby Tee, Good Girls, worn, photo 2" loading="lazy" decoding="async"></div><div class="pdv-nav"><span class="pdv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span><button type="button" data-go="-1" aria-label="Previous photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M23 8H2M9 1 2 8l7 7"/></svg></button><button type="button" data-go="1" aria-label="Next photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h21M15 1l7 7-7 7"/></svg></button></span></div></div><div class="pdv-head"><p class="pdv-brand">GRLS CRY</p><h3>Baby Tee, Good Girls</h3><p class="pdv-blurb">Cropped fit, 200 gsm. Front and back print.</p></div><div class="pdv-buy"><p>$35</p><p class="g">+ $6 shipping, US only</p><p class="g">Made to order, ships in 2–3 weeks.</p><label for="shop-baby-gg-size">Size:</label><div class="pdv-sel"><select id="shop-baby-gg-size" autocomplete="off"><option value="">Select a size</option><option value="S" data-href="https://buy.stripe.com/9B6aEYagL98nc3fgZW2ZO07?client_reference_id=BABY-GG-S">S</option><option value="M" data-href="https://buy.stripe.com/8x2eVegF970f9V75he2ZO08?client_reference_id=BABY-GG-M">M</option><option value="L" data-href="https://buy.stripe.com/6oU5kE88D4S7gjv7pm2ZO09?client_reference_id=BABY-GG-L">L</option></select></div><p class="pdv-msg" role="status"></p><div class="pdv-cta"><button class="pdv-btn" type="button">Buy</button></div><div class="pdv-end g"><details class="pdv-dims"><summary>Size chart</summary><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody><tr><th scope="row">S</th><td>17.1</td><td>18.7</td><td>15.8</td><td>6.3</td></tr><tr><th scope="row">M</th><td>17.5</td><td>19.1</td><td>16.5</td><td>6.5</td></tr><tr><th scope="row">L</th><td>17.9</td><td>19.5</td><td>16.9</td><td>6.7</td></tr></tbody></table><p>Inches, laid flat. Can vary by 1.2.</p></details><a href="#shop-policies">Shipping and refunds</a><p>No size exchanges.</p></div></div></div></dialog><dialog class="pdv" id="shop-baby-bd" aria-label="Baby Tee, But Daddy" tabindex="-1" data-lenis-prevent><div class="pdv-bar"><button class="pdv-x" type="button">Close</button><i aria-hidden="true"></i></div><div class="pdv-g"><div class="pdv-mid"><div class="pdv-pics" role="group" aria-label="Photos"><img class="cut" src="images/shop/cut-baby-bd-back.webp" alt="Baby Tee, But Daddy, back" loading="lazy" decoding="async"><img class="cut" src="images/shop/cut-baby-bd-front.webp" alt="Baby Tee, But Daddy, front" loading="lazy" decoding="async"><img class="ph" src="images/shop/baby-but-daddy-back.webp" alt="Baby Tee, But Daddy, worn, photo 1" loading="lazy" decoding="async"><img class="ph" src="images/shop/baby-front.webp" alt="Baby Tee, But Daddy, worn, photo 2" loading="lazy" decoding="async"></div><div class="pdv-nav"><span class="pdv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span><span><button type="button" data-go="-1" aria-label="Previous photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M23 8H2M9 1 2 8l7 7"/></svg></button><button type="button" data-go="1" aria-label="Next photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h21M15 1l7 7-7 7"/></svg></button></span></div></div><div class="pdv-head"><p class="pdv-brand">GRLS CRY</p><h3>Baby Tee, But Daddy</h3><p class="pdv-blurb">Cropped fit, 200 gsm. Front and back print.</p></div><div class="pdv-buy"><p>$35</p><p class="g">+ $6 shipping, US only</p><p class="g">Made to order, ships in 2–3 weeks.</p><label for="shop-baby-bd-size">Size:</label><div class="pdv-sel"><select id="shop-baby-bd-size" autocomplete="off"><option value="">Select a size</option><option value="S" data-href="https://buy.stripe.com/7sYeVebkP70f6IVfVS2ZO0a?client_reference_id=BABY-BD-S">S</option><option value="M" data-href="https://buy.stripe.com/00wbJ22Oj0BR1oBcJG2ZO0b?client_reference_id=BABY-BD-M">M</option><option value="L" data-href="https://buy.stripe.com/9B6bJ2coT3O32sFcJG2ZO0c?client_reference_id=BABY-BD-L">L</option></select></div><p class="pdv-msg" role="status"></p><div class="pdv-cta"><button class="pdv-btn" type="button">Buy</button></div><div class="pdv-end g"><details class="pdv-dims"><summary>Size chart</summary><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody><tr><th scope="row">S</th><td>17.1</td><td>18.7</td><td>15.8</td><td>6.3</td></tr><tr><th scope="row">M</th><td>17.5</td><td>19.1</td><td>16.5</td><td>6.5</td></tr><tr><th scope="row">L</th><td>17.9</td><td>19.5</td><td>16.9</td><td>6.7</td></tr></tbody></table><p>Inches, laid flat. Can vary by 1.2.</p></details><a href="#shop-policies">Shipping and refunds</a><p>No size exchanges.</p></div></div></div></dialog></div><!--/store-->
   </section>
 
   </main>
@@ -4266,6 +4243,7 @@
     function hideShop() {
       var sec = el('shop');
       if (sec) sec.style.display = 'none';
+      document.documentElement.classList.add('no-shop');
       ['nav-shop', 'nav-shop-mob', 'nav-shop-foot'].forEach(function(id) {
         var n = el(id);
         if (n && n.parentNode) n.parentNode.style.display = 'none';
@@ -4537,70 +4515,157 @@
       }
     }
 
-    /* Store: one card per product in shop.products. The static cards in #c-shop-grid are this
-       function's own output (tools/store_static.py writes them), so nothing jumps when it runs. */
-    function shopCard(pr) {
-      var name = esc(pr.name), imgs = (Array.isArray(pr.images) ? pr.images : []).map(safeAsset).filter(Boolean).slice(0, 2);
-      var lab = Array.isArray(pr.image_labels) ? pr.image_labels : ['front', 'back'];
+    /* Store: #c-shop holds the wall of cut-outs (shop.products images) and one <dialog> per product.
+       The static copy in the page is shopHtml()'s own output, written by tools/store_static.py. */
+    function shopId(pr) { return 'shop-' + String(pr.sku || pr.name).toLowerCase().replace(/[^a-z0-9-]+/g, '-'); }
+
+    function shopPics(list) { return (Array.isArray(list) ? list : []).map(safeAsset).filter(Boolean); }
+
+    function shopView(pr) {
+      var name = esc(pr.name), id = esc(shopId(pr)), sku = String(pr.sku || 'ITEM').replace(/[^A-Za-z0-9-]/g, '');
+      var lab = Array.isArray(pr.image_labels) ? pr.image_labels : [];
+      var links = pr.stripe_payment_links && typeof pr.stripe_payment_links === 'object' ? pr.stripe_payment_links : {};
       var sizes = (Array.isArray(pr.sizes) ? pr.sizes : []).filter(Boolean);
-      var pics = imgs.map(function(src, i) {
-        return '<img src="' + esc(src) + '" width="1000" height="1250" alt="' + name + ', ' + esc(lab[i] || 'photo') + '" loading="lazy" decoding="async">';
-      }).join('');
-      var pic = imgs.length > 1
-        ? '<button class="st-pic" type="button" data-a="' + esc(lab[0]) + '" data-b="' + esc(lab[1]) + '" aria-label="' + name + ': see the ' + esc(lab[1]) + '">' + pics + '<span class="st-turn" aria-hidden="true">See the ' + esc(lab[1]) + '</span></button>'
-        : '<div class="st-pic" style="cursor:default">' + pics + '</div>';
+      var href = function(size) {
+        var l = safePaymentLink(links[size || 'one']);
+        return l && esc(l + '?client_reference_id=' + sku + (size ? '-' + String(size).replace(/[^A-Za-z0-9]/g, '') : ''));
+      };
+      var pics = shopPics(pr.images).map(function(src, i) {
+        return '<img class="cut" src="' + esc(src) + '" alt="' + name + ', ' + esc(lab[i] || 'photo') + '" loading="lazy" decoding="async">';
+      }).concat(shopPics(pr.photos).map(function(src, i) {
+        return '<img class="ph" src="' + esc(src) + '" alt="' + name + ', worn, photo ' + (i + 1) + '" loading="lazy" decoding="async">';
+      }));
+      var arrow = function(way, d) {
+        return '<button type="button" data-go="' + way + '" aria-label="' + (way < 0 ? 'Previous' : 'Next') + ' photo"><svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="' + d + '"/></svg></button>';
+      };
+      var live = sizes.length ? sizes.some(href) : !!href(''), sold = pr.sold_out === true;
+      var off = function(t) { return '<button class="pdv-btn" type="button" disabled>' + t + '</button>'; };
       var rows = (Array.isArray(pr.dims) ? pr.dims : []).map(function(r) { return String(r).split(',').map(function(x) { return x.trim(); }); }).filter(function(r) { return r.length === 5; });
-      var dims = rows.length && pr.sold_out !== true ? '<details class="shop-dims"><summary><span>Size chart</span></summary>' +
-        '<p>Inches, with the shirt laid flat. Chest is armpit to armpit. Compare it with a tee you own. Shirts can vary by up to 1.2 inches.</p>' +
-        '<table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody>' +
-        rows.map(function(r) { return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(function(x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') +
-        '</tbody></table></details>' : '<div></div>';
-      return '<article class="st-card" id="shop-' + esc(String(pr.sku || '').toLowerCase().replace(/[^a-z0-9-]/g, '')) + '">' + pic +
-        '<div class="st-head"><h3>' + name + '</h3><p class="st-price">$' + esc(pr.price) + (pr.shipping ? ' <span>+ $' + esc(pr.shipping) + ' shipping</span>' : '') + '</p></div>' +
-        '<p class="st-blurb">' + esc(pr.blurb) + '</p>' +
-        '<p class="st-ships">' + esc(pr.ships_note) + '</p>' +
-        (sizes.length && pr.sold_out !== true ? '<div class="shop-sizes" role="group" aria-label="' + name + ' size">' + sizes.map(function(sz) {
-          return '<button type="button" class="shop-size" aria-pressed="false" data-size="' + esc(sz) + '">' + esc(sz) + '</button>';
-        }).join('') + '</div>' : '<div style="height:20px"></div>') +
-        '<div class="shop-buy" aria-live="polite">' + shopBuy(pr, sizes.length ? null : '') + '</div>' + dims + '</article>';
+      return '<dialog class="pdv" id="' + id + '" aria-label="' + name + '" tabindex="-1" data-lenis-prevent>' +
+        '<div class="pdv-bar"><button class="pdv-x" type="button">Close</button><i aria-hidden="true"></i></div><div class="pdv-g">' +
+        '<div class="pdv-mid"><div class="pdv-pics" role="group" aria-label="Photos">' + pics.join('') + '</div>' + (pics.length > 1 ? '<div class="pdv-nav"><span class="pdv-dots" aria-hidden="true">' +
+          pics.map(function(_, i) { return i ? '<i></i>' : '<i class="on"></i>'; }).join('') + '</span><span>' + arrow(-1, 'M23 8H2M9 1 2 8l7 7') + arrow(1, 'M1 8h21M15 1l7 7-7 7') + '</span></div>' : '') + '</div>' +
+        '<div class="pdv-head"><p class="pdv-brand">GRLS CRY</p><h3>' + name + '</h3><p class="pdv-blurb">' + esc(pr.blurb) + '</p></div>' +
+        '<div class="pdv-buy"><p>$' + esc(pr.price) + '</p><p class="g">' + (pr.shipping ? '+ $' + esc(pr.shipping) + ' shipping, US only' : 'US only') + '</p><p class="g">' + esc(pr.ships_note) + '</p>' +
+        (sizes.length && live && !sold ? '<label for="' + id + '-size">Size:</label><div class="pdv-sel"><select id="' + id + '-size" autocomplete="off"><option value="">Select a size</option>' +
+          sizes.map(function(sz) { var h = href(sz); return '<option value="' + esc(sz) + '"' + (h ? ' data-href="' + h + '"' : ' disabled') + '>' + esc(sz) + (h ? '' : ', unavailable') + '</option>'; }).join('') + '</select></div>' : '') +
+        '<p class="pdv-msg" role="status"></p><div class="pdv-cta">' +
+        (sold ? off('Sold out') : !live ? off('Coming soon') : sizes.length ? '<button class="pdv-btn" type="button">Buy</button>' : '<a class="pdv-btn" href="' + href('') + '">Buy</a>') + '</div>' +
+        '<div class="pdv-end g">' +
+        (rows.length ? '<details class="pdv-dims"><summary>Size chart</summary><table><thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead><tbody>' +
+          rows.map(function(r) { return '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(function(x) { return '<td>' + esc(x) + '</td>'; }).join('') + '</tr>'; }).join('') +
+          '</tbody></table><p>Inches, laid flat. Can vary by 1.2.</p></details>' : '') +
+        '<a href="#shop-policies">Shipping and refunds</a>' + (sizes.length ? '<p>No size exchanges.</p>' : '') +
+        '</div></div></div></dialog>';
     }
 
-    /* size: null = not chosen yet, '' = the product has no sizes (its one link sits under the key "one"). */
-    function shopBuy(pr, size) {
-      var links = pr.stripe_payment_links && typeof pr.stripe_payment_links === 'object' ? pr.stripe_payment_links : {};
-      var off = function(t) { return '<button class="btn bs" type="button" disabled>' + t + '</button>'; };
-      if (pr.sold_out === true) return '<span class="shop-soldout">Sold Out</span>';
-      if (!Object.keys(links).some(function(k) { return safePaymentLink(links[k]); })) return off('Checkout opening soon');
-      if (size === null) return off('Select a size');
-      var link = safePaymentLink(links[size || 'one']);
-      if (!link) return off(esc(size) + ' unavailable');
-      var ref = String(pr.sku || 'ITEM').replace(/[^A-Za-z0-9-]/g, '') + (size ? '-' + String(size).replace(/[^A-Za-z0-9]/g, '') : '');
-      return '<a class="btn bs shop-checkout" href="' + esc(link + '?client_reference_id=' + ref) + '">Buy ' + (size ? esc(size) + ' ' : '') + 'for $' + esc(pr.price) + '</a>';
+    function shopHtml(products) {
+      var piece = function(pr, i) {
+        var src = shopPics(pr.images)[i], lab = Array.isArray(pr.image_labels) ? pr.image_labels[i] : '';
+        return src ? '<a class="sw-i" href="#' + esc(shopId(pr)) + '"><img src="' + esc(src) + '" alt="' + esc(pr.name) + (lab ? ', ' + esc(lab) : '') + ', $' + esc(pr.price) + '" loading="lazy" decoding="async"></a>' : '';
+      };
+      var wall = products.map(function(p) { return piece(p, 0); }).concat(products.map(function(p) { return piece(p, 1); })).filter(Boolean);
+      return '<div class="sw' + (wall.length > 8 ? ' many' : wall.length > 6 ? ' more' : '') + '">' + wall.join('') + '</div>' + products.map(shopView).join('');
     }
+
+    var shopStatic = el('c-shop') ? el('c-shop').innerHTML : '', shopOpen = null, shopFromUrl = false;
 
     function renderShop(shop) {
-      var grid = el('c-shop-grid');
+      var host = el('c-shop');
       var list = shop && Array.isArray(shop.products) ? shop.products.filter(function(p) { return p && p.name && p.price; }) : [];
-      if (!grid || !shop || shop.enabled === false || !list.length) { hideShop(); return; }
-      grid.dataset.n = String(list.length);
-      grid.innerHTML = list.map(shopCard).join('');
-      Array.prototype.forEach.call(grid.children, function(card, i) {
-        var pic = card.querySelector('button.st-pic'), buy = card.querySelector('.shop-buy'), dims = card.querySelector('.shop-dims');
-        if (dims) dims.addEventListener('toggle', refreshTriggers);
-        card.addEventListener('click', function(e) {
-          var b = e.target.closest('.shop-size');
-          if (b) {
-            card.querySelectorAll('.shop-size').forEach(function(x) { x.setAttribute('aria-pressed', String(x === b)); });
-            buy.innerHTML = shopBuy(list[i], b.getAttribute('data-size'));
-          } else if (pic && pic.contains(e.target)) {
-            var next = pic.classList.toggle('flip') ? pic.dataset.a : pic.dataset.b;
-            pic.querySelector('.st-turn').textContent = 'See the ' + next;
-            pic.setAttribute('aria-label', list[i].name + ': see the ' + next);
-          }
-        });
-      });
+      if (!host || !shop || shop.enabled === false || !list.length) { if (shopOpen) shopOpen.close(); hideShop(); return; }
+      var t = document.createElement('template');
+      t.innerHTML = shopHtml(list);
+      if (t.innerHTML === shopStatic) return;
+      var was = shopOpen && shopOpen.id;
+      host.innerHTML = t.innerHTML;
+      if (was) { shopOpen = null; if (!shopShow(el(was))) shopLock(false); }
       refreshTriggers();
     }
+
+    function shopLock(on) {
+      if (window.lenis) window.lenis[on ? 'stop' : 'start']();
+      document.body.style.overflow = on ? 'hidden' : '';
+    }
+
+    function shopShow(dlg) {
+      if (!dlg || !dlg.showModal || !dlg.classList.contains('pdv')) return false;
+      if (shopOpen === dlg) return true;
+      if (shopOpen) shopOpen.close();
+      shopLock(true);
+      dlg.showModal();
+      dlg.focus();
+      dlg.scrollTop = 0;
+      var strip = dlg.querySelector('.pdv-pics');
+      if (strip.scrollWidth > strip.clientWidth + 1) strip.tabIndex = 0; else strip.removeAttribute('tabindex');
+      shopOpen = dlg;
+      return true;
+    }
+
+    function shopByHash() { var d = /^#shop-[a-z0-9-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1)); return d && d.classList.contains('pdv') ? d : null; }
+
+    (function() {
+      var host = el('c-shop');
+      if (!host) return;
+      host.addEventListener('click', function(e) {
+        var a = e.target.closest('a[href^="#"]'), b = e.target.closest('button'), dlg = e.target.closest('dialog.pdv');
+        if (a && !dlg && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+          if (!shopShow(document.getElementById(a.getAttribute('href').slice(1)))) return;
+          e.preventDefault();
+          history.pushState({ shop: 1 }, '', a.getAttribute('href'));
+        } else if (a && dlg) {
+          e.preventDefault();
+          shopFromUrl = false;
+          history.replaceState(null, '', a.getAttribute('href'));
+          dlg.close();
+          var to = document.getElementById(a.getAttribute('href').slice(1));
+          to.querySelectorAll('details').forEach(function(d, i) { if (i < 2) d.open = true; });
+          to.scrollIntoView();
+        } else if (b && b.classList.contains('pdv-x')) {
+          dlg.close();
+        } else if (b && b.dataset.go) {
+          var box = dlg.querySelector('.pdv-pics');
+          box.scrollBy({ left: Number(b.dataset.go) * box.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        } else if (b && b.classList.contains('pdv-btn')) {
+          var sel = dlg.querySelector('select'), go = sel.selectedOptions[0].getAttribute('data-href');
+          if (go) { location.href = go; return; }
+          dlg.querySelector('.pdv-msg').textContent = 'Pick a size.';
+          sel.focus();
+        }
+      });
+      host.addEventListener('change', function(e) {
+        if (e.target.tagName !== 'SELECT') return;
+        var dlg = e.target.closest('dialog.pdv'), href = e.target.selectedOptions[0].getAttribute('data-href'), cta = dlg.querySelector('.pdv-cta'), n;
+        dlg.querySelector('.pdv-msg').textContent = '';
+        n = document.createElement(href ? 'a' : 'button');
+        n.className = 'pdv-btn';
+        n.textContent = 'Buy';
+        if (href) { n.href = href; n.setAttribute('aria-label', 'Buy size ' + e.target.value); } else n.type = 'button';
+        cta.replaceChildren(n);
+      });
+      host.addEventListener('scroll', function(e) {
+        if (!e.target.classList || !e.target.classList.contains('pdv-pics')) return;
+        var at = Math.round(e.target.scrollLeft / e.target.clientWidth);
+        e.target.parentNode.querySelectorAll('.pdv-dots i').forEach(function(d, i) { d.classList.toggle('on', i === at); });
+      }, true);
+      host.addEventListener('close', function(e) {
+        if (e.target !== shopOpen) return;
+        shopOpen = null;
+        shopLock(false);
+        if (location.hash === '#' + e.target.id) {
+          if (history.state && history.state.shop) history.back();
+          else history.replaceState(null, '', '#shop');
+        }
+        if (shopFromUrl) { shopFromUrl = false; el('shop').scrollIntoView(); }
+      }, true);
+      addEventListener('popstate', function() {
+        var dlg = shopByHash();
+        if (dlg) shopShow(dlg);
+        else if (shopOpen) shopOpen.close();
+      });
+      new IntersectionObserver(function(es) { document.documentElement.classList.toggle('on-white', es[0].isIntersecting); }).observe(el('shop'));
+      if (shopByHash()) shopFromUrl = shopShow(shopByHash());
+    })();
   })();
   </script>
 

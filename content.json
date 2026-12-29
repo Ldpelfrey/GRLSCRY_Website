@@ -594,13 +594,14 @@
           "3XL"
         ],
         "images": [
-          "images/tee-back.jpg",
-          "images/tee-front.jpg"
+          "images/shop/cut-boxy-back.webp",
+          "images/shop/cut-boxy-front.webp"
         ],
         "image_labels": [
           "back",
           "front"
         ],
+        "photos": [],
         "dims": [
           "XS, 24.8, 22.8, 21.7, 7.9",
           "S, 25.6, 23.6, 22.4, 8.3",
@@ -634,12 +635,16 @@
           "L"
         ],
         "images": [
-          "images/shop/baby-good-girls-back.webp",
-          "images/shop/baby-front.webp"
+          "images/shop/cut-baby-gg-back.webp",
+          "images/shop/cut-baby-gg-front.webp"
         ],
         "image_labels": [
           "back",
           "front"
+        ],
+        "photos": [
+          "images/shop/baby-good-girls-back.webp",
+          "images/shop/baby-front-2.webp"
         ],
         "dims": [
           "S, 17.1, 18.7, 15.8, 6.3",
@@ -666,12 +671,16 @@
           "L"
         ],
         "images": [
-          "images/shop/baby-but-daddy-back.webp",
-          "images/shop/baby-front-2.webp"
+          "images/shop/cut-baby-bd-back.webp",
+          "images/shop/cut-baby-bd-front.webp"
         ],
         "image_labels": [
           "back",
           "front"
+        ],
+        "photos": [
+          "images/shop/baby-but-daddy-back.webp",
+          "images/shop/baby-front.webp"
         ],
         "dims": [
           "S, 17.1, 18.7, 15.8, 6.3",
