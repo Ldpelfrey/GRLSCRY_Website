@@ -3,7 +3,7 @@
     "title": "GRLS CRY — Tempe & Scottsdale DJ · House, Trance, UKG",
     "description": "GRLS CRY (GRLSCRY) is a Tempe and Scottsdale, Arizona DJ and producer playing house, trance and UKG. Music, next dates, merch and bookings."
   },
-  "ticker": "FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO?",
+  "ticker": "FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO? · MANILO · CY HECK · LORE · CLOS CALL · HASSAN · DALTON · HOTSAUCE · TOMMY TSUNAMI · MOGUL · 1SIXTY",
   "hero": {
     "pullquote": "\"he's got that raw bad boy attitude... just need to tame it\"",
     "label": "DJ / Producer — Tempe | Scottsdale, AZ",
@@ -351,27 +351,28 @@
   ],
   "events": [
     {
-      "date": "Dec 26",
-      "venue": "Sunbar",
-      "location": "Tempe, AZ",
-      "type": "Just Show Up: Christmas House Party · 9 PM–2 AM · GRLS CRY 10:15–11:30 PM · Free",
-      "status": "live",
-      "full_venue": "Sunbar Patio, 24 W 5th St",
-      "flyer": "images/flyers/sunbar-christmas-dec26-v2.jpg",
-      "link": "https://www.sunbaraz.com/event-info/christmas-house-party",
-      "link_text": "Details"
-    },
-    {
       "date": "Dec 30–31",
       "venue": "Decadence Arizona",
       "location": "Avondale, AZ",
-      "type": "Quiet Quarters presented by Geek Bar · Silent Disco",
+      "type": "Quiet Quarters presented by Geek Bar · Silent Disco · Dec 31, 10–11:30 PM · Channel 2",
       "status": "live",
       "full_venue": "Phoenix Raceway",
       "flyer": "images/flyers/decadence-quiet-quarters.jpg",
       "link": "https://tixr.com/e/182815",
       "link_text": "Tickets",
       "note": "Code GRLSCRY"
+    },
+    {
+      "date": "Jan 1",
+      "venue": "Almost Famous",
+      "location": "Scottsdale, AZ",
+      "type": "AF Afters · b2b Clos Call · 9–10 AM · Doors 6 AM",
+      "status": "live",
+      "full_venue": "Almost Famous, 7419 E Indian Plaza",
+      "flyer": "images/flyers/almost-famous-afters-jan1-set.jpg",
+      "flyer2": "images/flyers/almost-famous-afters-jan1-lineup.jpg",
+      "link": "https://www.google.com/maps/search/?api=1&query=Almost+Famous+7419+E+Indian+Plaza+Scottsdale+AZ",
+      "link_text": "Directions"
     },
     {
       "date": "Jan 2",
@@ -385,6 +386,15 @@
       "link_text": "Tickets",
       "note": "Code GRLSCRY",
       "hero": false
+    },
+    {
+      "date": "Dec 26",
+      "venue": "Sunbar",
+      "location": "Tempe, AZ",
+      "type": "Just Show Up: Christmas House Party · Free",
+      "status": "past",
+      "full_venue": "Sunbar Patio, 24 W 5th St",
+      "flyer": "images/flyers/sunbar-christmas-dec26-v2.jpg"
     },
     {
       "date": "Nov 28",

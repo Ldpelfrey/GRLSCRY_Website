@@ -688,6 +688,8 @@
           <input type="text" class="e-flyer" placeholder="images/flyers/show.jpg" value="${esc(d.flyer||'')}"></div>
       </div>
       <div class="fr">
+        <div class="fg"><label>Second Flyer <span style="color:var(--gray);font-weight:300">(optional — shown beside the first)</span></label>
+          <input type="text" class="e-flyer2" placeholder="images/flyers/show-lineup.jpg" value="${esc(d.flyer2||'')}"></div>
         <div class="fg"><label><input type="checkbox" class="e-hide-hero"${d.hero === false ? ' checked' : ''}> Hide from the hero line (still listed under Shows)</label></div>
       </div>`;
     wrap.appendChild(card);
@@ -777,6 +779,8 @@
       if (link)       ev.link       = link;
       if (link_text)  ev.link_text  = link_text;
       if (flyer)      ev.flyer      = flyer;
+      const flyer2 = (c.querySelector('.e-flyer2')?.value || '').trim();
+      if (flyer2)     ev.flyer2     = flyer2;
       if (c.querySelector('.e-hide-hero')?.checked) ev.hero = false;
       return ev;
     });

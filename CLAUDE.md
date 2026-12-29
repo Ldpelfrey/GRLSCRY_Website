@@ -118,11 +118,15 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
 - **Hero opt-out:** an event with `"hero": false` stays under Shows but is skipped by `#hero-next` (admin: "Hide from the
   hero line"). Jan 2 has it since 12-03 (Luke: "Remove the 2nd line about the drop in the hero for now").
 - **Ticker** = only artists GRLS CRY has played with or shared a lineup with (Luke 2026-11-20), labelled "Shared the bill
-  with". 105 names on 2026-12-03, each backed by a bill. Add a name only with a bill to back it. Sources:
+  with". 115 names on 2026-12-29, each backed by a bill. Add a name only with a bill to back it. Sources:
   - Dec 30–31 Decadence Arizona, Quiet Quarters presented by Geek Bar: the Relentless lineup flyer
     (`images/flyers/decadence-quiet-quarters.jpg`), 25 new names added 2026-12-03 (Luke: "YES"). "WHO?" is an artist
     (Luke: "WHO? is an artist add them"), not a surprise slot. Arseniic, Moose, NProgress, Symbreon, Juan Moore, James V
     were already on.
+  - Dec 26 Sunbar Christmas House Party (added 12-29): MANILO, CY HECK, LORE.
+  - Jan 1 2027 AF Afters at Almost Famous: the lineup flyer Luke sent 12-29 (HASSAN b2b DALTON, HOTSAUCE b2b TOMMY
+    TSUNAMI, MOGUL b2b 1SIXTY, CLOS CALL b2b GRLS CRY). The set flyer draws Clos Call so it reads "CLOS CAJJ"; the
+    venue's posts spell it Clos Call. The lineup flyer spells Luke's name "GIRLSCRY".
   - Mar 20 After12: the original flyer in Photos (2026-03-17, no barcode sticker): NPROGRESS headlines, then lineup
     A-Z incl. DEAD AGAIN… (printed with the dots), K888T, NUUZ; two slots are "????" on the flyer.
   - May 1 Ascension MogFest flyer (DeathBeat, Point.Zero, JMAU5, DrawFour).
@@ -149,7 +153,7 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
     Not Luke's bills, so not on the ticker: Enclave "Alchemy After Dark" Oct 3, Sunbar "Casa Lokera" Apr 4.
   The loop runs at about 32 px/s (Luke 2026-12-03: "make it scroll faster but ADA compliant"; was 16.6). When the list
   changes, measure half of `#marquee`'s scrollWidth and set the v3 B `animation-duration` to half / 32
-  (105 names = 8175 px = 255 s).
+  (115 names = 8889 px half-loop = 278 s).
   Accessibility (2026-12-03): WCAG 2.2.2 needs a pause for motion over 5 s, so `#sb-pause` (a real button, right end of
   the strip) toggles `.status-bar.paused` and its aria-label, and remembers the choice in localStorage `gc-ticker-paused`.
   Hover still pauses (CSS only; the old mouseenter/leave JS is gone because its inline style beat the paused class).
@@ -293,17 +297,19 @@ the booking form and admin publishing will fail locally, which is expected.
 
 - Large image pushes need `git config http.postBuffer 524288000` (already set).
 - Stale `.git/index.lock` is common: `rm -f .git/index.lock` and retry.
-- **Dec 26 2026, Sunbar (added 2026-12-16):** Just Show Up Christmas House Party, Sunbar Patio, 9 PM–2 AM, with Manilo,
-  Cy Heck and Lore. Details link = Sunbar's own event page (https://www.sunbaraz.com/event-info/christmas-house-party);
-  flyer `images/flyers/sunbar-christmas-dec26-v2.jpg` (1320x1708, Luke's copy from Photos, 12-17; the 644 px one from that page stays on disk). The page gives no price or age limit, so the site
-  says neither. His set time, 10:15–11:30 PM, is on the site since 12-17 (Luke: "Yes, push it live"; also in his 12-17 reel caption). When it's played: set `past`, drop its row
-  and MusicEvent as below, and add MANILO, CY HECK and LORE to the ticker.
-- **Upcoming now (2026-12-03): New Year Recovery, Sat Jan 2 2027, The Drop PHX** (Nite Shift + Vibrations; Luke:
-  "add now"). Tickets = the venue's event page; flyer `images/flyers/new-year-recovery-jan2.jpg` (from that page).
-  No set time on the site: Vibrations posts set times the weekend of Dec 5–6. Almost Famous Nov 28 is `past` (played).
-  Decadence Arizona (Quiet Quarters presented by Geek Bar, Dec 30–31, night not known) goes on only after its 12-03
-  4 PM AZ announcement, as date "Dec 30–31". When a show is played: set `past`, drop its row from `c-events-tbody`,
-  drop its MusicEvent, add a row to the static `c-past-tbody`.
+- **Upcoming as of 2026-12-29:** Decadence Arizona (Dec 30-31; his set is Dec 31, 10-11:30 PM, Quiet Quarters Silent
+  Disco Channel 2; on the site since 12-29), **AF Afters at Almost Famous, Fri Jan 1 2027** (b2b Clos Call, 9-10 AM,
+  doors 6 AM, 7419 E Indian Plaza; both flyers from Luke 12-29; no ticket page found, so the button is Directions; cover
+  and age limit not known, so the site says neither), New Year Recovery, Sat Jan 2, The Drop PHX (`hero:false`).
+- **Dec 26 Sunbar is `past`** since 12-29. Its set time is left off: the site said 10:15-11:30 PM and Luke's Day 77 reel
+  said 10:00-11:15.
+- **When a show is played:** set `past`, drop its row from `c-events-tbody`, drop its MusicEvent, add a row to the static
+  `c-past-tbody`, add the lineup to the ticker.
+- **`flyer2`** (2026-12-29): an event can carry a second flyer (admin: "Second Flyer"); the Shows card puts the two side
+  by side at one height.
+- **Phone Shows cards** (`.reel.stack`, ≤768 px, 2026-12-29): each show is a card as tall as its content, so flyers get
+  the full width. A card scrolls to its end, holds (sticky, `--st` set in `renderReel`) and the next slides over it.
+  Before this, the full-screen panels squeezed a flyer to 5x6 px on a 375x548 screen. Desktop keeps the pinned reel.
 - **Links** also carries "Sun Run Club" (sunbar-run.vercel.app) after the Voyage Phoenix row, added 2026-11-25.
 - Event data is duplicated in three places: the JSON-LD block in `<head>`, the
   hardcoded Shows table, and `content.json`. Keep all three in sync. Never emit a

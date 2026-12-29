@@ -2,7 +2,8 @@
 // Try several zones: for z in America/Phoenix Pacific/Kiritimati Pacific/Pago_Pago UTC; do TZ=$z node tools/autopast_unit.js; done
 const fs = require('fs'), vm = require('vm');
 const html = fs.readFileSync(process.argv[2] || require('path').join(__dirname, '..', 'index.html'), 'utf8');
-const src = html.match(/function autoPast\(events\) \{[\s\S]*?return moved\.length \? moved\.reverse\(\)\.concat\(kept\) : events;\n    \}/)[0];
+const fn = name => { const m = html.match(new RegExp('    function ' + name + '\\([\\s\\S]*?\\n    \\}\\n')); if (!m) throw new Error(name + ' not found'); return m[0]; };
+const src = ['evDate', 'evYear', 'autoPast'].map(fn).join('\n');
 
 function run(nowIso, events) {
   const R = Date, NOW = R.parse(nowIso);

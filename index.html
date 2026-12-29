@@ -85,33 +85,9 @@
       },
       {
         "@type": "MusicEvent",
-        "name": "GRLS CRY at Sunbar: Just Show Up Christmas House Party",
-        "startDate": "2026-12-26T21:00:00-07:00",
-        "endDate": "2026-12-27T02:00:00-07:00",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "performer": { "@id": "https://grlscry.com/#artist" },
-        "url": "https://www.sunbaraz.com/event-info/christmas-house-party",
-        "isAccessibleForFree": true,
-        "image": "https://grlscry.com/images/flyers/sunbar-christmas-dec26-v2.jpg",
-        "location": {
-          "@type": "Place",
-          "name": "Sunbar Patio",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "24 W 5th St",
-            "addressLocality": "Tempe",
-            "addressRegion": "AZ",
-            "postalCode": "85281",
-            "addressCountry": "US"
-          }
-        }
-      },
-      {
-        "@type": "MusicEvent",
         "name": "GRLS CRY at Decadence Arizona: Quiet Quarters presented by Geek Bar",
-        "startDate": "2026-12-30",
-        "endDate": "2026-12-31",
+        "startDate": "2026-12-31T22:00:00-07:00",
+        "endDate": "2026-12-31T23:30:00-07:00",
         "eventStatus": "https://schema.org/EventScheduled",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "performer": { "@id": "https://grlscry.com/#artist" },
@@ -125,6 +101,30 @@
             "@type": "PostalAddress",
             "addressLocality": "Avondale",
             "addressRegion": "AZ",
+            "addressCountry": "US"
+          }
+        }
+      },
+      {
+        "@type": "MusicEvent",
+        "name": "GRLS CRY b2b Clos Call at Almost Famous: AF Afters",
+        "startDate": "2027-01-01T09:00:00-07:00",
+        "endDate": "2027-01-01T10:00:00-07:00",
+        "doorTime": "2027-01-01T06:00:00-07:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "performer": { "@id": "https://grlscry.com/#artist" },
+        "url": "https://grlscry.com/#events",
+        "image": ["https://grlscry.com/images/flyers/almost-famous-afters-jan1-set.jpg", "https://grlscry.com/images/flyers/almost-famous-afters-jan1-lineup.jpg"],
+        "location": {
+          "@type": "Place",
+          "name": "Almost Famous",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "7419 E Indian Plaza, Suite A",
+            "addressLocality": "Scottsdale",
+            "addressRegion": "AZ",
+            "postalCode": "85251",
             "addressCountry": "US"
           }
         }
@@ -1533,7 +1533,12 @@
     /* Flyer on an upcoming panel (event "flyer" in content.json): right of the copy on desktop, above it on phones. */
     .rp-flyer { position: absolute; right: 0; bottom: 78px; width: 40%; height: calc(100svh - 118px - 3vh - 230px); max-height: 520px;
       display: flex; justify-content: flex-end; align-items: flex-end; pointer-events: none; }
+    .rp-fl { display: flex; justify-content: flex-end; align-items: flex-end; max-width: 100%; height: 100%; min-width: 0; }
     .rp-flyer img { display: block; max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); pointer-events: auto; }
+    /* Two flyers ("flyer2"): same height side by side, sized so a 9:16 story and a 4:5 post fill the box width. */
+    .rp-flyer.two { container-type: size; gap: 12px; }
+    .rp-flyer.two .rp-fl { height: auto; max-width: none; flex: none; }
+    .rp-flyer.two img { height: min(100cqh, calc((100cqw - 12px) / 1.37)); width: auto; max-width: none; max-height: none; }
     .rp.has-flyer .rp-title { font-size: clamp(36px, 5.6vw, 92px); }
     .reel-dots { position: absolute; right: calc(3vw - 22px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 3; }
     .reel-dots i { width: 4px; height: 4px; border-radius: 50%; background: rgba(242,227,200,.3); transition: background .3s, transform .3s; }
@@ -1541,8 +1546,6 @@
     @media (max-width: 768px) {
       .reel-frame { top: 116px; left: 12px; right: 12px; bottom: 96px; border-radius: 18px; }
       .rp-bot { flex-direction: column; align-items: flex-start; }
-      .rp.has-flyer .rp-bot { top: 88px; justify-content: flex-end; gap: 18px; }
-      .rp-flyer { position: static; flex: 1 1 0; min-height: 0; width: 100%; height: auto; max-height: none; justify-content: flex-start; }
       .rp-title { font-size: clamp(32px, 10vw, 56px); }
       .reel-dots { right: 3px; }
     }
@@ -1551,6 +1554,24 @@
     .reel.static .reel-frame { position: relative; inset: auto; height: auto; margin: 0 3vw 16px; top: 0; }
     .reel.static .rp { position: relative; inset: auto; height: 80vh; transform: none; }
     .reel.static .rp + .rp { margin-top: 3px; }
+    .reel.static .reel-dots { display: none; }
+    /* Phones (.reel.stack): each show is a card as tall as its content, so a flyer gets the full card width. A card
+       scrolls to its end, holds (sticky, --st set by renderReel), and the next one slides over it. */
+    .reel.stack .reel-pin, .reel.stack .reel-frame { overflow: visible; }
+    .reel.stack .reel-frame { margin: 0; left: auto; right: auto; background: none; border-radius: 0; padding: 0 12px 24px; }
+    .reel.stack .rp { height: auto; min-height: 0; overflow: hidden; border-radius: 18px; background: #0b0b0b; will-change: auto;
+      display: flex; flex-direction: column; gap: 18px; padding: 20px 18px 24px; position: sticky; top: var(--st, 12px); }
+    .reel.stack .rp + .rp { margin-top: 14px; }
+    .reel.stack .rp-top, .reel.stack .rp-bot { position: relative; inset: auto; }
+    .reel.stack .rp-bot { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+    .reel.stack .rp-flyer { position: static; width: 100%; height: auto; max-height: none; justify-content: flex-start; }
+    .reel.stack .rp-fl { height: auto; justify-content: flex-start; }
+    .reel.stack .rp-flyer img { height: auto; max-height: 52svh; }
+    .reel.stack .rp-flyer.two { container-type: inline-size; }
+    .reel.stack .rp-flyer.two img { height: calc((100cqw - 12px) / 1.37); max-height: none; }
+    .reel.stack .rp-shade { display: none; }
+    .reel.stack .rp-eye { line-height: 1.45; }
+    @media (prefers-reduced-motion: reduce) { .reel.stack .rp { position: relative; top: auto; } }
     /* ── PHOTOS (#asm): a wall of 18 (Luke picked option C, 2026-11-23). Every photo is 4:5, so a tile that spans n
        columns also spans n rows and nothing gets cropped; the two leads (Callan Ottum, Nov 22) span 2x2. The last row
        is Almost Famous, Aug 29 (s26-s29, Luke's phone footage, added 2026-11-23). The photos fly
@@ -1855,7 +1876,7 @@
     /* Ticker: a readable proof line (artists GRLS CRY has shared a bill with). */
     .status-bar-inner span { font-size: 11px; letter-spacing: .12em; color: var(--gray-lt); }
     .status-bar-inner span b { color: var(--sage); font-weight: 500; }
-    .status-bar-inner { animation-duration: 255s; } /* 105 names (8175 px half-loop) at ~32 px/s (Luke 2026-12-03: "faster"; was 16.6); rescale with the name list */
+    .status-bar-inner { animation-duration: 278s; } /* 115 names (8889 px half-loop) at ~32 px/s (Luke 2026-12-03: "faster"; was 16.6); rescale with the name list */
     /* Links: Electric Sanctuary as a full-width band, the list in two big columns. */
     #links .lk-grid { grid-template-columns: 1fr; }
     #links .lk-feat-img { aspect-ratio: 21/9; border: 0; }
@@ -1947,9 +1968,9 @@
     <!-- 2026-12-03: WCAG 2.2.2 pause control. The names stay hidden from screen readers (decorative strip), the button does not. -->
     <button type="button" class="sb-pause" id="sb-pause" aria-label="Pause scrolling names" title="Pause scrolling names"><span class="sb-ico" aria-hidden="true"></span></button>
     <div class="status-bar-inner" id="marquee" aria-hidden="true">
-      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO?</span>
+      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO? · MANILO · CY HECK · LORE · CLOS CALL · HASSAN · DALTON · HOTSAUCE · TOMMY TSUNAMI · MOGUL · 1SIXTY</span>
       <span>◆</span>
-      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO?</span>
+      <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO? · MANILO · CY HECK · LORE · CLOS CALL · HASSAN · DALTON · HOTSAUCE · TOMMY TSUNAMI · MOGUL · 1SIXTY</span>
       <span>◆</span>
     </div>
   </div>
@@ -2082,8 +2103,8 @@
           </tr>
         </thead>
         <tbody id="c-events-tbody">
-          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Dec 26</td><td class="en">Sunbar</td><td>Tempe, AZ</td><td>Just Show Up: Christmas House Party · 9 PM–2 AM · GRLS CRY 10:15–11:30 PM · Free</td><td><a href="https://www.sunbaraz.com/event-info/christmas-house-party" class="da" target="_blank" rel="noopener">Details ↗</a></td></tr>
-          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Dec 30–31</td><td class="en">Decadence Arizona</td><td>Avondale, AZ</td><td>Quiet Quarters presented by Geek Bar · Silent Disco</td><td><a href="https://tixr.com/e/182815" class="da" target="_blank" rel="noopener">Tickets ↗</a> <span class="tba">Code GRLSCRY</span></td></tr>
+          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Dec 30–31</td><td class="en">Decadence Arizona</td><td>Avondale, AZ</td><td>Quiet Quarters presented by Geek Bar · Silent Disco · Dec 31, 10–11:30 PM · Channel 2</td><td><a href="https://tixr.com/e/182815" class="da" target="_blank" rel="noopener">Tickets ↗</a> <span class="tba">Code GRLSCRY</span></td></tr>
+          <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Jan 1</td><td class="en">Almost Famous</td><td>Scottsdale, AZ</td><td>AF Afters · b2b Clos Call · 9–10 AM · Doors 6 AM</td><td><a href="https://www.google.com/maps/search/?api=1&amp;query=Almost+Famous+7419+E+Indian+Plaza+Scottsdale+AZ" class="da" target="_blank" rel="noopener">Directions ↗</a></td></tr>
           <tr><td class="e-dot"><span class="e-status live" title="Confirmed"></span></td><td class="ed">Jan 2</td><td class="en">The Drop PHX</td><td>Phoenix, AZ</td><td>New Year Recovery · 21+</td><td><a href="https://thedropphx.com/events/new-year-recovery-01-02" class="da" target="_blank" rel="noopener">Tickets ↗</a> <span class="tba">Code GRLSCRY</span></td></tr>
         </tbody>
       </table>
@@ -2358,6 +2379,14 @@
             <col style="width:150px"><col><col style="width:200px">
           </colgroup>
           <tbody id="c-past-tbody">
+            <tr>
+              <td class="e-dot"><span class="e-status past" title="Played"></span></td>
+              <td class="ed">Dec 26</td>
+              <td class="en">Sunbar</td>
+              <td>Tempe, AZ</td>
+              <td>Just Show Up: Christmas House Party · Free</td>
+              <td></td>
+            </tr>
             <tr>
               <td class="e-dot"><span class="e-status past" title="Played"></span></td>
               <td class="ed">Nov 28</td>
@@ -4168,15 +4197,16 @@
         var isUp = ev.status !== 'past', key = REEL_IMG[ev.date + '|' + ev.venue] || REEL_UP[i % REEL_UP.length];
         /* Upcoming shows link to tickets; a played show keeps its link too (e.g. Watch Set). */
         var link = /^https?:/i.test(String(ev.link || '').trim()) ? safeUrl(ev.link) : '';
-        var fly = isUp ? safeAsset(ev.flyer) : '';
+        var fly = isUp ? safeAsset(ev.flyer) : '', fly2 = fly ? safeAsset(ev.flyer2) : '';
+        var flyLink = function(src, what) { return '<a class="rp-fl" href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + esc(ev.venue) + ' ' + what + ', ' + esc(ev.date) + '" ' + (i > 0 ? 'loading="lazy" ' : '') + 'decoding="async"></a>'; };
         return '<article class="rp' + (fly ? ' has-flyer' : '') + '">' +
           '<img class="rp-img" src="images/reel/' + key + '-' + tall + '.webp" alt="" ' + (i > 1 ? 'loading="lazy" ' : '') + 'decoding="async">' +
           '<div class="rp-top"><p class="rp-tag"><b>' + esc(ev.date) + '</b>' + evYear(ev) + ' · ' + (isUp ? 'Upcoming' : 'Played') + '</p>' +
           '<span class="rp-n">' + String(i + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0') + '</span></div>' +
-          '<div class="rp-bot">' + (fly ? '<a class="rp-flyer" href="' + fly + '" target="_blank" rel="noopener"><img src="' + fly + '" alt="' + esc(ev.venue) + ' flyer, ' + esc(ev.date) + '" ' + (i > 0 ? 'loading="lazy" ' : '') + 'decoding="async"></a>' : '') +
+          '<div class="rp-bot">' + (fly ? '<div class="rp-flyer' + (fly2 ? ' two' : '') + '">' + flyLink(fly, 'flyer') + (fly2 ? flyLink(fly2, 'lineup flyer') : '') + '</div>' : '') +
           '<div>' + (ev.type ? '<p class="rp-eye">' + esc(ev.type) + '</p>' : '') +
           '<h3 class="rp-title">' + esc(ev.venue) + '</h3>' +
-          '<p class="rp-meta"><span>Date</span>' + esc(ev.date) + ' &nbsp; <span>City</span>' + esc(ev.location || '') +
+          '<p class="rp-meta">' + (tall === 't' ? '' : '<span>Date</span>' + esc(ev.date) + ' &nbsp; ') + '<span>City</span>' + esc(ev.location || '') +
           (isUp && ev.note ? ' &nbsp; ' + (codeOf(ev) ? '<span>Code</span><b class="rp-code">' + esc(codeOf(ev)) + '</b>' : esc(ev.note)) : '') + '</p></div>' +
           (link ? '<a class="rp-cta" href="' + link + '" target="_blank" rel="noopener noreferrer">' + esc(ev.link_text || 'Tickets') + ' <span aria-hidden="true">→</span></a>' : '') +
           '</div><div class="rp-shade"></div></article>';
@@ -4184,6 +4214,13 @@
       dots.innerHTML = list.map(function() { return '<i></i>'; }).join('');
       box.hidden = false;
       var n = list.length, panels = frame.querySelectorAll('.rp'), dd = dots.querySelectorAll('i');
+      if (tall === 't') {
+        box.classList.add('static', 'stack');
+        var hold = function() { panels.forEach(function(pn) { pn.style.setProperty('--st', Math.min(12, window.innerHeight - pn.offsetHeight - 92) + 'px'); }); };
+        hold(); window.addEventListener('resize', hold);
+        if (window.ResizeObserver) { var ro = new ResizeObserver(hold); panels.forEach(function(pn) { ro.observe(pn); }); }
+        refreshTriggers(); return;
+      }
       if (n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.ScrollTrigger) {
         box.classList.add('static'); refreshTriggers(); return;
       }
