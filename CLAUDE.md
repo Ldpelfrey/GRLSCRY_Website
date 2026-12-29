@@ -254,52 +254,47 @@ stylesheet; it overrides the older rules above it.
 - **Artist loop:** no download until it is near the screen (`v.load()` first, then `preload='auto'`), none on 2G/3G or data
   saver. Phones use `artist-loop-m2.{webm,mp4}` (2.7 / 2.8 MB, re-encoded from the 6.5 MB `artist-loop-m.mp4`; a smaller
   encode smeared his face). Hero cuts download only while the hero is on screen.
-- **Flyers:** the page uses the webp files; JSON-LD keeps the JPGs. `REEL_UP` has three backgrounds, one per card.
-- **Shop:** `#shop-dims` is the size chart, a real table in `index.html` that opens under the size buttons (see Shop).
+- **Flyers:** the page uses the webp files; JSON-LD keeps the JPGs.
+- **Show card photos** (`REEL_UP`, replaced 2026-12-29; Luke: "extremely low quality and all from the same night"): three shoots, one
+  per card: Dec 26 Sunbar crowd, the balcony shoot, the Oct 25 studio shoot (`images/reel/up-*-{w,t}.webp`, w 2400x1350, t 1200x750).
+  On phones the photo is a 16:10 band on top and the flyer overlaps its foot by 56 px, so his face stays clear.
 - **Game question on phones** shows only near the top of the page (`play/invite.js`).
 
 ## Shop
 
-One product, one size choice, one button. `#shop`, so `grlscry.com/#shop` works
-as an Instagram bio link.
+Since 2026-12-29 a store section, `#shop` (`grlscry.com/#shop` works as an Instagram bio link): a lead (the tee's back print as
+headline, rooftop photo with a baby tee card), a product grid (`#c-shop-grid`), and a "Two fits, made to order" block. Luke
+pasted the layout to iterate on ("PAUSE." editorial shop); the look is the site's own. CSS: the "STORE 2026-12-29" block.
 
-- **Product:** GRLS CRY boxy tee, $35 + $6 shipping, sizes XS–3XL at a flat
-  price. Production cost $16.97 (US fulfilment), net ≈ $18.10.
-- **Checkout:** Stripe hosted, via a **per-size Payment Link** (plain `<a>` to
-  `https://buy.stripe.com/...`, same tab). No Stripe script, no publishable key. It
-  navigates rather than opening a modal, which is deliberate: a modal fights Lenis for
-  scroll lock. Do not replace it with an overlay cart.
-- **Fulfilment is manual.** Tapstitch has no public API. Orders are typed in by
-  hand.
-- **One payment link per size**, all $35, each product named with its size ("GRLS CRY
-  Boxy Tee — M"), so the size prints on the receipt. `content.json` holds
-  `stripe_payment_links: {size: url}`, and the site appends `?client_reference_id=TEE-M`
-  as a dashboard cross-check. Only `https://buy.stripe.com/...` URLs become an href. A
-  size with no link shows "unavailable". **Never add a Stripe size dropdown on top of this.**
-- **LIVE since 2026-09-25.** Stripe account "GRLSCRY" (renamed; the same account holds
-  Sleeper's *test-mode* "Trend Radar" product, while live mode is GRLS CRY only). $6 flat
-  shipping ("Made to order", 2–3 weeks), US addresses only, quantity 1–5.
-  `tools/stripe_setup.py test|live` (re)creates products, prices, the shipping rate and
-  links idempotently, using `STRIPE_{TEST,LIVE}_RESTRICTED_KEY` from the credentials file.
-  Stripe account review was still "in progress" on 2026-09-25.
-- **Mockups:** 4:5 `#1A1A1A` cards, tee spanning x 57–1143. `tee-back.jpg` is cut out
-  of Luke's `~/Pictures/Merch-Mockup-goodbadgirls.png`. **`tee-front.jpg` was replaced
-  2026-09-25** with Luke's correct **centred-chest** mockup
-  (`~/Pictures/4b243e5689b54b34b544084c0092aae2.png`): cut from its white background,
-  and the charcoal fabric darkened to the back's black (RGB ≈ 8), with the print left
-  untouched.
-- **Size chart** (`#shop-dims`, 2026-12-29): static table in `index.html`, from Tapstitch's size guide for `RU0034` Classic
-  Loose Boxy Tee with USA fulfilment (same numbers as international), rounded to 0.1 in; Tapstitch allows 1-3 cm of variation.
-  Luke's December 2026 Tapstitch order carries this code. **Change the table if the blank changes.** It hides when sold out.
-- `size_chart`, when set to a relative image path or an https URL, shows a "Size chart ↗" link instead of the table.
-- **Baby tee, not on the site:** Luke also orders `RU0007` Baby Tee Seamless, 200 gsm, S-L (length / chest / shoulder / sleeve in
-  inches: S 17.13 / 18.70 / 15.75 / 6.30, M 17.52 / 19.09 / 16.54 / 6.50, L 17.91 / 19.49 / 16.93 / 6.69). Selling it needs his
-  price and new Stripe links.
-- `sold_out: true` is the drop mechanic — one toggle in the admin panel swaps the
-  button for "SOLD OUT" and hides the size picker.
-- Store policies (shipping / refunds / terms / privacy / contact) are a
-  collapsible block in the footer. Stripe expects these published before a live
-  account sells.
+- **Products** live in `content.json` `shop.products[]`: `sku, name, blurb, price, shipping, ships_note, sizes, images` (first one
+  shows first), `image_labels, dims` ("S, length, chest, shoulder, sleeve" in inches), `sold_out, stripe_payment_links`. No sizes
+  = one link under the key `one`. The grid lays out three or four products.
+
+| sku | Product | Price | Blank (Tapstitch, USA fulfilment) |
+|---|---|---|---|
+| `TEE` | Boxy Tee, XS-3XL | $35 + $6 | `RU0034` Classic Loose Boxy Tee |
+| `BABY-GG` | Baby Tee, Good Girls, S-L | $35 + $6 | `RU0007` Baby Tee Seamless, 200 gsm |
+| `BABY-BD` | Baby Tee, But Daddy, S-L | $35 + $6 | `RU0007` |
+
+- **After changing a product or `shopCard()`:** `python3 tools/store_static.py` (rewrites the static cards in `index.html` from
+  `content.json`), then `python3 tools/csp_hashes.py`. `tools/audit_static.py` checks both. An admin save changes only
+  `content.json`: the page shows it at once, the static copy catches up at the next run.
+- **Checkout:** Stripe hosted, a **Payment Link per size** (plain `<a>` to `https://buy.stripe.com/...`, same tab), with
+  `?client_reference_id=<sku>-<size>`. Each Stripe product is named with its size, so the size prints on the receipt. No Stripe
+  script, no publishable key, no overlay cart (it fights Lenis for the scroll lock). **Never add a Stripe size dropdown.**
+  The amount charged is set in Stripe; `price` and `shipping` in `content.json` are page text only.
+- `tools/stripe_setup.py test|live` (re)creates products, prices, the shipping rate and links for skus `TEE` and `BABY-*`,
+  using `STRIPE_{TEST,LIVE}_RESTRICTED_KEY` from the credentials file; in live mode it fills empty links in `content.json`.
+  Stripe account "GRLSCRY": $6 flat shipping ("Made to order", 2-3 weeks), US addresses only, quantity 1-5. The same account
+  holds Sleeper's *test-mode* "Trend Radar" product.
+- **Fulfilment is manual.** Tapstitch has no public API; orders are typed in by hand. **Change `dims` if a blank changes.**
+  Tapstitch allows 1-3 cm of variation.
+- **Photos:** `images/shop/` (the baby tee shoot; Good Girls back is cropped above the waistband). The photographer's name is
+  not known. `images/tee-{back,front}.jpg` are the boxy mockups (4:5 `#1A1A1A` cards).
+- `sold_out: true` on a product swaps its button for "Sold Out" and hides its sizes and chart.
+- **Autographed Plan B** ($15 + shipping, Luke 12-29) is not on the page: what the item is, its shipping price, stock and a
+  photo are open questions for Luke.
+- Store policies (shipping / refunds / terms / privacy / contact) are a collapsible block in the footer. Stripe expects these.
 
 ## Motion — the fragile part
 

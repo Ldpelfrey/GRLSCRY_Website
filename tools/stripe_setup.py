@@ -1,4 +1,4 @@
-"""Create the GRLS CRY tee checkout in Stripe: one product + price + payment link per size.
+"""Create the GRLS CRY store checkout in Stripe: one product + price + payment link per size.
 
     python3 tools/stripe_setup.py test      # or: live
 
@@ -6,7 +6,9 @@ Reads STRIPE_{TEST,LIVE}_RESTRICTED_KEY from ~/.config/grlscry/credentials-local
 (restricted key, Write on Products, Prices, Payment Links, Shipping Rates) and never
 prints it. Safe to re-run: products, prices, the shipping rate and payment links are
 found again by their grlscry_sku metadata / lookup_key instead of being duplicated.
-Writes the size -> payment-link URL map to tools/stripe-links-<mode>.json.
+Covers every made-to-order tee in content.json shop.products (sku TEE or BABY-*).
+Writes {sku: {size: url}} to tools/stripe-links-<mode>.json; live mode also fills the
+empty links in content.json (then run tools/store_static.py).
 """
 import json
 import os
@@ -24,11 +26,12 @@ KEY = json.load(open(CREDS)).get(f'STRIPE_{MODE.upper()}_RESTRICTED_KEY', '').st
 if not KEY.startswith(f'rk_{MODE}_'):
     sys.exit(f'STRIPE_{MODE.upper()}_RESTRICTED_KEY missing or not an rk_{MODE}_ key')
 
-content = json.load(open('content.json'))['shop']['product']
-SIZES = content['sizes']
-PRICE_CENTS = int(round(float(content['price']) * 100))
-SHIP_CENTS = int(round(float(content['shipping']) * 100))
-NAME = 'GRLS CRY Boxy Tee'
+CONTENT = json.load(open('content.json'))
+TEES = [p for p in CONTENT['shop']['products'] if p['sku'] == 'TEE' or p['sku'].startswith('BABY-')]
+ship_prices = {p['shipping'] for p in TEES}
+if len(ship_prices) != 1:
+    sys.exit('the tees need one shared shipping price')
+SHIP_CENTS = int(round(float(ship_prices.pop()) * 100))
 SHIP_NAME = 'Made to order'  # Stripe appends the delivery estimate itself
 THANKS = ("Thank you. Your GRLS CRY tee is made to order and ships in 2–3 weeks. "
           "Questions: reply to your receipt email.")
@@ -98,34 +101,47 @@ links_by_sku = {l['metadata'].get('grlscry_sku'): l
                 for l in list_all('payment_links', {'active': True}) if l.get('metadata', {}).get('grlscry_sku')}
 
 out = {}
-for size in SIZES:
-    sku = 'TEE-' + ''.join(ch for ch in size if ch.isalnum())
-    prod = products.get(sku) or api('POST', 'products', {
-        'name': f'{NAME} — {size}',
-        'description': content.get('blurb', ''),
-        'shippable': True,
-        'metadata': {'grlscry_sku': sku, 'size': size}})
-
-    lookup = f'grlscry-{sku.lower()}-{PRICE_CENTS}'
-    found = api('GET', 'prices', {'lookup_keys': [lookup], 'active': True})['data']
-    price = found[0] if found else api('POST', 'prices', {
-        'product': prod['id'], 'currency': 'usd', 'unit_amount': PRICE_CENTS,
-        'lookup_key': lookup, 'metadata': {'grlscry_sku': sku}})
-
-    link = links_by_sku.get(sku)
-    if not link:
-        link = api('POST', 'payment_links', {
-            'line_items': [{'price': price['id'], 'quantity': 1,
-                            'adjustable_quantity': {'enabled': True, 'minimum': 1, 'maximum': 5}}],
-            'shipping_address_collection': {'allowed_countries': ['US']},
-            'shipping_options': [{'shipping_rate': ship['id']}],
-            'billing_address_collection': 'auto',
-            'after_completion': {'type': 'hosted_confirmation',
-                                 'hosted_confirmation': {'custom_message': THANKS}},
+for tee in TEES:
+    price_cents = int(round(float(tee['price']) * 100))
+    out[tee['sku']] = {}
+    for size in tee['sizes']:
+        sku = tee['sku'] + '-' + ''.join(ch for ch in size if ch.isalnum())
+        prod = products.get(sku) or api('POST', 'products', {
+            'name': f'GRLS CRY {tee["name"]} — {size}',
+            'description': tee.get('blurb', ''),
+            'shippable': True,
             'metadata': {'grlscry_sku': sku, 'size': size}})
-    out[size] = link['url']
-    print(f'{size:>4}  {sku:<8} {prod["id"]}  {price["id"]}  {link["url"]}')
+
+        lookup = f'grlscry-{sku.lower()}-{price_cents}'
+        found = api('GET', 'prices', {'lookup_keys': [lookup], 'active': True})['data']
+        price = found[0] if found else api('POST', 'prices', {
+            'product': prod['id'], 'currency': 'usd', 'unit_amount': price_cents,
+            'lookup_key': lookup, 'metadata': {'grlscry_sku': sku}})
+
+        link = links_by_sku.get(sku)
+        if not link:
+            link = api('POST', 'payment_links', {
+                'line_items': [{'price': price['id'], 'quantity': 1,
+                                'adjustable_quantity': {'enabled': True, 'minimum': 1, 'maximum': 5}}],
+                'shipping_address_collection': {'allowed_countries': ['US']},
+                'shipping_options': [{'shipping_rate': ship['id']}],
+                'billing_address_collection': 'auto',
+                'after_completion': {'type': 'hosted_confirmation',
+                                     'hosted_confirmation': {'custom_message': THANKS}},
+                'metadata': {'grlscry_sku': sku, 'size': size}})
+        out[tee['sku']][size] = link['url']
+        print(f'{sku:<12} {prod["id"]}  {price["id"]}  {link["url"]}')
 
 path = f'tools/stripe-links-{MODE}.json'
 json.dump(out, open(path, 'w'), indent=2)
 print('wrote', path)
+if MODE == 'live':
+    for tee in TEES:
+        links = tee.setdefault('stripe_payment_links', {})
+        for size, url in out[tee['sku']].items():
+            if links.get(size) and links[size] != url:
+                sys.exit(f'{tee["sku"]} {size}: content.json has another link, left as it is')
+            links[size] = url
+    with open('content.json', 'w') as f:
+        f.write(json.dumps(CONTENT, indent=2, ensure_ascii=False) + '\n')
+    print('content.json links filled')

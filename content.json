@@ -575,38 +575,117 @@
   },
   "shop": {
     "enabled": true,
-    "product": {
-      "name": "GRLS CRY BOXY TEE",
-      "blurb": "Heavyweight loose boxy tee. Front and back print.",
-      "price": "35",
-      "shipping": "6",
-      "currency": "USD",
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L",
-        "XL",
-        "2XL",
-        "3XL"
-      ],
-      "images": [
-        "images/tee-front.jpg",
-        "images/tee-back.jpg"
-      ],
-      "size_chart": "",
-      "ships_note": "Made to order — ships in 2–3 weeks",
-      "sold_out": false,
-      "stripe_payment_links": {
-        "XS": "https://buy.stripe.com/cNieVeex10BR5ERfVS2ZO00",
-        "S": "https://buy.stripe.com/14A14o74zgAPffrbFC2ZO01",
-        "M": "https://buy.stripe.com/3cI4gA0Gb0BRd7j4da2ZO02",
-        "L": "https://buy.stripe.com/8x200k60v70faZbcJG2ZO03",
-        "XL": "https://buy.stripe.com/6oU00k74z4S7gjvbFC2ZO04",
-        "2XL": "https://buy.stripe.com/fZu8wQ2Oj70f6IV4da2ZO05",
-        "3XL": "https://buy.stripe.com/5kQ4gA9cH0BR1oBbFC2ZO06"
+    "currency": "USD",
+    "products": [
+      {
+        "sku": "TEE",
+        "name": "Boxy Tee",
+        "blurb": "Heavyweight loose fit. Front and back print.",
+        "price": "35",
+        "shipping": "6",
+        "ships_note": "Made to order, ships in 2–3 weeks.",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "images": [
+          "images/tee-back.jpg",
+          "images/tee-front.jpg"
+        ],
+        "image_labels": [
+          "back",
+          "front"
+        ],
+        "dims": [
+          "XS, 24.8, 22.8, 21.7, 7.9",
+          "S, 25.6, 23.6, 22.4, 8.3",
+          "M, 26.4, 24.4, 23.2, 8.7",
+          "L, 27.2, 25.2, 24.0, 9.1",
+          "XL, 28.0, 26.0, 24.8, 9.4",
+          "2XL, 28.7, 26.8, 25.6, 9.8",
+          "3XL, 29.5, 27.6, 26.4, 10.2"
+        ],
+        "sold_out": false,
+        "stripe_payment_links": {
+          "XS": "https://buy.stripe.com/cNieVeex10BR5ERfVS2ZO00",
+          "S": "https://buy.stripe.com/14A14o74zgAPffrbFC2ZO01",
+          "M": "https://buy.stripe.com/3cI4gA0Gb0BRd7j4da2ZO02",
+          "L": "https://buy.stripe.com/8x200k60v70faZbcJG2ZO03",
+          "XL": "https://buy.stripe.com/6oU00k74z4S7gjvbFC2ZO04",
+          "2XL": "https://buy.stripe.com/fZu8wQ2Oj70f6IV4da2ZO05",
+          "3XL": "https://buy.stripe.com/5kQ4gA9cH0BR1oBbFC2ZO06"
+        }
+      },
+      {
+        "sku": "BABY-GG",
+        "name": "Baby Tee, Good Girls",
+        "blurb": "Cropped fit, 200 gsm. Front and back print.",
+        "price": "35",
+        "shipping": "6",
+        "ships_note": "Made to order, ships in 2–3 weeks.",
+        "sizes": [
+          "S",
+          "M",
+          "L"
+        ],
+        "images": [
+          "images/shop/baby-good-girls-back.webp",
+          "images/shop/baby-front.webp"
+        ],
+        "image_labels": [
+          "back",
+          "front"
+        ],
+        "dims": [
+          "S, 17.1, 18.7, 15.8, 6.3",
+          "M, 17.5, 19.1, 16.5, 6.5",
+          "L, 17.9, 19.5, 16.9, 6.7"
+        ],
+        "sold_out": false,
+        "stripe_payment_links": {
+          "S": "https://buy.stripe.com/9B6aEYagL98nc3fgZW2ZO07",
+          "M": "https://buy.stripe.com/8x2eVegF970f9V75he2ZO08",
+          "L": "https://buy.stripe.com/6oU5kE88D4S7gjv7pm2ZO09"
+        }
+      },
+      {
+        "sku": "BABY-BD",
+        "name": "Baby Tee, But Daddy",
+        "blurb": "Cropped fit, 200 gsm. Front and back print.",
+        "price": "35",
+        "shipping": "6",
+        "ships_note": "Made to order, ships in 2–3 weeks.",
+        "sizes": [
+          "S",
+          "M",
+          "L"
+        ],
+        "images": [
+          "images/shop/baby-but-daddy-back.webp",
+          "images/shop/baby-front-2.webp"
+        ],
+        "image_labels": [
+          "back",
+          "front"
+        ],
+        "dims": [
+          "S, 17.1, 18.7, 15.8, 6.3",
+          "M, 17.5, 19.1, 16.5, 6.5",
+          "L, 17.9, 19.5, 16.9, 6.7"
+        ],
+        "sold_out": false,
+        "stripe_payment_links": {
+          "S": "https://buy.stripe.com/7sYeVebkP70f6IVfVS2ZO0a",
+          "M": "https://buy.stripe.com/00wbJ22Oj0BR1oBcJG2ZO0b",
+          "L": "https://buy.stripe.com/9B6bJ2coT3O32sFcJG2ZO0c"
+        }
       }
-    }
+    ]
   },
   "footer": {
     "copyright": "© 2026 — TEMPE | SCOTTSDALE, AZ — House / Trance / UKG - GRLS CRY Approved"

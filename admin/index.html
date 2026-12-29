@@ -344,56 +344,18 @@
     <!-- SHOP ─────────────────────────────────────────────── -->
     <div class="admin-section">
       <div class="section-title">Shop / Merch</div>
-
-      <div class="fr">
-        <div class="fg"><label>Section Live</label>
-          <select id="f-shop-enabled">
-            <option value="true">● Show the shop</option>
-            <option value="false">○ Hide the shop entirely</option>
-          </select>
-        </div>
-        <div class="fg"><label>Stock</label>
-          <select id="f-shop-soldout">
-            <option value="false">● For sale</option>
-            <option value="true">✕ SOLD OUT</option>
-          </select>
-        </div>
+      <div class="fg"><label>Section Live</label>
+        <select id="f-shop-enabled">
+          <option value="true">● Show the shop</option>
+          <option value="false">○ Hide the shop entirely</option>
+        </select>
       </div>
-
-      <div class="fg"><label>Product Name</label>
-        <input type="text" id="f-shop-name" placeholder="GRLS CRY BOXY TEE"></div>
-      <div class="fg"><label>Blurb</label>
-        <textarea id="f-shop-blurb" placeholder="Heavyweight loose boxy tee. Front and back print."></textarea></div>
-
-      <div class="fr">
-        <div class="fg"><label>Price (USD, number only)</label>
-          <input type="text" id="f-shop-price" placeholder="35"></div>
-        <div class="fg"><label>Shipping (USD, number only)</label>
-          <input type="text" id="f-shop-shipping" placeholder="6"></div>
-      </div>
-
-      <div class="fg"><label>Sizes <span style="color:var(--gray);font-weight:300">(comma separated, in display order)</span></label>
-        <input type="text" id="f-shop-sizes" placeholder="XS, S, M, L, XL, 2XL, 3XL"></div>
-
-      <div class="fr">
-        <div class="fg"><label>Front Image Path</label>
-          <input type="text" id="f-shop-img-1" placeholder="images/tee-front.jpg"></div>
-        <div class="fg"><label>Back Image Path</label>
-          <input type="text" id="f-shop-img-2" placeholder="images/tee-back.jpg"></div>
-      </div>
-
-      <div class="fg"><label>Ships Note</label>
-        <input type="text" id="f-shop-ships-note" placeholder="Made to order — ships in 2–3 weeks"></div>
-      <div class="fg"><label>Size Chart URL <span style="color:var(--gray);font-weight:300">(optional)</span></label>
-        <input type="text" id="f-shop-size-chart"></div>
-
-      <div class="fg" style="margin-bottom:6px;"><label>Stripe Payment Link — one per size
-        <span style="color:var(--gray);font-weight:300">(one $35 Stripe product per size, named e.g. &ldquo;GRLS CRY Boxy Tee — M&rdquo;)</span></label></div>
-      <div class="fr" id="f-shop-buy-ids" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));"></div>
-      <p style="font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--gray);margin:-4px 0 0;">
-        The size prints on the customer&rsquo;s receipt because it is in the product name.
-        A size with no link shows as unavailable; with no links at all the section
-        shows a disabled &ldquo;Checkout opening soon&rdquo; button.
+      <div id="f-shop-container"></div>
+      <button class="btn-add" id="btn-add-product" type="button">+ Add Product</button>
+      <p style="font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--gray);margin:14px 0 0;">
+        Each size needs its own Stripe payment link, because the size prints on the receipt from the product name.
+        A size with no link shows as unavailable. A product with no links at all shows a disabled
+        &ldquo;Checkout opening soon&rdquo; button.
       </p>
     </div>
 
@@ -570,19 +532,10 @@
     set('f-sc-handle',     c.contact?.soundcloud_handle);
     set('f-email',         c.contact?.booking_email);
 
-    const sp = c.shop?.product || {};
-    set('f-shop-enabled',    String(c.shop?.enabled !== false));
-    set('f-shop-soldout',    String(sp.sold_out === true));
-    set('f-shop-name',       sp.name);
-    set('f-shop-blurb',      sp.blurb);
-    set('f-shop-price',      sp.price);
-    set('f-shop-shipping',   sp.shipping);
-    set('f-shop-sizes',      (sp.sizes || []).join(', '));
-    set('f-shop-img-1',      (sp.images || [])[0]);
-    set('f-shop-img-2',      (sp.images || [])[1]);
-    set('f-shop-ships-note', sp.ships_note);
-    set('f-shop-size-chart', sp.size_chart);
-    renderBuyIds(sp.sizes || [], sp.stripe_payment_links || {});
+    shopRest = c.shop || {};
+    set('f-shop-enabled', String(c.shop?.enabled !== false));
+    $('f-shop-container').innerHTML = '';
+    (c.shop?.products || []).forEach(addProduct);
 
     set('f-footer-copyright', c.footer?.copyright);
   }
@@ -726,22 +679,91 @@
   $('btn-add-event').addEventListener('click', () => addEvent());
   $('btn-add-link').addEventListener('click', () => addLink());
 
-  /* ── SHOP: one Stripe payment link per size ────────────── */
-  function renderBuyIds(sizes, ids) {
-    $('f-shop-buy-ids').innerHTML = sizes.map(sz =>
-      `<div class="fg"><label>${esc(sz)}</label>
-        <input type="url" data-size="${esc(sz)}" placeholder="https://buy.stripe.com/..." value="${esc(ids[sz] || '')}"></div>`
+  /* ── SHOP: one card per product, one Stripe payment link per size ── */
+  let shopRest = {};
+  const splitList = v => v.split(',').map(x => x.trim()).filter(Boolean);
+  function renderLinksFor(card, links) {
+    const sizes = splitList(card.querySelector('.p-sizes').value);
+    card.querySelector('.p-links').innerHTML = (sizes.length ? sizes : ['one']).map(sz =>
+      `<div class="fg"><label>${sz === 'one' ? 'Payment link' : esc(sz)}</label>
+        <input type="url" data-size="${esc(sz)}" placeholder="https://buy.stripe.com/..." value="${esc(links[sz] || '')}"></div>`
     ).join('');
   }
-  function collectBuyIds() {
+  function linksOf(card) {
     const out = {};
-    $('f-shop-buy-ids').querySelectorAll('input[data-size]').forEach(i => { out[i.dataset.size] = i.value.trim(); });
+    card.querySelectorAll('.p-links input[data-size]').forEach(i => { out[i.dataset.size] = i.value.trim(); });
     return out;
   }
-  // Editing the size list redraws the link inputs, keeping links already typed.
-  $('f-shop-sizes').addEventListener('change', () => {
-    renderBuyIds(val('f-shop-sizes').split(',').map(s => s.trim()).filter(Boolean), collectBuyIds());
-  });
+  function addProduct(d = {}) {
+    const wrap = $('f-shop-container');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card._rest = d;
+    const im = d.images || [], lb = d.image_labels || [];
+    card.innerHTML = `
+      <div class="card-num">${esc(d.name || 'New product')}</div>
+      <button class="btn-remove" onclick="rmCard(this)">× Remove</button>
+      <div class="fr">
+        <div class="fg"><label>Name</label>
+          <input type="text" class="p-name" value="${esc(d.name||'')}"></div>
+        <div class="fg"><label>Code <span style="color:var(--gray);font-weight:300">(shows in Stripe, e.g. TEE-M)</span></label>
+          <input type="text" class="p-sku" placeholder="TEE" value="${esc(d.sku||'')}"></div>
+      </div>
+      <div class="fg"><label>Blurb</label>
+        <textarea class="p-blurb">${esc(d.blurb||'')}</textarea></div>
+      <div class="fr">
+        <div class="fg"><label>Price (USD, number only)</label>
+          <input type="text" class="p-price" placeholder="35" value="${esc(d.price||'')}"></div>
+        <div class="fg"><label>Shipping (USD, number only)</label>
+          <input type="text" class="p-shipping" placeholder="6" value="${esc(d.shipping||'')}"></div>
+      </div>
+      <span class="hint" style="display:block;margin:-6px 0 14px;">These only change the text on the page. The amount charged is set on the Stripe link.</span>
+      <div class="fr">
+        <div class="fg"><label>Ships Note</label>
+          <input type="text" class="p-ships" value="${esc(d.ships_note||'')}"></div>
+        <div class="fg"><label>Stock</label>
+          <select class="p-sold">
+            <option value="false">● For sale</option>
+            <option value="true"${d.sold_out === true ? ' selected' : ''}>✕ SOLD OUT</option>
+          </select></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>First Image Path</label>
+          <input type="text" class="p-img1" placeholder="images/shop/…" value="${esc(im[0]||'')}"></div>
+        <div class="fg"><label>First Image Shows</label>
+          <input type="text" class="p-lb1" placeholder="back" value="${esc(lb[0]||'')}"></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label>Second Image Path <span style="color:var(--gray);font-weight:300">(optional)</span></label>
+          <input type="text" class="p-img2" placeholder="images/shop/…" value="${esc(im[1]||'')}"></div>
+        <div class="fg"><label>Second Image Shows</label>
+          <input type="text" class="p-lb2" placeholder="front" value="${esc(lb[1]||'')}"></div>
+      </div>
+      <div class="fg"><label>Sizes <span style="color:var(--gray);font-weight:300">(comma separated, in display order; empty = one size)</span></label>
+        <input type="text" class="p-sizes" placeholder="S, M, L" value="${esc((d.sizes||[]).join(', '))}"></div>
+      <div class="fg"><label>Size Chart <span style="color:var(--gray);font-weight:300">(one line per size, inches: size, length, chest, shoulder, sleeve)</span></label>
+        <textarea class="p-dims" placeholder="S, 17.1, 18.7, 15.8, 6.3">${esc((d.dims||[]).join('\n'))}</textarea></div>
+      <div class="fg" style="margin-bottom:6px;"><label>Stripe Payment Link, One per Size</label></div>
+      <div class="fr p-links" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));"></div>`;
+    wrap.appendChild(card);
+    renderLinksFor(card, d.stripe_payment_links || {});
+    card.querySelector('.p-sizes').addEventListener('change', () => renderLinksFor(card, linksOf(card)));
+  }
+  function collectProduct(card) {
+    const v = c => card.querySelector(c).value.trim();
+    const pics = [[v('.p-img1'), v('.p-lb1')], [v('.p-img2'), v('.p-lb2')]].filter(x => x[0]);
+    return {
+      ...card._rest,
+      sku: v('.p-sku'), name: v('.p-name'), blurb: v('.p-blurb'),
+      price: v('.p-price'), shipping: v('.p-shipping'), ships_note: v('.p-ships'),
+      sizes: splitList(v('.p-sizes')),
+      images: pics.map(x => x[0]), image_labels: pics.map(x => x[1]),
+      dims: v('.p-dims').split('\n').map(x => x.trim()).filter(Boolean),
+      sold_out: v('.p-sold') === 'true',
+      stripe_payment_links: linksOf(card)
+    };
+  }
+  $('btn-add-product').addEventListener('click', () => addProduct());
 
   /* ── COLLECT FORM DATA ─────────────────────────────────── */
   function collectData() {
@@ -826,20 +848,9 @@
         booking_email:     val('f-email')
       },
       shop: {
+        ...shopRest,
         enabled: val('f-shop-enabled') === 'true',
-        product: {
-          name:       val('f-shop-name'),
-          blurb:      val('f-shop-blurb'),
-          price:      val('f-shop-price'),
-          shipping:   val('f-shop-shipping'),
-          currency:   'USD',
-          sizes:      val('f-shop-sizes').split(',').map(s => s.trim()).filter(Boolean),
-          images:     [val('f-shop-img-1'), val('f-shop-img-2')].filter(Boolean),
-          size_chart: val('f-shop-size-chart'),
-          ships_note: val('f-shop-ships-note'),
-          sold_out:   val('f-shop-soldout') === 'true',
-          stripe_payment_links: collectBuyIds()
-        }
+        products: Array.from(document.querySelectorAll('#f-shop-container .card')).map(collectProduct)
       },
       footer: { copyright: val('f-footer-copyright') }
     };

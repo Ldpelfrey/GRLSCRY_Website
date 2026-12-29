@@ -69,6 +69,8 @@ else:
 if PAGE == 'index.html':
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'csp_hashes.py'), '--check'], capture_output=True, text=True)
     check('CSP in vercel.json matches the inline scripts (else the browser blocks them)', r.returncode == 0, r.stdout.strip() if r.returncode else '')
+    r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'store_static.py'), '--check'], capture_output=True, text=True)
+    check('static store cards match content.json', r.returncode == 0, (r.stdout + r.stderr).strip()[:200] if r.returncode else '')
     handlers = re.findall(r'<[^>]+\son[a-z]+="', html)
     check('no inline event handlers (the CSP blocks them; use addEventListener)', not handlers, handlers[0][:80] if handlers else '')
     check('api/_rate.js present (both functions require it)', os.path.exists(os.path.join(ROOT, 'api', '_rate.js')))

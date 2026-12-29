@@ -137,6 +137,10 @@ function validateContent(c) {
       return `${k} must be an object`;
     }
   }
+  if (c.shop && (!Array.isArray(c.shop.products) || !c.shop.products.every(p => p && typeof p === 'object' && !Array.isArray(p)))) {
+    return 'shop.products must be a list of products (reload the admin page and try again)';
+  }
+  if (c.shop && c.shop.products.length > MAX_ITEMS) return 'too many products';
   if (Array.isArray(c.events) && c.events.length > MAX_ITEMS) return 'too many events';
   if (Array.isArray(c.tracks) && c.tracks.length > MAX_ITEMS) return 'too many tracks';
   if (Array.isArray(c.links) && c.links.length > MAX_ITEMS) return 'too many links';
