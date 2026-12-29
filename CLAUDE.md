@@ -87,7 +87,7 @@ transparent tap target that plays its longer cut with sound, tap again to stop; 
 section, so clips.js and the one hint line cover both: After12 Nov 14, filmed by Nomad Media Works, 16:9 + 9:16 files in
 `media/after12/`; and Almost Famous Aug 29 2026, Luke's own phone footage, 9:16 only in `media/almost-famous/` (one
 720x1280 file serves `data-w` and `data-t`), caption "Aug 29 2026 · Almost Famous · Scottsdale": no hours, no credit, as
-neither is known; and Market Price bus Nov 22 2026 (added 11-25), one clip in `media/market-price/`: the 29 s drop clip
+neither is known; and Market Price bus Nov 21 2026 (added 11-25; Luke 12-29: it was the Saturday), one clip in `media/market-price/`: the 29 s drop clip
 Luke posted that day, 9:16 from the post clip and 16:9 cut from the film export at 3380 s with the same audio, laid out
 by `.a12-solo` in clips.css (one 21:9 band on desktop, a 9:16 tile on phones). Each `media/<night>/` folder needs its
 own immutable cache rule in vercel.json. The DJ before Luke at Almost Famous Aug 29 (black shirt, blond) stays off the site) → Played (`#played`) → Photos (`#asm`) → Book (`#contact`) → **Shop** → Footer.
@@ -255,7 +255,7 @@ stylesheet; it overrides the older rules above it.
   saver. Phones use `artist-loop-m2.{webm,mp4}` (2.7 / 2.8 MB, re-encoded from the 6.5 MB `artist-loop-m.mp4`; a smaller
   encode smeared his face). Hero cuts download only while the hero is on screen.
 - **Flyers:** the page uses the webp files; JSON-LD keeps the JPGs. `REEL_UP` has three backgrounds, one per card.
-- **Shop:** no size chart exists, so a line offers the email for size questions; it hides once `size_chart` is set.
+- **Shop:** `#shop-dims` is the size chart, a real table in `index.html` that opens under the size buttons (see Shop).
 - **Game question on phones** shows only near the top of the page (`play/invite.js`).
 
 ## Shop
@@ -288,8 +288,13 @@ as an Instagram bio link.
   (`~/Pictures/4b243e5689b54b34b544084c0092aae2.png`): cut from its white background,
   and the charcoal fabric darkened to the back's black (RGB ≈ 8), with the print left
   untouched.
-- `size_chart`, when set to a relative image path or an https URL, shows a
-  "Size chart ↗" link under the size buttons. Hidden when empty or sold out.
+- **Size chart** (`#shop-dims`, 2026-12-29): static table in `index.html`, from Tapstitch's size guide for `RU0034` Classic
+  Loose Boxy Tee with USA fulfilment (same numbers as international), rounded to 0.1 in; Tapstitch allows 1-3 cm of variation.
+  Luke's December 2026 Tapstitch order carries this code. **Change the table if the blank changes.** It hides when sold out.
+- `size_chart`, when set to a relative image path or an https URL, shows a "Size chart ↗" link instead of the table.
+- **Baby tee, not on the site:** Luke also orders `RU0007` Baby Tee Seamless, 200 gsm, S-L (length / chest / shoulder / sleeve in
+  inches: S 17.13 / 18.70 / 15.75 / 6.30, M 17.52 / 19.09 / 16.54 / 6.50, L 17.91 / 19.49 / 16.93 / 6.69). Selling it needs his
+  price and new Stripe links.
 - `sold_out: true` is the drop mechanic — one toggle in the admin panel swaps the
   button for "SOLD OUT" and hides the size picker.
 - Store policies (shipping / refunds / terms / privacy / contact) are a

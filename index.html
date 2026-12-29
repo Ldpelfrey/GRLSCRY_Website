@@ -1981,6 +1981,20 @@
     }
     .sp-now-more a { display: inline-flex; align-items: center; min-height: 44px; }
     #fs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .shop-dims { margin: -10px 0 6px; max-width: 460px; }
+    .shop-dims > summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; font-size: 15px; color: var(--sage); }
+    .shop-dims > summary span { text-decoration: underline; text-underline-offset: 3px; }
+    .shop-dims > summary::-webkit-details-marker { display: none; }
+    .shop-dims > summary::after { content: '+'; display: inline-block; font-family: var(--mono); }
+    .shop-dims[open] > summary::after { content: '−'; }
+    .shop-dims > summary:hover { color: var(--white); }
+    .shop-dims p { margin: 4px 0 12px; font-size: 14px; line-height: 1.6; color: var(--gray-lt); }
+    .shop-dims table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 13px; }
+    .shop-dims th, .shop-dims td { padding: 9px 4px; text-align: right; font-weight: 400; color: #e7e1d6; border-bottom: 1px solid var(--border); }
+    .shop-dims th:first-child { text-align: left; padding-left: 0; }
+    .shop-dims tr > :last-child { padding-right: 0; }
+    .shop-dims thead th { font-size: 12px; color: var(--gray-lt); }
+    .shop-dims tbody th { font-weight: 500; color: var(--white); }
     .shop-ask { margin: 16px 0 22px; font-size: 14px; line-height: 1.6; color: var(--gray-lt); }
     .shop-ask a { color: var(--sage); text-decoration: underline; text-underline-offset: 3px; }
     #hero.cutting .ht, #hero.cutting #hero-next, #hero.cutting .hc { background: none; box-shadow: none; }
@@ -2219,7 +2233,7 @@
       <div class="lk-grid" id="c-links">
         <a class="lk-feat" href="https://www.youtube.com/watch?v=dTWdJ-4s51A" target="_blank" rel="noopener noreferrer">
           <span class="lk-feat-img"><img src="images/links/market-price-1122.webp" width="1280" height="720" alt="Behind the decks on the Market Price bus, crowd with hands up"><span class="lk-play">Watch</span></span>
-          <span class="lk-feat-t"><span><span class="lk-feat-title">Market Price b3b — Full Set</span><span class="lk-sub">Live on a bus in Phoenix · 11.22.26 · Watch on YouTube</span></span><span class="lk-go" aria-hidden="true">↗</span></span>
+          <span class="lk-feat-t"><span><span class="lk-feat-title">Market Price b3b — Full Set</span><span class="lk-sub">Live on a bus in Phoenix · 11.21.26 · Watch on YouTube</span></span><span class="lk-go" aria-hidden="true">↗</span></span>
         </a>
         <nav class="lk-list" aria-label="Links">
           <a class="lk-row" href="/inmysoul"><span><span class="lk-row-title">In My Soul</span><span class="lk-sub">New single · Out now</span></span><span class="lk-go" aria-hidden="true">↗</span></a>
@@ -2368,7 +2382,7 @@
   </section>
 
   <!-- ══════════════════════════════════════════════════════════════ -->
-  <!-- LIVE SETS CLIPS (clips.css, clips.js): muted loops from three nights (the third: Market Price bus, Nov 22), the After12 House Stage set (16:9 + 9:16)   -->
+  <!-- LIVE SETS CLIPS (clips.css, clips.js): muted loops from three nights (the third: Market Price bus, Nov 21), the After12 House Stage set (16:9 + 9:16)   -->
   <!-- and Almost Famous Aug 29 (9:16 only). Tapping a clip plays its longer cut with sound (no visible buttons).       -->
   <!-- Posters show without script. Add a clip: a figure here + its files under media/<night>/ (CLAUDE.md § Sections). -->
   <!-- ══════════════════════════════════════════════════════════════ -->
@@ -2434,8 +2448,8 @@
         <button class="a12-hit" type="button" hidden></button>
       </figure>
     </div>
-    <!-- Market Price bus, Nov 22 2026 (2026-11-25): one clip, the drop Luke posted that day. 16:9 cut from the YouTube film, 9:16 from the Set Clipper clip; one wide band (.a12-solo). -->
-    <p class="a12-line a12-sub">Nov 22 2026 · Market Price bus · Phoenix</p>
+    <!-- Market Price bus, Nov 21 2026 (2026-11-25): one clip, the drop Luke posted that day. 16:9 cut from the YouTube film, 9:16 from the Set Clipper clip; one wide band (.a12-solo). -->
+    <p class="a12-line a12-sub">Nov 21 2026 · Market Price bus · Phoenix</p>
     <div class="a12-grid a12-solo" tabindex="0" role="group" aria-label="Market Price bus clip">
       <figure class="a12-clip" data-name="Market Price bus" data-secs="29"
               data-w="media/market-price/mp-5700-w1280-v1.mp4" data-t="media/market-price/mp-5700-t720-v1.mp4"
@@ -2815,6 +2829,22 @@
             <legend class="shop-sizes-label">Size</legend>
             <div class="shop-sizes" id="c-shop-sizes" role="group" aria-label="Choose a size"></div>
           </fieldset>
+          <details class="shop-dims" id="shop-dims">
+            <summary><span>Size chart</span></summary>
+            <p>Inches, with the shirt laid flat. Chest is armpit to armpit. Compare it with a tee you own. Shirts can vary by up to 1.2 inches.</p>
+            <table>
+              <thead><tr><th scope="col">Size</th><th scope="col">Length</th><th scope="col">Chest</th><th scope="col">Shoulder</th><th scope="col">Sleeve</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">XS</th><td>24.8</td><td>22.8</td><td>21.7</td><td>7.9</td></tr>
+                <tr><th scope="row">S</th><td>25.6</td><td>23.6</td><td>22.4</td><td>8.3</td></tr>
+                <tr><th scope="row">M</th><td>26.4</td><td>24.4</td><td>23.2</td><td>8.7</td></tr>
+                <tr><th scope="row">L</th><td>27.2</td><td>25.2</td><td>24.0</td><td>9.1</td></tr>
+                <tr><th scope="row">XL</th><td>28.0</td><td>26.0</td><td>24.8</td><td>9.4</td></tr>
+                <tr><th scope="row">2XL</th><td>28.7</td><td>26.8</td><td>25.6</td><td>9.8</td></tr>
+                <tr><th scope="row">3XL</th><td>29.5</td><td>27.6</td><td>26.4</td><td>10.2</td></tr>
+              </tbody>
+            </table>
+          </details>
           <a class="shop-chart" id="c-shop-size-chart" target="_blank" rel="noopener" hidden>Size chart ↗</a>
           <p class="shop-ask" id="shop-ask">Not sure on size? <a href="mailto:GRLSCRYOfficial@gmail.com?subject=Tee%20size">Email before you order</a>. Size exchanges aren't offered.</p>
 
@@ -4560,7 +4590,9 @@
       /* Optional size chart — a relative image path or an https link. */
       var chart = el('c-shop-size-chart');
       var chartUrl = safeAsset(pr.size_chart);
-      if (chart && chartUrl) { chart.href = chartUrl; chart.hidden = false; el('shop-ask').hidden = true; }
+      var dims = el('shop-dims');
+      if (dims) dims.addEventListener('toggle', refreshTriggers);
+      if (chart && chartUrl) { chart.href = chartUrl; chart.hidden = false; el('shop-ask').hidden = true; if (dims) dims.hidden = true; }
 
       var links = (pr.stripe_payment_links && typeof pr.stripe_payment_links === 'object')
         ? pr.stripe_payment_links : {};
@@ -4575,6 +4607,7 @@
           box.innerHTML = '<span class="shop-soldout">Sold Out</span>';
           if (sizeWrap) sizeWrap.style.display = 'none';
           if (chart) chart.hidden = true;
+          if (dims) dims.hidden = true;
           return;
         }
         if (!configured) {
