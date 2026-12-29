@@ -59,10 +59,10 @@ function show() {
   el.querySelector('.gi-x').addEventListener('click', () => { set(localStorage, KEY, Date.now() + DAY); leave(); });
   el.addEventListener('pointerenter', () => clearTimeout(timer)); el.addEventListener('focusin', () => clearTimeout(timer));
   el.addEventListener('pointerleave', () => wait(4000));
-  if (nav) new MutationObserver(() => { if (gone) return; const up = navUp(); el.classList.toggle('up', up); if (up) clearTimeout(timer); else wait(ASK); }).observe(nav, { attributes: true, attributeFilter: ['style'] });
+  if (nav) new MutationObserver(() => { if (gone) return; const up = navUp(); el.classList.toggle('up', up); if (!up && innerWidth <= 900 && scrollY > innerHeight / 2) el.classList.remove('ask'); if (up) clearTimeout(timer); else wait(ASK); }).observe(nav, { attributes: true, attributeFilter: ['style'] });
   document.addEventListener('click', e => { if (!gone && e.target.closest && e.target.closest('#nt')) leave(); }, true);      // menu opening: get out of its way
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
-  const arrived = () => { if (gone) return; el.classList.remove('run'); frame(8); setTimeout(() => { if (!gone) { frame(9); el.classList.add('ask'); } }, 160); wait(ASK); };
+  const arrived = () => { if (gone) return; el.classList.remove('run'); frame(8); setTimeout(() => { if (!gone) { frame(9); if (innerWidth > 900 || scrollY < innerHeight / 2) el.classList.add('ask'); } }, 160); wait(ASK); };
   if (still) setTimeout(arrived, 200); else el.firstChild.addEventListener('transitionend', e => { if (e.propertyName === 'transform') arrived(); });
 }
 

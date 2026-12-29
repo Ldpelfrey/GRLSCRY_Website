@@ -30,9 +30,10 @@ lighting, not built). Media provenance is in `images/brand/MANIFEST.md`.
 
 ## What it is
 
-One hand-written `index.html` (~3,600 lines) with all HTML, CSS, and JS inline.
+One hand-written `index.html` (~4,610 lines) with all HTML, CSS, and JS inline.
 **No build step, no framework, no npm install, no bundler.** Edit the file, load
-it in a browser. Third-party code is CDN `<script>` tags only.
+it in a browser. GSAP, ScrollTrigger and Lenis are served from `vendor/` (versioned file names, cached a year);
+the SoundCloud API is the only third-party script and loads on the first play.
 
 ## File layout
 
@@ -46,6 +47,7 @@ it in a browser. Third-party code is CDN `<script>` tags only.
 | `vercel.json` | Security headers + CSP. The only place the CSP lives. |
 | `.vercelignore` | What deploys leave out (`CLAUDE.md`, `README.md`, prompts, `tools/`, the logo source PNG). `.gitignore` does not control deploys. |
 | `images/` | Photography, OG cover, tee mockups. |
+| `vendor/` | GSAP 3.12.2, ScrollTrigger 3.12.2, Lenis 1.0.19. A new version gets a new file name. |
 
 ## Content pipeline
 
@@ -227,6 +229,35 @@ that scale 3x. Measure with a rAF frame-time script before/after, not by eye.
 Note the ids do not match the labels: Shows is `#events`, Sound is `#music`,
 Book is `#contact`.
 
+## Audit round (2026-12-29)
+
+Five AI judges, a skeptic, fixes, then fresh judges. Its CSS is the "AUDIT 2026-12-29" block at the end of the main
+stylesheet; it overrides the older rules above it.
+- **First paint:** hero lines and buttons are static HTML in the same markup `renderTix` builds, so nothing jumps when
+  `content.json` lands. Hero cuts load after the window load event and start only when every image has decoded.
+- **Hero lines:** `.hn-l` = date and show; `.hn-s` = city, day, code on a smaller line. A show over several days names his
+  own day through its `type` text ("Dec 31, 10–11:30 PM" becomes "Playing Dec 31"). Buttons: Get Tickets, Book a Set, Listen.
+- **Phone hero:** the jelly logo's width follows the screen height so his face stays clear above it.
+- **Pause button** (`#sb-pause`): stops the ticker, hero cuts, logo float and the artist loop (`html.still`, event
+  `gc-still`, remembered in `gc-ticker-paused`). Live Sets loops keep running (Luke 2026-11-23: loops have no pause).
+- **Phone bottom bar:** Get Tickets goes to `#events`. The bar hides in the hero, while Shows fills the screen, from Book
+  down, and while the sound player is open. The player has a 44 px close button on phones.
+- **Phone menu:** the page behind is `inert`; Esc closes it and focus returns to the menu button.
+- **Hero after midnight:** the hero line and button drop a show at 4 AM Arizona time the day after it ends; Shows and Played
+  still switch at noon. So on Jan 1 at 5 AM the hero reads Almost Famous, not Decadence.
+- **Hidden things stay out of the Tab order:** the closed player and the off-screen phone bar are `visibility: hidden`;
+  `#sc-ctrl` has `tabindex="-1"`. A flex or grid class beats `[hidden]`: give it its own `[hidden]` rule.
+- **Desktop Shows reel:** Tab scrolls to the panel that holds the focused link. The pin and frame are `overflow: clip`; with
+  `hidden` the browser scrolls inside them on focus and the panel goes blank.
+- **Form:** per-field errors (`.f-err`, right under the field) with focus, autocomplete, 16 px inputs (Safari zooms below that), a plain line with the email
+  when a send fails. Book order: text, credits row, form, contact links with Press Kit.
+- **Artist loop:** no download until it is near the screen (`v.load()` first, then `preload='auto'`), none on 2G/3G or data
+  saver. Phones use `artist-loop-m2.{webm,mp4}` (2.7 / 2.8 MB, re-encoded from the 6.5 MB `artist-loop-m.mp4`; a smaller
+  encode smeared his face). Hero cuts download only while the hero is on screen.
+- **Flyers:** the page uses the webp files; JSON-LD keeps the JPGs. `REEL_UP` has three backgrounds, one per card.
+- **Shop:** no size chart exists, so a line offers the email for size questions; it hides once `size_chart` is set.
+- **Game question on phones** shows only near the top of the page (`play/invite.js`).
+
 ## Shop
 
 One product, one size choice, one button. `#shop`, so `grlscry.com/#shop` works
@@ -267,8 +298,8 @@ as an Instagram bio link.
 
 ## Motion — the fragile part
 
-GSAP 3.12 + ScrollTrigger, Lenis smooth scroll, SoundCloud Widget API, all from
-CDN. 62 ScrollTriggers (counted 2026-11-23). The page has heavy scroll cinematics and a sticky bottom
+GSAP 3.12 + ScrollTrigger and Lenis smooth scroll from `vendor/`, SoundCloud Widget API on the first play
+(`startWidget()`). 62 ScrollTriggers (counted 2026-11-23). The page has heavy scroll cinematics and a sticky bottom
 audio player.
 
 **Inserting a section shifts every trigger below it.** When you add one:
@@ -308,11 +339,12 @@ the booking form and admin publishing will fail locally, which is expected.
 - **`flyer2`** (2026-12-29): an event can carry a second flyer (admin: "Second Flyer"); the Shows card puts the two side
   by side at one height.
 - **Phone Shows cards** (`.reel.stack`, ≤768 px, 2026-12-29): each show is a card as tall as its content, so flyers get
-  the full width. A card scrolls to its end, holds (sticky, `--st` set in `renderReel`) and the next slides over it.
-  Before this, the full-screen panels squeezed a flyer to 5x6 px on a 375x548 screen. Desktop keeps the pinned reel.
+  the full width. The cards scroll one after another. Do not stack them (sticky): the next card then covers the Tickets
+  button after about 100 px of scroll, against 480 to 680 px now. Desktop keeps the pinned reel.
 - **Links** also carries "Sun Run Club" (sunbar-run.vercel.app) after the Voyage Phoenix row, added 2026-11-25.
-- Event data is duplicated in three places: the JSON-LD block in `<head>`, the
-  hardcoded Shows table, and `content.json`. Keep all three in sync. Never emit a
+- Event data is duplicated in four places: the JSON-LD block in `<head>`, the hardcoded Shows table, the static hero
+  (`#hero-next` lines and the `#hero-cta` link) and `content.json`. Keep all four in sync (`tools/audit_static.py` checks
+  the hero lines). Never emit a
   past event as upcoming: the JSON-LD block holds upcoming shows only (drop a show from it once it is played).
 - **Shows turn past by date (`autoPast`, since 2026-11-13):** the page treats a non-`past` event as played from
   noon Arizona time the day after its date (late sets stay upcoming through their night), drops its ticket link,

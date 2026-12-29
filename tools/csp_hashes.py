@@ -16,7 +16,7 @@ import base64, hashlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_SOURCE = '/((?!admin).*)'
 ADMIN_SOURCES = ('/admin', '/admin/(.*)')
-SCRIPT_HOSTS = 'https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://w.soundcloud.com'
+SCRIPT_HOSTS = 'https://w.soundcloud.com'
 REST = ("style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; "
         "img-src 'self' data: https://*.sndcdn.com; frame-src https://w.soundcloud.com https://open.spotify.com; "
         "connect-src 'self' https://api.soundcloud.com https://w.soundcloud.com; form-action 'self'; "

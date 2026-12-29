@@ -357,7 +357,7 @@
       "type": "Quiet Quarters presented by Geek Bar · Silent Disco · Dec 31, 10–11:30 PM · Channel 2",
       "status": "live",
       "full_venue": "Phoenix Raceway",
-      "flyer": "images/flyers/decadence-quiet-quarters.jpg",
+      "flyer": "images/flyers/decadence-quiet-quarters.webp",
       "link": "https://tixr.com/e/182815",
       "link_text": "Tickets",
       "note": "Code GRLSCRY"
@@ -369,8 +369,8 @@
       "type": "AF Afters · b2b Clos Call · 9–10 AM · Doors 6 AM",
       "status": "live",
       "full_venue": "Almost Famous, 7419 E Indian Plaza",
-      "flyer": "images/flyers/almost-famous-afters-jan1-set.jpg",
-      "flyer2": "images/flyers/almost-famous-afters-jan1-lineup.jpg",
+      "flyer": "images/flyers/almost-famous-afters-jan1-set.webp",
+      "flyer2": "images/flyers/almost-famous-afters-jan1-lineup.webp",
       "link": "https://www.google.com/maps/search/?api=1&query=Almost+Famous+7419+E+Indian+Plaza+Scottsdale+AZ",
       "link_text": "Directions"
     },
@@ -381,7 +381,7 @@
       "type": "New Year Recovery · 21+",
       "status": "live",
       "full_venue": "The Drop PHX, 4700 N 12th St",
-      "flyer": "images/flyers/new-year-recovery-jan2.jpg",
+      "flyer": "images/flyers/new-year-recovery-jan2.webp",
       "link": "https://thedropphx.com/events/new-year-recovery-01-02",
       "link_text": "Tickets",
       "note": "Code GRLSCRY",
@@ -564,7 +564,7 @@
     }
   ],
   "contact": {
-    "blurb": "Available for bookings across Tempe, Scottsdale, Phoenix and beyond. Corporate packages available under a separate EPK. Reach out with your date, venue, and budget.",
+    "blurb": "Available for bookings across Tempe, Scottsdale, Phoenix and beyond. Reach out with your date, venue, and budget. Corporate packages have their own EPK: pick Corporate Event in the form.",
     "instagram_url": "https://instagram.com/grlscryofficial",
     "instagram_handle": "@grlscryofficial",
     "x_url": "https://x.com/grlscryofficial",

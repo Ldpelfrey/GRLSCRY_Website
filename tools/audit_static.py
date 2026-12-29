@@ -46,6 +46,13 @@ for name in ('content.json', 'vercel.json'):
         m = re.search(r'<tbody id="c-events-tbody">(.*?)</tbody>', html, re.S)
         rows = re.findall(r'<td class="en">(.*?)</td>', m.group(1)) if m else []
         check('hardcoded upcoming rows match content.json', rows == [e['venue'] for e in up], 'html=%s json=%s' % (rows, [e['venue'] for e in up]))
+        named = [e for e in up if e.get('hero') is not False][:2]
+        hero = re.search(r'id="hero-next"[^>]*>(.*?)</p>', html, re.S)
+        hero = [re.sub(r'<[^>]+>', '', h) for h in hero.group(1).split('<span class="hn-l">')[1:]] if hero else []
+        check('hardcoded hero lines match content.json', len(hero) == len(named) and all(
+            all(s in line for s in (e['date'], e['venue'], e.get('location', ''))) for line, e in zip(hero, named)), str(hero))
+        seller = next((e for e in named if e.get('link') and (e.get('link_text') or 'Tickets').lower() == 'tickets'), None)
+        check('hardcoded hero button goes to the first ticket link', not seller or ('href="%s"' % seller['link'].replace('&', '&amp;')) in html[html.index('class="hc"'):][:400])
 
 ids = re.findall(r'<section[^>]*\bid="([^"]+)"', html)
 if PAGE == 'index.html':

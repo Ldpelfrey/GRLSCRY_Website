@@ -161,10 +161,6 @@
        One family, contrast from the axes — replaces Bebas Neue + Oswald. -->
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
   <!-- GSAP + ScrollTrigger + Lenis + SoundCloud Widget API -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-  <script src="https://w.soundcloud.com/player/api.js"></script>
   <style>
     /* ─── TOKENS ─────────────────────────────────────────────────── */
     :root {
@@ -283,7 +279,7 @@
     /* nav brand = the jelly logo (same file the hero loads, so no extra bytes) */
     /* v2 G3: the flat mark in cream (as .fr-mark), in the jelly logo's old 900x488 box */
     .nl-mark { display: block; height: 52px; aspect-ratio: 900 / 488; background: #f2e3c8;
-      -webkit-mask: url(images/brand/mark-flat.png) center / contain no-repeat; mask: url(images/brand/mark-flat.png) center / contain no-repeat;
+      -webkit-mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat;
       transition: transform .35s var(--ease); }
     .nl:hover .nl-mark, .nl:focus-visible .nl-mark { transform: rotate(-3deg) scale(1.05); }
     @media (max-width: 600px) { .nl-mark { height: 44px; } }
@@ -326,7 +322,7 @@
     #nt.open span:nth-child(3) { transform: rotate(-45deg) translate(4px,-4px); }
     #mm {
       position: fixed; inset: 0;
-      background: rgba(14,14,14,.98); backdrop-filter: blur(12px);
+      background: rgb(14,14,14);
       z-index: 490;
       display: flex; flex-direction: column;
       justify-content: center; align-items: flex-start;
@@ -379,11 +375,11 @@
     .hcut.on { visibility: visible; }
     .hcut.on .hz { animation: hz-settle 1.2s cubic-bezier(.16,1,.3,1) both; }
     .hz { position: absolute; inset: 0; will-change: transform; }
-    #hero.cutting .hn, #hero.cutting .hero-plate { visibility: hidden; }  /* covered: don't paint the 3D logo or plate */
+    #hero.cutting .hero-logo-wrap, #hero.cutting .hero-plate { visibility: hidden; }  /* covered: don't paint the 3D logo or plate */
     @keyframes hz-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
     .hcut .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .hmark { display: block; aspect-ratio: 900 / 353; background: #f2e3c8;
-      -webkit-mask: url(images/brand/mark-flat.png) center / contain no-repeat; mask: url(images/brand/mark-flat.png) center / contain no-repeat; }
+      -webkit-mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; }
     .hctr { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); }
     .hc-split .l { position: absolute; inset: 0 50% 0 0; }
     .hc-split .r { position: absolute; inset: 0 0 0 50%; background: #f2e3c8; }
@@ -399,7 +395,7 @@
     .hc-paper .lock span { font: 600 clamp(10px, 1vw, 13px)/1 var(--mono); letter-spacing: .3em; text-transform: uppercase; color: var(--black); }
     .hc-collage { background: #f6f1e7; }
     .hc-collage .fill { width: min(78vw, 1100px); aspect-ratio: 900 / 353; display: grid; grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(2, 1fr);
-      -webkit-mask: url(images/brand/mark-flat.png) center / contain no-repeat; mask: url(images/brand/mark-flat.png) center / contain no-repeat; }
+      -webkit-mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; }
     .hc-collage .fill img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hc-collage .fill img:nth-child(3n) { filter: grayscale(1) contrast(1.2); }
     #hero .heb, #hero .hc { z-index: 4; }
@@ -504,20 +500,20 @@
     .ht {
       font-family: var(--mono); font-size: clamp(12px,1.6vw,16px);
       font-weight: 300; font-style: italic; color: var(--gray-lt); margin-bottom: 36px; /* v2 F3: was pink */
-      opacity: 0; animation: su .8s var(--ease) .75s forwards; position: relative; z-index: 2;
+      opacity: 0; animation: su .5s var(--ease) .05s forwards; position: relative; z-index: 2;
     }
     .hc {
       display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-      opacity: 0; animation: su .8s var(--ease) 1s forwards; position: relative; z-index: 2;
+      opacity: 0; animation: su .5s var(--ease) .15s forwards; position: relative; z-index: 2;
     }
     /* v2 H2: the next show, one line above the actions (filled by renderTix; hidden when nothing is upcoming) */
     #hero-next {
       font-family: var(--display); font-weight: 700; font-size: clamp(18px, 2vw, 28px); line-height: 1.2;
       text-transform: uppercase; color: #f2e3c8; margin-bottom: 18px; max-width: 100%;
-      opacity: 0; animation: su .8s var(--ease) .95s forwards; position: relative; z-index: 4;
+      opacity: 0; animation: su .5s var(--ease) .1s forwards; position: relative; z-index: 4;
     }
     #hero-next .hn-l { display: block; }
-    #hero-next .hn-l + .hn-l { margin-top: 4px; }
+    #hero-next .hn-l + .hn-l { margin-top: 8px; }
     #hero-next .hn-d { display: none; }
     @media (max-width: 560px) { #hero-next .hn-d { display: block; } #hero-next .hn-ld { display: none; } }
     /* v2 H3: the second action is a plain underlined link, no box (44px tall for touch) */
@@ -1077,7 +1073,7 @@
     .hn::after {
       content: '';
       position: absolute; inset: -60% -20%;
-      background: radial-gradient(ellipse at 50% 70%, rgba(215,239,194,.055) 0%, transparent 65%);
+      background: radial-gradient(closest-side ellipse at 50% 60%, rgba(215,239,194,.055) 0%, transparent 100%);
       pointer-events: none; z-index: -1;
     }
 
@@ -1555,12 +1551,12 @@
     .reel.static .rp { position: relative; inset: auto; height: 80vh; transform: none; }
     .reel.static .rp + .rp { margin-top: 3px; }
     .reel.static .reel-dots { display: none; }
-    /* Phones (.reel.stack): each show is a card as tall as its content, so a flyer gets the full card width. A card
-       scrolls to its end, holds (sticky, --st set by renderReel), and the next one slides over it. */
+    /* Phones (.reel.stack): each show is a card as tall as its content, so a flyer gets the full card width.
+       The cards scroll one after another; none covers the one before it. */
     .reel.stack .reel-pin, .reel.stack .reel-frame { overflow: visible; }
     .reel.stack .reel-frame { margin: 0; left: auto; right: auto; background: none; border-radius: 0; padding: 0 12px 24px; }
     .reel.stack .rp { height: auto; min-height: 0; overflow: hidden; border-radius: 18px; background: #0b0b0b; will-change: auto;
-      display: flex; flex-direction: column; gap: 18px; padding: 20px 18px 24px; position: sticky; top: var(--st, 12px); }
+      display: flex; flex-direction: column; gap: 18px; padding: 20px 18px 24px; position: relative; top: auto; }
     .reel.stack .rp + .rp { margin-top: 14px; }
     .reel.stack .rp-top, .reel.stack .rp-bot { position: relative; inset: auto; }
     .reel.stack .rp-bot { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -1571,7 +1567,6 @@
     .reel.stack .rp-flyer.two img { height: calc((100cqw - 12px) / 1.37); max-height: none; }
     .reel.stack .rp-shade { display: none; }
     .reel.stack .rp-eye { line-height: 1.45; }
-    @media (prefers-reduced-motion: reduce) { .reel.stack .rp { position: relative; top: auto; } }
     /* ── PHOTOS (#asm): a wall of 18 (Luke picked option C, 2026-11-23). Every photo is 4:5, so a tile that spans n
        columns also spans n rows and nothing gets cropped; the two leads (Callan Ottum, Nov 22) span 2x2. The last row
        is Almost Famous, Aug 29 (s26-s29, Luke's phone footage, added 2026-11-23). The photos fly
@@ -1625,8 +1620,8 @@
       }
     }
     @media (max-width: 640px) {
-      #player { grid-template-columns: 1fr auto; padding: 0 16px; gap: 16px; }
-      .p-wv, .p-progress, .p-close { display: none; }
+      #player { grid-template-columns: 1fr auto auto; padding: 0 8px 0 16px; gap: 8px; }
+      .p-wv, .p-progress { display: none; }
     }
 
     /* ─── ARTIST FRAMES: graded KRIS stills loop behind "Built for 3AM." ──
@@ -1634,7 +1629,7 @@
        flashes >= 360 ms apart: at most 3 per second, the WCAG 2.3.1 limit). */
     /* .art-bg is 160% tall for parallax; keep the video to the band that is ever on screen so it isn't over-zoomed. */
     .fr-loop { position: absolute; left: 0; top: 4%; width: 100%; height: 80%; object-fit: cover; display: block; }
-    .fr-mark { position: absolute; z-index: 2; left: 6%; top: 50%; transform: translateY(-50%); width: min(38%, 560px); aspect-ratio: 900 / 353; background: #f2e3c8; -webkit-mask: url(images/brand/mark-flat.png) center / contain no-repeat; mask: url(images/brand/mark-flat.png) center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 18px rgba(20,12,6,.35)); }
+    .fr-mark { position: absolute; z-index: 2; left: 6%; top: 50%; transform: translateY(-50%); width: min(38%, 560px); aspect-ratio: 900 / 353; background: #f2e3c8; -webkit-mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; mask: url(images/brand/mark-flat-v2.webp) center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 2px 18px rgba(20,12,6,.35)); }
     @media (max-width: 768px) { .fr-mark { right: auto; left: 50%; top: 22%; transform: translate(-50%,-50%); width: 70%; } }
 
     /* ─── MOBILE PASS (2026-10-28) ──────────────────────────────── */
@@ -1650,7 +1645,7 @@
       .evt td:nth-child(4), .evt td:nth-child(5) { grid-column: 3; font-size: 12px; color: var(--gray-tx); }
       .evt td:nth-child(6) { grid-column: 3; padding-top: 8px !important; }
       .evt td:nth-child(6):empty { display: none; }
-      .evt .da { min-height: 40px; padding: 0 14px; border: 1px solid rgba(215,239,194,.3); font-size: 12px; }
+      .evt .da { min-height: 44px; padding: 0 14px; border: 1px solid rgba(215,239,194,.3); font-size: 12px; }
       .evt tbody tr:hover td { padding-left: 0 !important; }
       .tba { font-size: 12px; }
       .past-block { margin-top: 40px; }
@@ -1942,6 +1937,101 @@
       .hero-plate { top: calc(var(--nav-h) + var(--ticker-h)); height: calc(64% - var(--nav-h) - var(--ticker-h)); }
       .hero-plate::after { background: linear-gradient(180deg, rgba(14,14,14,.35) 0%, rgba(14,14,14,0) 18%, rgba(14,14,14,0) 60%, var(--black) 100%); }
     }
+    /* ─── AUDIT 2026-12-29 ─────────────────────────────────────────────────── */
+    .foot-giant::before { content: attr(data-t); }
+    .p-num { color: var(--gray-lt); }
+    .btt { background: rgba(14,14,14,.72); }
+    .btt.away { opacity: 0; pointer-events: none; }        /* a Shows panel has its own button in that corner */
+    .fg [aria-invalid="true"] { border-color: #f2e3c8; }
+    .cs-sc, .sp-now a, .foot-give { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 900px) {
+      .btt { display: none; }                              /* the bar owns the bottom edge; the header logo and the footer arrow both go to the top */
+      .fg input, .fg select, .fg textarea { font-size: 16px; }   /* under 16px Safari zooms the page on focus */
+      .fg select { min-height: 48px; border-radius: 0; }
+      .cl-sc-link, .da { min-height: 44px; }
+      .foot-nav-col a, .foot-socials a { min-height: 44px; min-width: 44px; }
+      .cl-play { position: relative; } .cl-play::after { content: ''; position: absolute; inset: -12px; }
+      .foot-email { padding: 8px 0; }
+      #player .p-btn { min-width: 44px; min-height: 44px; }
+    }
+    @media (max-width: 768px) {
+      #events, #links, #music, #played, .asm, #contact, .a12 { padding-top: 56px; padding-bottom: 56px; }
+      #events { padding-top: clamp(80px,11vw,130px); }      /* the reel's negative margin counts on this value */
+    }
+    @media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr 1fr; column-gap: 24px; } .foot-btt-col { grid-column: 1 / -1; } }
+    .rp-tag, .rp-n, .rp-eye, .rp-meta span { opacity: 1; }
+    .rp-meta span { color: rgba(242,227,200,.78); }
+    .rp-tag, .rp-n, .rp-eye, .rp-meta { text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 12px rgba(0,0,0,.6); }
+    #hero .ht { z-index: 4; }
+    #hero.cutting .ht { align-self: flex-start; }
+    #hero.cutting .ht, #hero.cutting #hero-next, #hero.cutting .hc { background: rgba(14,14,14,.82); box-shadow: 0 0 0 7px rgba(14,14,14,.82); }
+    body:has(#hero.cutting) #nav { background: rgba(14,14,14,.86); transition: transform .35s cubic-bezier(0.86,0,0.07,1); }
+    html.still .hero-logo-jelly, html.still .hero-logo-jelly::after, html.still .lp-body, html.still .lp-body::after, html.still .lp-body::before { animation-play-state: paused; }
+    .p-x { display: none; }
+    .hn-dot { display: none; }
+    .hn-s { display: block; font-size: 17px; font-weight: 500; text-transform: none; }
+    .status-bar { overflow: clip visible; }
+    .sb-pause::after { content: ''; position: absolute; inset: 0 0 -13px; }
+    .cg .ab-proof { font-size: 17px; line-height: 1.3; margin: 24px 0 0; }
+    @media (max-width: 900px) { .player-open .mob-book-row { display: none; } }
+    @media (max-width: 640px) {
+      .p-close { min-width: 44px; min-height: 44px; font-size: 24px; line-height: 1; color: var(--white); }
+      .p-esc { display: none; } .p-x { display: inline; }
+      #player { background: rgb(14,14,14); }
+    }
+    .sp-now-more a { display: inline-flex; align-items: center; min-height: 44px; }
+    #fs a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .shop-ask { margin: 16px 0 22px; font-size: 14px; line-height: 1.6; color: var(--gray-lt); }
+    .shop-ask a { color: var(--sage); text-decoration: underline; text-underline-offset: 3px; }
+    #hero.cutting .ht, #hero.cutting #hero-next, #hero.cutting .hc { background: none; box-shadow: none; }
+    .hero-cuts::after { content: ''; position: absolute; inset: auto 0 0; height: 62%; background: linear-gradient(to top, rgba(14,14,14,.93) 0 62%, rgba(14,14,14,0)); opacity: 0; }
+    #hero.cutting .hero-cuts::after { opacity: 1; }
+    .rp-cta { background: var(--sage); color: #1F1F1F; border: 0; border-radius: 0; font-weight: 500; letter-spacing: .06em; min-height: 48px; }
+    .rp-cta:hover { background: var(--white); color: #1F1F1F; }
+    .nb { font-family: var(--mono); }
+    .reel-frame, .reel.stack .rp { border-radius: 10px; }
+    footer { border-radius: 0; }
+    .bo, .shop-size { border-color: rgba(215,239,194,.45); }
+    .fg input, .fg select, .fg textarea { border-color: rgba(215,239,194,.4); }
+    .cg { grid-template-rows: auto 1fr; }
+    .cg > .r.d2 { grid-column: 2; grid-row: 1 / span 2; }
+    .sl-nav { gap: 0; }
+    .si { min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid rgba(215,239,194,.16); color: #f2e3c8; }
+    .si:hover { background: none; }
+    @media (max-width: 768px) {
+      .cg { grid-template-rows: none; gap: 32px; } .cg > .r.d2 { grid-column: auto; grid-row: auto; }
+      .cd { margin-bottom: 0; }
+    }
+    @media (max-width: 700px) {
+      #hero { padding-bottom: 28px; }
+      #hero .hero-logo { width: clamp(230px, calc(137svh - 512px - 18.4vw), calc(100vw - 2 * var(--gutter))); }
+      #hero .ht { line-height: 1.35; margin-bottom: 12px; }
+      #hero-next .hn-s { font-size: 15px; }
+      .hero-cuts::after { height: 68%; }
+    }
+    @media (max-width: 380px) {
+      .hc { gap: 8px; }
+      #hero-next .hn-s { font-size: 14px; }
+      .hc .btn { padding-left: 18px; padding-right: 18px; }
+    }
+    /* second pass, after the re-check */
+    .h-txt[hidden] { display: none; }
+    .cl-n { color: rgba(215,239,194,.6); }
+    .cl-row:focus-within .cl-play, .cl-play:focus-visible { opacity: 1; }
+    @media (max-width: 768px) { .cl-t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; line-height: 1.35; } }
+    #player { visibility: hidden; transition: transform .5s var(--ease), visibility 0s .5s; }
+    #player.open { visibility: visible; transition: transform .5s var(--ease), visibility 0s; }
+    .mob-book { visibility: hidden; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s .25s; }
+    .mob-book.on { visibility: visible; transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s; }
+    .mob-book-row::before { content: ''; position: absolute; inset: -30px -16px -16px; background: linear-gradient(to top, rgba(14,14,14,.94) 45%, rgba(14,14,14,0)); opacity: 0; transition: opacity .25s var(--ease); }
+    .mob-book-row:has(.on)::before { opacity: 1; }
+    .mob-book-row .mob-book { position: relative; left: auto; right: auto; bottom: auto; }
+    .f-err { margin-top: 8px; font-size: 14px; line-height: 1.4; color: #f2e3c8; }
+    #shop { scroll-margin-top: 32px; }
+    @media (min-width: 901px) { .foot-email { font-size: clamp(15px, 1.35vw, 20px); white-space: nowrap; } .foot-email br { display: none; } .foot-email + .foot-give { display: block; margin-top: 14px; } }
+    @media (max-width: 768px) and (max-height: 700px) { .reel.stack .rp-flyer:not(.two) img { max-height: 40svh; } }
+    @media (max-width: 600px) { .evt td:nth-child(n) { width: auto; } }
+    .reel:not(.stack) .reel-pin, .reel:not(.stack) .reel-frame { overflow: clip; }
   </style>
   <link rel="stylesheet" href="clips.css">
 </head>
@@ -1966,7 +2056,7 @@
   <div class="status-bar">
     <span class="sb-label" aria-hidden="true">Shared the bill with</span><!-- 2026-11-23: pinned; it used to scroll off and read "…ILL WITH" -->
     <!-- 2026-12-03: WCAG 2.2.2 pause control. The names stay hidden from screen readers (decorative strip), the button does not. -->
-    <button type="button" class="sb-pause" id="sb-pause" aria-label="Pause scrolling names" title="Pause scrolling names"><span class="sb-ico" aria-hidden="true"></span></button>
+    <button type="button" class="sb-pause" id="sb-pause" aria-label="Pause motion" title="Pause motion"><span class="sb-ico" aria-hidden="true"></span></button>
     <div class="status-bar-inner" id="marquee" aria-hidden="true">
       <span>FLAVA D · MATTILO · USAYBFLOW · LIVVIEP · KAINN · DEATHBEAT · DRAWFOUR · TESSLA · 300NIGHTCLUB · POINT.ZERO · JMAU5 · NPROGRESS · FOCUSS · MK ULTRA · KEANU · VON · CLOWNIE · NAHZGUUL · SYMBREON · FLYGRL · RVNT! · ARSENIIC · SMOCKAVELI · LILAN8TOR · TRONEVA · BRAINBOUNCE · PULSE · DIMARZ · AUDREY VOSS · ARMEN PRODUCTION · BAGGINS · MOOSE · MORPHO · DECIBEL · FOOL MOON · GAGL · HONEY BUNS · HORSEYBOOGS · SPECIAL K · POCKET FULL OF SUNSHINE · AARON MICHAEL · BRAD LEE · DEAD AGAIN… · K888T · LILAC SILK · MUSE · NUUZ · WITZ · E.C.O.FREQ · MARTIAN · TOO LEAN · C-NAMI · BICYCL3 JESUS · C.O.R.V. · MESIA · HOUSE GREMLINZ · JUAN MOORE · MUCCI · TRN ME UP · ECKS · LOKO · POSH · CASTI · VICEZ · JAMES V · ZEVOK · CHASING DAWN · ELOHIM · GAGGY BOOTS · NICO · SYLO · FRANKIE ROSA · BIGSTABES · QÜEZ · SCRIBBLE · LAUNY · NOTLAD · DREAMCODE · FLOGAN · LILAX · ATLAS · BEDROOM ARCHIVES · BMARZ · BPM · C808S · CHINO SUCKAFREE · COSMIX · DANNY FATHOM · DARK MARK · DIRTY MIND TRICKS · DJFREAKYFRIDAY · ETHAN EISNER · GIDORAH · HVLLOW · IZZY NEUTRON · KNUUKLZ · LODEZZ · LUJAN · NYXZARA · ORCHID · R3ND · SILENT JAY · SLABZ · VÂNI · WHO? · MANILO · CY HECK · LORE · CLOS CALL · HASSAN · DALTON · HOTSAUCE · TOMMY TSUNAMI · MOGUL · 1SIXTY</span>
       <span>◆</span>
@@ -1985,13 +2075,13 @@
       <li><a href="#shop" id="nav-shop">Shop</a></li>
       <li><a href="#contact" class="nb">Book a Set</a></li>
     </ul>
-    <button id="nt" aria-label="Toggle navigation" aria-expanded="false">
+    <button id="nt" aria-label="Menu" aria-expanded="false" aria-controls="mm">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <!-- MOBILE NAV -->
-  <div id="mm" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+  <div id="mm" role="navigation" aria-label="Menu">
     <a href="#events" >Shows</a>
     <a href="#music"  >Sound</a>
     <a href="#artist" >About</a>
@@ -2018,7 +2108,7 @@
       <div class="hcut hc-split"><div class="hz"><div class="l"><img class="ph" data-src="images/assembly/s15.webp?v=2" alt=""></div><div class="r"></div><span class="hmark hctr"></span></div></div>
       <div class="hcut hc-photo"><div class="hz"><img class="ph" data-src="images/reel/sunbar-oct9-w.webp" alt=""><span class="hmark hctr"></span></div></div>
       <div class="hcut hc-torn"><div class="hz">
-        <img src="images/brand/mark-torn.webp" alt="" decoding="async"></div></div>
+        <img data-src="images/brand/mark-torn-1500.webp" alt="" decoding="async"></div></div>
       <div class="hcut hc-photo tiny"><div class="hz"><img class="ph" data-src="images/reel/electric-sanctuary-w.webp" alt=""><span class="hmark hctr"></span></div></div>
       <div class="hcut hc-paper"><div class="hz"><div class="lock"><span class="hmark"></span><span>DJ / Producer · Tempe | Scottsdale, AZ</span></div></div></div>
       <div class="hcut hc-collage"><div class="hz"><div class="fill hctr"><img data-src="images/assembly/s02.webp?v=2" alt=""><img data-src="images/assembly/s16.webp?v=2" alt=""><img data-src="images/assembly/s09.webp?v=2" alt=""><img data-src="images/assembly/s19.webp?v=2" alt=""><img data-src="images/assembly/s05.webp?v=2" alt=""><img data-src="images/assembly/s17.webp?v=2" alt=""><img data-src="images/assembly/s13.webp?v=2" alt=""><img data-src="images/assembly/s01.webp?v=2" alt=""><img data-src="images/assembly/s18.webp?v=2" alt=""><img data-src="images/assembly/s11.webp?v=2" alt=""><img data-src="images/assembly/s14.webp?v=2" alt=""><img data-src="images/assembly/s15.webp?v=2" alt=""><img data-src="images/assembly/s07.webp?v=2" alt=""><img data-src="images/assembly/s12.webp?v=2" alt=""></div></div></div>
@@ -2028,34 +2118,34 @@
     <!-- decorative asset — bottom left -->
     <picture><source srcset="CybersygilsimAsset.webp" type="image/webp"><img src="CybersygilsimAsset.jpg" class="deco-img hero-deco-bl" alt="" aria-hidden="true"></picture>
 
-    <h1 class="t-hero hn">
+    <h1 class="t-hero hn"><span class="sr-only">GRLS CRY</span>
       <span class="hero-logo-wrap">
         <span class="hero-logo">
           <span class="hero-logo-jelly">
             <picture>
-              <source type="image/webp" srcset="images/brand/grlscry-logo-900.webp 900w, images/brand/grlscry-logo-1800.webp 1800w" sizes="(max-width: 600px) 92vw, 60vw">
-              <img src="images/brand/grlscry-logo-900.png" width="1800" height="977" alt="GRLS CRY" fetchpriority="high" decoding="async">
+              <source type="image/webp" srcset="images/brand/grlscry-logo-900.webp 900w, images/brand/grlscry-logo-1800.webp 1800w" sizes="(max-width: 600px) 300px, 60vw">
+              <img src="images/brand/grlscry-logo-900.png" width="1800" height="977" alt="" fetchpriority="high" decoding="async">
             </picture>
           </span>
           <span class="logo-pieces" aria-hidden="true">
             <span class="lp" data-p="gr" style="--cx:25.92;--cy:39.87;--bot:61.21;--z:40;--d:0s;--m:url(images/brand/logo-piece-gr-900.webp)">
               <span class="lp-exit"><span class="lp-move"><span class="lp-body">
-                <img class="lp-face" src="images/brand/logo-piece-gr-900.webp" srcset="images/brand/logo-piece-gr-900.webp 900w, images/brand/logo-piece-gr-1800.webp 1800w" sizes="(max-width: 600px) 92vw, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
+                <img class="lp-face" src="images/brand/logo-piece-gr-900.webp" srcset="images/brand/logo-piece-gr-900.webp 900w, images/brand/logo-piece-gr-1800.webp 1800w" sizes="(max-width: 600px) 300px, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
               </span></span></span>
             </span>
             <span class="lp" data-p="ls" style="--cx:76.03;--cy:22.67;--bot:44.01;--z:10;--d:0.7s;--m:url(images/brand/logo-piece-ls-900.webp)">
               <span class="lp-exit"><span class="lp-move"><span class="lp-body">
-                <img class="lp-face" src="images/brand/logo-piece-ls-900.webp" srcset="images/brand/logo-piece-ls-900.webp 900w, images/brand/logo-piece-ls-1800.webp 1800w" sizes="(max-width: 600px) 92vw, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
+                <img class="lp-face" src="images/brand/logo-piece-ls-900.webp" srcset="images/brand/logo-piece-ls-900.webp 900w, images/brand/logo-piece-ls-1800.webp 1800w" sizes="(max-width: 600px) 300px, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
               </span></span></span>
             </span>
             <span class="lp" data-p="cr" style="--cx:42.81;--cy:78.15;--bot:98.67;--z:60;--d:1.3s;--m:url(images/brand/logo-piece-cr-900.webp)">
               <span class="lp-exit"><span class="lp-move"><span class="lp-body">
-                <img class="lp-face" src="images/brand/logo-piece-cr-900.webp" srcset="images/brand/logo-piece-cr-900.webp 900w, images/brand/logo-piece-cr-1800.webp 1800w" sizes="(max-width: 600px) 92vw, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
+                <img class="lp-face" src="images/brand/logo-piece-cr-900.webp" srcset="images/brand/logo-piece-cr-900.webp 900w, images/brand/logo-piece-cr-1800.webp 1800w" sizes="(max-width: 600px) 300px, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
               </span></span></span>
             </span>
             <span class="lp" data-p="y" style="--cx:78.83;--cy:63.36;--bot:79.94;--z:90;--d:0.35s;--m:url(images/brand/logo-piece-y-900.webp)">
               <span class="lp-exit"><span class="lp-move"><span class="lp-body">
-                <img class="lp-face" src="images/brand/logo-piece-y-900.webp" srcset="images/brand/logo-piece-y-900.webp 900w, images/brand/logo-piece-y-1800.webp 1800w" sizes="(max-width: 600px) 92vw, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
+                <img class="lp-face" src="images/brand/logo-piece-y-900.webp" srcset="images/brand/logo-piece-y-900.webp 900w, images/brand/logo-piece-y-1800.webp 1800w" sizes="(max-width: 600px) 300px, 60vw" alt="" loading="eager" decoding="async"><span class="lp-tint"></span>
               </span></span></span>
             </span>
           </span>
@@ -2065,10 +2155,11 @@
     <p class="ht" id="c-hero-tagline">High-Energy house, trance, UKG. Tempe |⁠ Scottsdale, AZ</p>
 
 
-    <p id="hero-next" hidden></p>
+    <p id="hero-next"><span class="hn-l">Dec 30–31 · Decadence Arizona<span class="hn-dot"> · </span><span class="hn-s">Avondale, AZ · Playing Dec 31 · Code GRLSCRY</span></span><span class="hn-l">Fri Jan 1 · Almost Famous<span class="hn-dot"> · </span><span class="hn-s">Scottsdale, AZ</span></span></p>
     <div class="hc">
-      <a href="#contact" class="btn bs" id="hero-cta">Book a Set</a>
-      <a href="#music" class="h-txt" id="hero-alt">Listen</a>
+      <a href="https://tixr.com/e/182815" target="_blank" rel="noopener noreferrer" class="btn bs" id="hero-cta">Get Tickets</a>
+      <a href="#contact" class="h-txt" id="hero-alt">Book a Set</a>
+      <a href="#music" class="h-txt" id="hero-listen">Listen</a>
     </div>
 
 
@@ -2080,6 +2171,7 @@
   <!-- EVENTS (v2 F1: straight after the hero; the upcoming reel leads) -->
   <!-- ══════════════════════════════════════════════════════════════ -->
   <section id="events" aria-labelledby="events-h">
+    <h2 class="t-sec sr-only" id="events-h" style="margin-bottom:44px;">Shows</h2>
     <div class="reel" id="reel" aria-label="Featured shows" hidden>
       <div class="reel-pin"><div class="reel-frame" id="reel-frame"></div><div class="reel-dots" id="reel-dots" aria-hidden="true"></div></div>
     </div>
@@ -2090,7 +2182,6 @@
       </div>
       <!-- v2 F1: the reel panels and the tickets strip carry the upcoming dates, so the heading is for screen readers
            and the table is hidden. The loader shows both again only when nothing is announced (the TBA row). -->
-      <h2 class="t-sec r sr-only" id="events-h" style="margin-bottom:44px;">Shows</h2>
       <table class="evt r d1" aria-label="Upcoming shows" hidden>
         <thead>
           <tr>
@@ -2215,7 +2306,7 @@
     <span id="about" class="about-anchor" aria-hidden="true"></span><!-- old /#about links land here -->
     <div class="art-hero">
       <div class="art-bg">
-        <video class="fr-loop" id="fr-loop" muted loop playsinline preload="none" poster="images/frames/artist-loop-poster.jpg" aria-hidden="true">
+        <video class="fr-loop" id="fr-loop" muted loop playsinline preload="none" aria-hidden="true">
           <source src="images/frames/artist-loop.webm" type="video/webm">
           <source src="images/frames/artist-loop.mp4" type="video/mp4">
         </video>
@@ -2224,7 +2315,6 @@
       <div class="art-veil"></div>
       <div class="art-veil-bottom"></div>
       <div class="art-text">
-        <span class="t-label r">GRLS CRY — TEMPE | SCOTTSDALE, AZ</span>
         <h2 class="art-heading r d1" id="artist-h">Built for<br><em>3AM.</em></h2>
         <!-- v2 F1: the About copy says this better; kept hidden rather than deleted. -->
         <p class="art-sub r d2" hidden>Ten years building sets. Zero compromises on the sound.<br>Dark, high-energy, made for late nights when the filters drop.</p>
@@ -2235,7 +2325,7 @@
           <p class="t-body r d2" id="c-bio-1" style="margin-bottom:18px;">That’s where GRLSCRY comes from.</p>
           <p class="t-body r d3" id="c-bio-2" style="margin-bottom:18px;">DJ and producer building house that doesn’t ask for permission—it just takes the room. Dark, high-energy, made for 3 a.m. when the filters are off and people actually move.</p>
           <!-- v2 T3: one proof row in the display face. The set count is recounted from content.json events (status "past"). -->
-          <p class="ab-proof r d3"><span id="ab-sets">21 sets in 2026</span><span>Support for Flava D</span><span>Sold-out MogFest: Ascension</span></p>
+          <p class="ab-proof r d3"><span id="ab-sets">22 sets in 2026</span><span>Support for Flava D</span><span>Sold-out MogFest: Ascension</span></p>
           <!-- Hidden since v2 T2/T3; the loader still fills these ids. -->
           <p class="t-body r d3" id="c-bio-3" hidden>No chasing trends, no forced hype. Just clean, heavy sound that hits your chest and stays there. Raw emotion wrapped in tight rhythm. Tracks that don’t fade, sets that don’t apologize, a brand that shows up the same way every time: intentional, untouchable, a little dangerous.</p>
           <p class="t-body r d4" id="c-bio-4" hidden>Step in. Feel it. Get on the ride.</p>
@@ -2616,25 +2706,8 @@
       <h2 class="t-sec r" id="contact-h" style="margin-bottom:48px;">Book</h2>
       <div class="cg">
         <div class="r">
-          <p class="cd" id="c-contact-blurb">Available for bookings across Tempe, Scottsdale, Phoenix and beyond. Corporate packages available under a separate EPK. Reach out with your date, venue, and budget.</p>
-          <nav class="sl-nav" aria-label="Social and contact links">
-            <a id="c-contact-ig" href="https://instagram.com/grlscryofficial" class="si" target="_blank" rel="noopener">
-              <svg class="si-icon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><rect x="1" y="1" width="13" height="13" rx="3.5" stroke="currentColor" stroke-width="1.3"/><circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.3"/><circle cx="11.2" cy="3.8" r=".9" fill="currentColor"/></svg>
-              Instagram — @grlscryofficial
-            </a>
-            <a id="c-contact-x" href="https://x.com/grlscryofficial" class="si" target="_blank" rel="noopener">
-              <svg class="si-icon" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 1.5L11.5 11.5M11.5 1.5L1.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-              X — @grlscryofficial
-            </a>
-            <a id="c-contact-sc" href="https://soundcloud.com/grlscry" class="si" target="_blank" rel="noopener">
-              <svg class="si-icon" width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><rect x="0" y="4.5" width="2" height="6.5" rx="1"/><rect x="3" y="2.5" width="2" height="8.5" rx="1"/><rect x="6" y="0" width="2" height="11" rx="1"/><rect x="9" y="3" width="2" height="8" rx="1"/><rect x="12" y="5" width="2" height="6" rx="1"/></svg>
-              SoundCloud — grlscry
-            </a>
-            <a id="c-contact-email" href="mailto:GRLSCRYOfficial@gmail.com" class="si">
-              <svg class="si-icon" width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 3.5L7.5 7.5L14 3.5" stroke="currentColor" stroke-width="1.3"/></svg>
-              Management — GRLSCRYOfficial@gmail.com
-            </a>
-          </nav>
+          <p class="cd" id="c-contact-blurb">Available for bookings across Tempe, Scottsdale, Phoenix and beyond. Reach out with your date, venue, and budget. Corporate packages have their own EPK: pick Corporate Event in the form.</p>
+          <p class="ab-proof"><span id="bk-sets">22 sets in 2026</span><span>Support for Flava D</span><span>Sold-out MogFest: Ascension</span></p>
         </div>
         <div class="r d2">
           <form id="cf" name="booking" method="post" action="/api/booking" novalidate>
@@ -2646,11 +2719,11 @@
             </div>
             <div class="fr">
               <div class="fg fl-wrap">
-                <input type="text" id="name" name="name" required aria-required="true" placeholder=" ">
+                <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" placeholder=" ">
                 <label for="name">Name</label>
               </div>
               <div class="fg fl-wrap">
-                <input type="email" id="email" name="email" required aria-required="true" placeholder=" ">
+                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-required="true" placeholder=" ">
                 <label for="email">Email</label>
               </div>
             </div>
@@ -2671,6 +2744,29 @@
             <button type="submit" class="btn bs" style="width:100%;justify-content:center;">Send Inquiry</button>
             <p id="fs" aria-live="polite"></p>
           </form>
+        </div>
+        <div class="cg-links r">
+          <nav class="sl-nav" aria-label="Social and contact links">
+            <a id="c-contact-ig" href="https://instagram.com/grlscryofficial" class="si" target="_blank" rel="noopener">
+              <svg class="si-icon" width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><rect x="1" y="1" width="13" height="13" rx="3.5" stroke="currentColor" stroke-width="1.3"/><circle cx="7.5" cy="7.5" r="2.8" stroke="currentColor" stroke-width="1.3"/><circle cx="11.2" cy="3.8" r=".9" fill="currentColor"/></svg>
+              Instagram — @grlscryofficial
+            </a>
+            <a id="c-contact-x" href="https://x.com/grlscryofficial" class="si" target="_blank" rel="noopener">
+              <svg class="si-icon" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M1.5 1.5L11.5 11.5M11.5 1.5L1.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              X — @grlscryofficial
+            </a>
+            <a id="c-contact-sc" href="https://soundcloud.com/grlscry" class="si" target="_blank" rel="noopener">
+              <svg class="si-icon" width="16" height="11" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><rect x="0" y="4.5" width="2" height="6.5" rx="1"/><rect x="3" y="2.5" width="2" height="8.5" rx="1"/><rect x="6" y="0" width="2" height="11" rx="1"/><rect x="9" y="3" width="2" height="8" rx="1"/><rect x="12" y="5" width="2" height="6" rx="1"/></svg>
+              SoundCloud — grlscry
+            </a>
+            <a id="c-contact-email" href="mailto:GRLSCRYOfficial@gmail.com" class="si">
+              <svg class="si-icon" width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><rect x="1" y="1" width="13" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 3.5L7.5 7.5L14 3.5" stroke="currentColor" stroke-width="1.3"/></svg>
+              Management — GRLSCRYOfficial@gmail.com
+            </a>
+            <a href="https://drive.google.com/drive/folders/1w0p788WV2iysCaLBb9B2WL0SZa3pbvMF" class="si" target="_blank" rel="noopener noreferrer">
+              Press Kit — photos and videos
+            </a>
+          </nav>
         </div>
       </div>
     </div>
@@ -2720,6 +2816,7 @@
             <div class="shop-sizes" id="c-shop-sizes" role="group" aria-label="Choose a size"></div>
           </fieldset>
           <a class="shop-chart" id="c-shop-size-chart" target="_blank" rel="noopener" hidden>Size chart ↗</a>
+          <p class="shop-ask" id="shop-ask">Not sure on size? <a href="mailto:GRLSCRYOfficial@gmail.com?subject=Tee%20size">Email before you order</a>. Size exchanges aren't offered.</p>
 
           <div class="shop-buy" id="c-shop-buy">
             <button class="btn bs" type="button" disabled>Select a size</button>
@@ -2735,10 +2832,10 @@
 
   </main>
 
-  <div class="mob-book-row">
-    <a href="#links" class="mob-book" id="mob-tix">Get Tickets</a>
+  <nav class="mob-book-row" aria-label="Quick links">
+    <a href="#events" class="mob-book" id="mob-tix">Get Tickets</a>
     <a href="#contact" class="mob-book alt" id="mob-book">Book a Set</a>
-  </div>
+  </nav>
 
   <!-- FOOTER -->
   <footer>
@@ -2747,10 +2844,11 @@
         <h2 class="sr-only">GRLS CRY</h2>
         <p class="foot-section-label">Booking</p>
         <a href="mailto:GRLSCRYOfficial@gmail.com" class="foot-email">GRLSCRYOfficial<br>@gmail.com</a>
+        <a href="https://drive.google.com/drive/folders/1w0p788WV2iysCaLBb9B2WL0SZa3pbvMF" target="_blank" rel="noopener noreferrer" class="foot-give">Press Kit ↗</a>
       </div>
       <div>
         <p class="foot-section-label">Socials</p>
-        <nav class="foot-socials">
+        <nav class="foot-socials" aria-label="Socials">
           <a href="https://instagram.com/grlscryofficial" target="_blank" rel="noopener">Instagram</a>
           <a href="https://x.com/grlscryofficial" target="_blank" rel="noopener">X / Twitter</a>
           <a href="https://soundcloud.com/grlscry" target="_blank" rel="noopener">SoundCloud</a>
@@ -2759,7 +2857,7 @@
       </div>
       <div>
         <p class="foot-section-label">Navigate</p>
-        <nav class="foot-nav-col">
+        <nav class="foot-nav-col" aria-label="Footer">
           <a href="#events">Shows</a>
           <a href="#music">Sound</a>
           <a href="#artist">About</a>
@@ -2790,7 +2888,7 @@
 
       <details class="policy">
         <summary>Returns &amp; Refunds</summary>
-        <p>Because each shirt is printed to order, we do not accept returns or exchanges for size or change of mind — please use the size guidance before ordering. If your item arrives misprinted, damaged, or defective, email us within 14 days of delivery with a photo and we will reprint or refund it in full. Refunds are issued to the original payment method.</p>
+        <p>Because each shirt is printed to order, we do not accept returns or exchanges for size or change of mind — please email us with any size question before ordering. If your item arrives misprinted, damaged, or defective, email us within 14 days of delivery with a photo and we will reprint or refund it in full. Refunds are issued to the original payment method.</p>
       </details>
 
       <details class="policy">
@@ -2812,7 +2910,7 @@
     <div class="foot-bottom">
       <span class="fc" id="c-footer-copyright">© 2026 — TEMPE | SCOTTSDALE, AZ — House / Trance / UKG - GRLS CRY Approved</span>
       <span class="fc fc-credit">Hero photos by Callan Ottum</span>
-      <h2 class="foot-giant" aria-hidden="true">GRLSCRY</h2>
+      <div class="foot-giant" aria-hidden="true" data-t="GRLSCRY"></div>
     </div>
   </footer>
 
@@ -2824,6 +2922,9 @@
 
   <noscript><style>.r { opacity: 1 !important; transform: none !important; }</style></noscript>
 
+  <script src="/vendor/gsap-3.12.2.min.js"></script>
+  <script src="/vendor/ScrollTrigger-3.12.2.min.js"></script>
+  <script src="/vendor/lenis-1.0.19.min.js"></script>
   <script>
     /* ── CURSOR ─────────────────────────────────────────────────── */
     const cd = document.getElementById('cd'), cr = document.getElementById('cr');
@@ -2848,10 +2949,12 @@
     /* ── MOBILE NAV ─────────────────────────────────────────────── */
     const nt = document.getElementById('nt'), mm = document.getElementById('mm');
     const mmLinks = mm.querySelectorAll('a');
+    const behind = on => document.querySelectorAll('main, footer, .skip-link, .mob-book-row, #player, #btt, #sc-ctrl').forEach(x => { x.inert = on; });
     nt.addEventListener('click', () => {
       const o = mm.classList.toggle('open');
       nt.classList.toggle('open', o);
       nt.setAttribute('aria-expanded', o);
+      behind(o);
       if (o) {
         lenis.stop();
         document.body.style.overflow = 'hidden';
@@ -2868,10 +2971,12 @@
     function cm() {
       mm.classList.remove('open'); nt.classList.remove('open');
       nt.setAttribute('aria-expanded', 'false');
+      behind(false);
       document.body.style.overflow = '';
       lenis.start();
       gsap.to(mmLinks, { y: 32, opacity: 0, duration: .2, ease: 'power2.in' });
     }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && mm.classList.contains('open')) { cm(); nt.focus(); } });
     mm.querySelectorAll('a').forEach(a => a.addEventListener('click', cm));   /* was inline onclick; the CSP now blocks inline handlers */
 
     /* ── SCROLL REVEAL ──────────────────────────────────────────── */
@@ -2889,13 +2994,15 @@
       const contact = document.getElementById('contact');
       if (!cta || !hero || !contact) return;
 
-      let pastHero = false, atContact = false;
-      const sync = () => [cta, tix].forEach(b => b && b.classList.toggle('on', pastHero && !atContact));
+      let pastHero = false, atContact = false, atShows = false;
+      const sync = () => [cta, tix].forEach(b => b && b.classList.toggle('on', pastHero && !atContact && !atShows));
 
       new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); },
         { threshold: 0 }).observe(hero);
       new IntersectionObserver(([e]) => { atContact = e.isIntersecting; sync(); },
-        { threshold: 0 }).observe(contact);
+        { threshold: 0, rootMargin: '100000px 0px 0px 0px' }).observe(contact);  // "Book or anything below it"
+      new IntersectionObserver(([e]) => { atShows = e.isIntersecting; sync(); },
+        { threshold: 0, rootMargin: '-85% 0px 0px 0px' }).observe(document.getElementById('events'));
     })();
 
     /* ── HERO CUTS (v2 H1): jelly plate (18 s, first ~9 s) → one burst of the treatments (0.7 s each) → back. Starts after the logo intro,
@@ -2904,37 +3011,67 @@
       const hero = document.getElementById('hero'), box = document.getElementById('hero-cuts');
       if (!hero || !box || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const cuts = [...box.querySelectorAll('.hcut')];
-      let i = -1, t = null, visible = true, ready = false;
+      let i = -1, t = null, visible = true, ready = false, idle = null;
       const step = () => {
         i = i + 1 >= cuts.length ? -1 : i + 1;                 // -1 = the jelly plate shows through
         cuts.forEach((c, j) => c.classList.toggle('on', j === i));
         hero.classList.toggle('cutting', i >= 0);
         t = setTimeout(run, i < 0 ? 21000 : 700);   // v2 H1: one short burst (0.7 s a cut), then 21 s of jelly logo
       };
-      const run = () => { t = null; if (visible && !document.hidden) step(); };
-      const kick = () => { if (ready && !t && visible && !document.hidden) t = setTimeout(run, 400); };  // one timer chain only: a second one made every other cut flash for a frame
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { threshold: .3 }).observe(hero);
+      const stopped = () => document.documentElement.classList.contains('still');
+      const run = () => {
+        t = null;
+        if (!visible || document.hidden || stopped()) return;
+        if (i < 0 && document.querySelector('.gi.ask')) { t = setTimeout(run, 1000); return; }
+        step();
+      };
+      const kick = () => { if (ready && !t && visible && !document.hidden && !stopped()) t = setTimeout(run, 400); };  // one timer chain only: a second one made every other cut flash for a frame
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { if (idle) idle(); kick(); } }, { threshold: .3 }).observe(hero);
       document.addEventListener('visibilitychange', kick);
-      setTimeout(() => {
+      document.addEventListener('gc-still', () => {
+        if (!stopped()) return kick();
+        clearTimeout(t); t = null; i = -1;
+        cuts.forEach(c => c.classList.remove('on')); hero.classList.remove('cutting');
+      });
+      const net = navigator.connection;
+      if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) return;
+      let asked = false;
+      const load = () => {
+        if (asked || !visible) return;
+        asked = true;
         const tall = window.matchMedia('(max-width: 700px)').matches;  // phones get the 4:5 crops
-        box.querySelectorAll('img[data-src]').forEach(im => { im.src = tall ? im.dataset.src.replace('-w.webp', '-t.webp') : im.dataset.src; im.removeAttribute('data-src'); im.decode && im.decode().catch(() => {}); });  // decode ahead so the first cut doesn't hitch
-        ready = true; t = setTimeout(run, 8000);               // v2 H1: first burst ~9.2 s in (was ~3.2 s)
-      }, 1200);
+        const pics = [...box.querySelectorAll('img[data-src]')].map(im => {
+          im.src = tall ? im.dataset.src.replace('-w.webp', '-t.webp') : im.dataset.src; im.removeAttribute('data-src');
+          return im.decode ? im.decode().catch(() => {}) : null;
+        });
+        Promise.all(pics).then(() => { ready = true; t = setTimeout(run, 8000); });
+      };
+      const soon = () => setTimeout(() => { idle = load; load(); }, 1200);
+      if (document.readyState === 'complete') soon();
+      else window.addEventListener('load', soon);
     })();
 
     /* ── ARTIST LOOP: plays only while on screen; reduced motion keeps the poster. ── */
     (function() {
       const v = document.getElementById('fr-loop'), sec = document.getElementById('artist');
       // phones get the 9:16 cut; the 16:9 one cropped to a tall screen is mostly wall
-      if (v && window.matchMedia('(max-width: 768px)').matches) {
-        v.poster = 'images/frames/artist-loop-m-poster.jpg';
-        v.querySelectorAll('source').forEach(s => { s.src = s.getAttribute('src').replace('artist-loop.', 'artist-loop-m.'); });
-        v.load();
-      }
-      if (!v || !sec || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      new IntersectionObserver(([e]) => {
-        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-      }, { threshold: .1 }).observe(sec);
+      if (!v || !sec) return;
+      const tall = window.matchMedia('(max-width: 768px)').matches;
+      if (tall) v.querySelectorAll('source').forEach(s => { s.src = s.getAttribute('src').replace('artist-loop.', 'artist-loop-m2.'); });
+      new IntersectionObserver(([e], o) => {
+        if (e.isIntersecting) { v.poster = 'images/frames/artist-loop' + (tall ? '-m' : '') + '-poster.jpg'; o.disconnect(); }
+      }, { rootMargin: '1200px 0px' }).observe(sec);
+      const net = navigator.connection;
+      if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let near = false, loaded = false;
+      const sync = () => {
+        if (!near || document.documentElement.classList.contains('still')) return v.pause();
+        if (!loaded) { loaded = true; v.load(); v.preload = 'auto'; }
+        v.play().catch(() => {});
+      };
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); }, { threshold: .1 }).observe(sec);
+      document.addEventListener('gc-still', sync);
     })();
 
     /* ── PHOTOS: each row of the wall flies in from depth as it nears. A tap opens the viewer: swipe, the arrow keys or
@@ -3067,7 +3204,9 @@
       if (!bar || !btn) return;
       const set = (paused) => {
         bar.classList.toggle('paused', paused);
-        const label = paused ? 'Play scrolling names' : 'Pause scrolling names';
+        document.documentElement.classList.toggle('still', paused);
+        document.dispatchEvent(new CustomEvent('gc-still'));
+        const label = paused ? 'Play motion' : 'Pause motion';
         btn.setAttribute('aria-label', label); btn.title = label;
       };
       let saved = false;
@@ -3082,6 +3221,7 @@
 
     /* ── BG CANVAS ───────────────────────────────────────────────── */
     window.addEventListener('load', () => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const cv = document.getElementById('bgc'), ctx = cv.getContext('2d');
       const chars = ['·', '—', '○', '×', '∴', '░', '▪', '0', '1', '◦', '/', '\\', '|'];
       function resize() { cv.width = window.innerWidth; cv.height = window.innerHeight; }
@@ -3108,7 +3248,7 @@
       setTimeout(() => {
         let last = 0;
         function loop(ts) {
-          if (ts - last > 110) { draw(); last = ts; }
+          if (ts - last > 110) { if (!document.documentElement.classList.contains('still')) draw(); last = ts; }
           requestAnimationFrame(loop);
         }
         requestAnimationFrame(loop);
@@ -3126,14 +3266,19 @@
       const name  = this.querySelector('#name').value.trim();
       const email = this.querySelector('#email').value.trim();
       const msg   = this.querySelector('#msg').value.trim();
-      if (!name || !email || !msg) {
-        fs.textContent = '✗ Please fill in all required fields.';
-        fs.style.color = '#f2e3c8'; /* v2 F3: form errors in cream, not pink */ return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        fs.textContent = '✗ Please enter a valid email address.';
-        fs.style.color = '#f2e3c8'; /* v2 F3: form errors in cream, not pink */ return;
-      }
+      const field = id => this.querySelector('#' + id);
+      ['name', 'email', 'msg'].forEach(id => { field(id).removeAttribute('aria-invalid'); field(id).removeAttribute('aria-describedby'); });
+      this.querySelectorAll('.f-err').forEach(x => x.remove());
+      fs.textContent = '';
+      const bad = (id, text) => {
+        const note = document.createElement('p');
+        note.className = 'f-err'; note.id = 'err-' + id; note.textContent = text;
+        field(id).after(note);
+        field(id).setAttribute('aria-invalid', 'true'); field(id).setAttribute('aria-describedby', note.id); field(id).focus();
+      };
+      if (!name) return bad('name', 'Add your name.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('email', email ? 'That email address looks incomplete.' : 'Add your email address.');
+      if (!msg) return bad('msg', 'Add a message with your date and venue.');
 
       btn.disabled = true;
       btn.textContent = 'Sending';
@@ -3160,14 +3305,18 @@
       })
         .then(async (r) => {
           const out = await r.json().catch(() => ({}));
-          if (!r.ok) throw new Error(out.error || 'Server error ' + r.status);
+          if (!r.ok) throw Object.assign(new Error(out.error || ''), { ours: !!out.error });
           fs.textContent = '✓ Message received. We\'ll be in touch.';
           fs.style.color = 'var(--sage)';
           this.reset();
           reset();
         })
         .catch((err) => {
-          fs.textContent = '✗ ' + (err.message || 'Something went wrong — email us directly.');
+          fs.textContent = '✗ ' + (err.ours ? err.message : 'That did not send. Try again, or email ');
+          if (!err.ours) {
+            const a = document.createElement('a');
+            a.href = 'mailto:GRLSCRYOfficial@gmail.com'; a.textContent = 'GRLSCRYOfficial@gmail.com'; fs.append(a);
+          }
           fs.style.color = '#f2e3c8'; /* v2 F3: form errors in cream, not pink */
           reset();
         });
@@ -3210,6 +3359,7 @@
       bttInlineSeen = es[0].isIntersecting;
       btt.classList.toggle('visible', lastY > 300 && !bttInlineSeen);
     }).observe(document.getElementById('btt-inline'));
+    new IntersectionObserver(es => btt.classList.toggle('away', es[0].isIntersecting), { rootMargin: '-60% 0px 0px 0px' }).observe(document.getElementById('reel'));
     lenis.on('scroll', e => {
       if (prog) prog.style.width = Math.min(e.progress * 100, 100) + '%';
       btt.classList.toggle('visible', e.scroll > 300 && !bttInlineSeen);
@@ -3447,13 +3597,19 @@
 
         // intro: drop in from the camera, jelly landing, then independent floats
         const floats = [[4.1, 6, 1.5], [4.7, 5, -1.2], [5.3, 6, 1.1], [3.9, 7, -1.6]];
-        gsap.timeline({ delay: .25 })
-          .from(moves, { z: 400, y: -120, rotationX: -35, opacity: 0, duration: .6, ease: 'power3.in', stagger: .09 })
-          .fromTo(moves, { scaleY: .86, scaleX: 1.08 }, { scaleY: 1, scaleX: 1, duration: .75, ease: 'elastic.out(1, .45)', stagger: .09 }, .6)
-          .add(() => moves.forEach((m, i) => {
-            const [p, y, r] = floats[i];
-            gsap.to(m, { y: -y, rotation: r, duration: p / 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-          }));
+        const late = performance.now() > 2500;
+        const intro = gsap.timeline({ delay: late ? 0 : .25 });
+        if (!late) intro.from(moves, { z: 400, y: -120, rotationX: -35, opacity: 0, duration: .6, ease: 'power3.in', stagger: .09 });
+        intro
+          .fromTo(moves, { scaleY: .86, scaleX: 1.08 }, { scaleY: 1, scaleX: 1, duration: .75, ease: 'elastic.out(1, .45)', stagger: .09 }, late ? 0 : .6)
+          .add(() => {
+            const drift = moves.map((m, i) => {
+              const [p, y, r] = floats[i];
+              return gsap.to(m, { y: -y, rotation: r, duration: p / 2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+            });
+            const sync = () => drift.forEach(d => d.paused(document.documentElement.classList.contains('still')));
+            sync(); document.addEventListener('gc-still', sync);
+          });
 
         // exit: one ScrollTrigger (count stays at 48) — the pieces separate in depth
         const piece = k => `.lp[data-p="${k}"] .lp-exit`;
@@ -3530,7 +3686,7 @@
   </script>
 
   <!-- ── HIDDEN SC CONTROL IFRAME ─────────────────────────────────── -->
-  <iframe id="sc-ctrl" title="SoundCloud audio player (hidden controller)" aria-hidden="true"
+  <iframe id="sc-ctrl" tabindex="-1" title="SoundCloud audio player (hidden controller)" aria-hidden="true"
           width="1" height="1" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
     style="position:fixed;top:-9999px;left:-9999px;pointer-events:none;"
     data-src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/grlscry/marsolo-spaceship-grls-cry-flip&auto_play=false&hide_related=true&show_comments=false&show_teaser=false"></iframe>
@@ -3548,16 +3704,16 @@
       </div>
     </div>
     <div class="p-controls">
-      <button class="p-btn" id="p-prev" aria-label="Previous track">◄</button>
+      <button class="p-btn" id="p-prev" aria-label="Previous track"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 2v12L5 8zM2 2h2v12H2z"/></svg></button>
       <button class="p-btn" id="p-play" aria-label="Play / Pause">▶</button>
-      <button class="p-btn" id="p-next" aria-label="Next track">►</button>
+      <button class="p-btn" id="p-next" aria-label="Next track"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M2 2v12l9-6zM12 2h2v12h-2z"/></svg></button>
     </div>
     <div class="p-progress">
       <span class="p-time" id="p-time">0:00</span>
       <div class="p-bar" id="p-bar"><div class="p-fill" id="p-fill"></div></div>
       <span class="p-dur" id="p-dur">0:00</span>
     </div>
-    <button class="p-close" id="p-close" aria-label="Close player">ESC</button>
+    <button class="p-close" id="p-close" aria-label="Close player"><span class="p-esc" aria-hidden="true">ESC</span><span class="p-x" aria-hidden="true">×</span></button>
   </div>
 
   <!-- ── AUDIO PLAYER JS ───────────────────────────────────────────── -->
@@ -3704,12 +3860,12 @@
     }
 
     function openPlayer() {
-      playerEl.classList.add('open');
+      playerEl.classList.add('open'); document.body.classList.add('player-open');
       if (bttEl) bttEl.style.bottom = '104px';
     }
 
     function closePlayer() {
-      playerEl.classList.remove('open');
+      playerEl.classList.remove('open'); document.body.classList.remove('player-open');
       if (bttEl) bttEl.style.bottom = '';
       pending = null;
       if (widget && ready) widget.pause();
@@ -3757,11 +3913,21 @@
     /* The SoundCloud iframe (1.5 MB) loads only when #music comes within one screen,
        or on the first press of any play control. A press made before the widget is
        ready is kept in `pending` and carried out on READY. */
-    var started = false, pending = null;
+    var started = false, apiAsked = false, pending = null;
     function startWidget() {
-      if (started || typeof SC === 'undefined') return;
+      if (started) return;
       var frame = document.getElementById('sc-ctrl');
       if (!frame) return;
+      if (typeof SC === 'undefined') {
+        if (apiAsked) return;
+        apiAsked = true;
+        var api = document.createElement('script');
+        api.src = 'https://w.soundcloud.com/player/api.js';
+        api.onload = startWidget;
+        api.onerror = function() { apiAsked = false; api.remove(); };
+        document.head.appendChild(api);
+        return;
+      }
       started = true;
       frame.src = frame.getAttribute('data-src');
       widget = SC.Widget(frame);
@@ -3862,7 +4028,7 @@
     };
 
     /* ── hero "Stream Now" (renderTix turns it into "Get Tickets" while shows are on sale) ── */
-    ['hero-cta', 'hero-alt'].forEach(function(id) {   // v2 H3: "Listen" is now the text link
+    ['hero-cta', 'hero-alt', 'hero-listen'].forEach(function(id) {   // v2 H3: "Listen" is now the text link
       var streamNow = document.getElementById(id);
       if (streamNow) {
         streamNow.addEventListener('click', function() {
@@ -3966,7 +4132,7 @@
           var cy = new Date().getFullYear(), perYear = {};
           c.events.forEach(function(ev) { if (ev && ev.status === 'past') { var y = evYear(ev); perYear[y] = (perYear[y] || 0) + 1; } });
           var setsYear = (perYear[cy - 1] || 0) > (perYear[cy] || 0) ? cy - 1 : cy;
-          if (perYear[setsYear]) setText('ab-sets', perYear[setsYear] + ' sets in ' + setsYear);
+          if (perYear[setsYear]) ['ab-sets', 'bk-sets'].forEach(function(id) { setText(id, perYear[setsYear] + ' sets in ' + setsYear); });
           var rowHtml = function(ev) {
             var status = ev.status || 'tbd';
             var isPast = status === 'past';
@@ -4124,7 +4290,9 @@
          each with its event `note` (e.g. "Free"). The sage button goes to the first named show that sells tickets;
          if none does, to the first named show's own link (a free show's "Free · Map"); else Book a Set. */
       /* ev.hero === false keeps a show out of the hero line but listed under Shows (Luke 2026-12-03: Jan 2 off the hero for now). */
-      var shown = events.filter(function(ev) { return ev && ev.status !== 'past' && ev.hero !== false; }).slice(0, 2);
+      /* Shows keeps a night listed until noon the next day; the hero moves on at 4 AM Arizona time. */
+      var over = function(ev) { var t = evDate(ev); return !!t && Date.now() >= Date.UTC(evYear(ev), t.m, t.end + 1, 11); };
+      var shown = events.filter(function(ev) { return ev && ev.status !== 'past' && ev.hero !== false && !over(ev); }).slice(0, 2);
       var hasLink = function(ev) { return /^https?:/i.test(String(ev.link || '').trim()) && !!safeUrl(ev.link); };
       var isTix = function(ev) { var t = String(ev.link_text || '').trim(); return hasLink(ev) && (!t || /^tickets$/i.test(t)); };
       var main = shown.filter(isTix)[0] || shown.filter(hasLink)[0];
@@ -4137,6 +4305,11 @@
           if (!t || t.end !== t.d) return d;
           return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(evYear(ev), t.m, t.d).getDay()] + ' ' + d;
         };
+        /* A show over several days names his own day in "type" ("Dec 31, 10–11:30 PM"): the hero repeats it. */
+        var setOf = function(ev) {
+          var at = String(ev.type || '').match(/(?:^|· )([A-Z][a-z]{2} \d{1,2}), [^·]*[AP]M/);
+          return at ? 'Playing ' + at[1] : '';
+        };
         var join = function(parts) { return parts.map(function(s) { return String(s || '').trim(); }).filter(Boolean).join(' · '); };
         /* textContent only: content.json never reaches innerHTML here. */
         var span = function(cls, text) { var s = document.createElement('span'); s.className = cls; s.textContent = text; return s; };
@@ -4148,7 +4321,9 @@
         shown.forEach(function(ev) {
           var line = span('hn-l', '');
           if (sameDay) line.appendChild(span('hn-ld', dayOf(ev) + ' · '));
-          line.appendChild(document.createTextNode(join([sameDay ? '' : dayOf(ev), ev.venue, ev.location, ev.note])));
+          var place = join([ev.location, setOf(ev), ev.note]);
+          line.appendChild(document.createTextNode(join([sameDay ? '' : dayOf(ev), ev.venue])));
+          if (place) line.append(span('hn-dot', ' · '), span('hn-s', place));
           hn.appendChild(line);
         });
         hn.hidden = !shown.length;
@@ -4162,8 +4337,10 @@
         if (main) { alt.textContent = 'Book a Set'; alt.setAttribute('href', '#contact'); }
         else { alt.textContent = 'Listen'; alt.setAttribute('href', '#music'); }
       }
+      var lis = el('hero-listen');
+      if (lis) lis.hidden = !main;
       var mt = el('mob-tix'), mb = el('mob-book');
-      if (mt) mt.style.display = tix.length ? '' : 'none';
+      if (mt) { mt.style.display = tix.length ? '' : 'none'; mt.textContent = tix.some(isTix) ? 'Get Tickets' : 'Shows'; }
       if (mb) mb.classList.toggle('alt', !!tix.length);
       if (!host) return;
       if (!tix.length) { host.style.display = 'none'; refreshTriggers(); return; }
@@ -4179,7 +4356,7 @@
 
     /* Shows reel: every upcoming show, then past shows we have footage of. Images keyed by "date|venue". */
     var REEL_IMG = { 'Nov 14|After12': 'after12-nov14', 'Nov 8|Sunbar': 'sunbar-nov8', 'Oct 9|Sunbar': 'sunbar-oct9', 'Sep 19|Electric Sanctuary': 'electric-sanctuary', 'Aug 29|Almost Famous': 'almost-famous-aug29', 'Aug 28|Sunbar': 'sunbar-aug28' };
-    var REEL_UP = ['up1', 'up2'];
+    var REEL_UP = ['up1', 'up2', 'sunbar-aug28'];
     /* v2 FIX: Shows holds two screens of height until the reel is built, so the page below does not jump
        (and lazy images under it are not fetched early). Released here, or after 6 s if the data never lands. */
     setTimeout(function() { var s = document.getElementById('events'); if (s) s.classList.add('reel-set'); }, 6000);
@@ -4198,7 +4375,7 @@
         /* Upcoming shows link to tickets; a played show keeps its link too (e.g. Watch Set). */
         var link = /^https?:/i.test(String(ev.link || '').trim()) ? safeUrl(ev.link) : '';
         var fly = isUp ? safeAsset(ev.flyer) : '', fly2 = fly ? safeAsset(ev.flyer2) : '';
-        var flyLink = function(src, what) { return '<a class="rp-fl" href="' + src + '" target="_blank" rel="noopener"><img src="' + src + '" alt="' + esc(ev.venue) + ' ' + what + ', ' + esc(ev.date) + '" ' + (i > 0 ? 'loading="lazy" ' : '') + 'decoding="async"></a>'; };
+        var flyLink = function(src, what) { var u = esc(src); return '<a class="rp-fl" href="' + u + '" target="_blank" rel="noopener"><img src="' + u + '" alt="' + esc(ev.venue) + ' ' + what + ', ' + esc(ev.date) + '" loading="lazy" decoding="async"></a>'; };
         return '<article class="rp' + (fly ? ' has-flyer' : '') + '">' +
           '<img class="rp-img" src="images/reel/' + key + '-' + tall + '.webp" alt="" ' + (i > 1 ? 'loading="lazy" ' : '') + 'decoding="async">' +
           '<div class="rp-top"><p class="rp-tag"><b>' + esc(ev.date) + '</b>' + evYear(ev) + ' · ' + (isUp ? 'Upcoming' : 'Played') + '</p>' +
@@ -4206,7 +4383,7 @@
           '<div class="rp-bot">' + (fly ? '<div class="rp-flyer' + (fly2 ? ' two' : '') + '">' + flyLink(fly, 'flyer') + (fly2 ? flyLink(fly2, 'lineup flyer') : '') + '</div>' : '') +
           '<div>' + (ev.type ? '<p class="rp-eye">' + esc(ev.type) + '</p>' : '') +
           '<h3 class="rp-title">' + esc(ev.venue) + '</h3>' +
-          '<p class="rp-meta">' + (tall === 't' ? '' : '<span>Date</span>' + esc(ev.date) + ' &nbsp; ') + '<span>City</span>' + esc(ev.location || '') +
+          '<p class="rp-meta"><span>City</span>' + esc(ev.location || '') +
           (isUp && ev.note ? ' &nbsp; ' + (codeOf(ev) ? '<span>Code</span><b class="rp-code">' + esc(codeOf(ev)) + '</b>' : esc(ev.note)) : '') + '</p></div>' +
           (link ? '<a class="rp-cta" href="' + link + '" target="_blank" rel="noopener noreferrer">' + esc(ev.link_text || 'Tickets') + ' <span aria-hidden="true">→</span></a>' : '') +
           '</div><div class="rp-shade"></div></article>';
@@ -4216,9 +4393,6 @@
       var n = list.length, panels = frame.querySelectorAll('.rp'), dd = dots.querySelectorAll('i');
       if (tall === 't') {
         box.classList.add('static', 'stack');
-        var hold = function() { panels.forEach(function(pn) { pn.style.setProperty('--st', Math.min(12, window.innerHeight - pn.offsetHeight - 92) + 'px'); }); };
-        hold(); window.addEventListener('resize', hold);
-        if (window.ResizeObserver) { var ro = new ResizeObserver(hold); panels.forEach(function(pn) { ro.observe(pn); }); }
         refreshTriggers(); return;
       }
       if (n < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.ScrollTrigger) {
@@ -4238,13 +4412,19 @@
       var st = ScrollTrigger.create({ trigger: box, start: 'top top', end: 'bottom bottom',
         onUpdate: function(self) { p = self.progress * (n - 1); dir = self.direction; draw(); } });
       draw();
+      var goTo = function(t) {
+        var y = st.start + (t / (n - 1)) * (st.end - st.start);
+        if (window.lenis) window.lenis.scrollTo(y, { duration: .55, easing: t => 1 - Math.pow(1 - t, 3) }); else window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+      panels.forEach(function(pn, i) {
+        pn.addEventListener('focusin', function(e) { if (e.target.matches(':focus-visible') && Math.abs(p - i) > .05) goTo(i); });
+      });
       // snap like a film reel: past ~22% of a frame advances, anything shorter springs back
       ScrollTrigger.addEventListener('scrollEnd', function() {
         if (!st.isActive) return;
         var f = p - Math.floor(p); if (f < .001 || f > .999) return;
         var t = dir > 0 ? (f > .22 ? Math.ceil(p) : Math.floor(p)) : (f < .78 ? Math.floor(p) : Math.ceil(p));
-        var y = st.start + (t / (n - 1)) * (st.end - st.start);
-        if (window.lenis) window.lenis.scrollTo(y, { duration: .55, easing: t => 1 - Math.pow(1 - t, 3) }); else window.scrollTo({ top: y, behavior: 'smooth' });
+        goTo(t);
       });
       refreshTriggers();
     }
@@ -4265,7 +4445,7 @@
         var link = /^https?:/i.test(String(ev.link || '').trim()) ? safeUrl(ev.link) : '';
         return '<article class="ps-card">' +
           '<div class="ps-img"><img src="images/reel/' + key + '-w.webp" width="1600" height="900" alt="' + esc(ev.venue) + ', ' + esc(ev.date) + '" loading="lazy" decoding="async"></div>' +
-          '<h4 class="ps-v">' + esc(ev.venue) + '</h4>' +
+          '<h3 class="ps-v">' + esc(ev.venue) + '</h3>' +
           '<p class="ps-m"><b>' + esc(ev.date) + ' ' + evYear(ev) + '</b>' + (ev.type ? ' · ' + esc(ev.type) : '') + '</p>' +
           (link ? '<a class="ps-link" href="' + link + '" target="_blank" rel="noopener noreferrer">' + esc(ev.link_text || 'Watch Set') + ' ↗</a>' : '') +
           '</article>';
@@ -4380,7 +4560,7 @@
       /* Optional size chart — a relative image path or an https link. */
       var chart = el('c-shop-size-chart');
       var chartUrl = safeAsset(pr.size_chart);
-      if (chart && chartUrl) { chart.href = chartUrl; chart.hidden = false; }
+      if (chart && chartUrl) { chart.href = chartUrl; chart.hidden = false; el('shop-ask').hidden = true; }
 
       var links = (pr.stripe_payment_links && typeof pr.stripe_payment_links === 'object')
         ? pr.stripe_payment_links : {};
