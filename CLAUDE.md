@@ -277,7 +277,7 @@ it; a tap opens one full-screen product view. Keep it that short: no headline, n
 | `TEE` | Boxy Tee, XS-3XL | $35 + $6 | `RU0034` Classic Loose Boxy Tee |
 | `BABY-GG` | Baby Tee, Good Girls, S-L | $35 + $6 | `RU0007` Baby Tee Seamless, 200 gsm |
 | `BABY-BD` | Baby Tee, But Daddy, S-L | $35 + $6 | `RU0007` |
-| `PILL` | Signed Morning-After Pill, no sizes | $15 + shipping (not set) | Camber levonorgestrel 1.5 mg, signed boxes 1:6 to 6:6 |
+| `PILL` | Signed Morning-After Pill, no sizes | $15 + $5 | Camber levonorgestrel 1.5 mg, signed boxes 1:6 to 6:6 |
 
 - **Wall** (`.sw`, pieces `.sw-i`): all first images, then all second images, placed by `:nth-child` slots (`--x --y --w` in percent,
   `--r` degrees), one set for desktop and one for phones. 7 or 8 pieces get `.more` (taller on phones; its fourth slot is sized for the pill box), over 8 get `.many` (a plain
@@ -307,8 +307,8 @@ it; a tap opens one full-screen product view. Keep it that short: no headline, n
 - `sold_out: true` on a product swaps its button for "Sold out" and hides its sizes. A product with no link reads "Coming soon".
 - **Signed pill** (`PILL`; Luke 12-29: "$15 + shipping", "actual pill"): no checkout link, so it reads "Coming soon". Stripe lists
   pharmaceuticals as a restricted business that needs its approval first (stripe.com/legal/restricted-businesses, read 12-29): make
-  no Stripe product or link for it before Stripe says yes. The box is a generic, so never call it "Plan B" on the page. Shipping
-  price, stock, seal and expiry date are open questions for Luke. Photo: his IMG_0770 (Oct 9 2026), cut from box 3:6.
+  no Stripe product or link for it before Stripe says yes. The box is a generic, so never call it "Plan B" on the page. Luke 12-29:
+  $5 shipping, all six left, bought on Amazon. When Stripe approves: one link, quantity 1, capped at six sales. Photo: his IMG_0770 (Oct 9 2026), cut from box 3:6.
 - Store policies (shipping / refunds / terms / privacy / contact) are a collapsible block in the footer. Stripe expects these.
 
 ## Motion — the fragile part
