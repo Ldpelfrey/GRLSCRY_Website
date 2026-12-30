@@ -416,7 +416,7 @@ the booking form and admin publishing will fail locally, which is expected.
 One-thumb auto-runner on a canvas, every sprite and sound made in code. Luke's rulings: auto-run with tap to jump; a fangirl stops
 you for a selfie and costs clock time (no lives); full-colour 16-bit look; outfits from his photos. 12-29: scoreboard + Decadence
 level; **every idea that isn't his needs a viral video beside it or it changes** (list, videos and what was dropped:
-`~/Client-Sites/grls-cry/GAME-DECISIONS-1229.md`). Dropped on that rule, so don't add back: countdown after a pause, close-call
+`~/Client-Sites/grls-cry/GAME-DECISIONS-1229.md`). Dropped on that rule, so don't add back: close-call
 bonus, clean-level bonus, confetti, "TAP TO JUMP" signs in the world, muffled music, time pickups.
 
 | File | Holds |
@@ -434,6 +434,7 @@ bonus, clean-level bonus, confetti, "TAP TO JUMP" signs in the world, muffled mu
   server refuses runs from another version, and the version is in the board's key, so the scoreboard starts again empty.
 - **Streak:** ten USBs in a row raise the multiplier, up to ×4; a USB that goes past, a selfie or a bird resets it. **Edge warning:** a "!" blinks at the
   right edge before a bird or a running fan comes on screen (`WARN` in `game.js`). **Tall phones:** `tall()` scales the sun, mountains and dunes.
+- **Countdown:** 3, 2, 1 (`COUNT`, 1.8 s) after Keep running; taps are ignored until it ends (Luke 12-29: yes, though no viral video shows it).
 - **Storage:** `api/_store.js` uses Upstash REST when its two env vars exist, else the board reads "offline" and the game still works.
   Key prefix `gcplay:`. Luke's one free database is shared with his other apps: never flush it.
 - **Checks:** `?lvl=4` starts at a level, `?end=win|nousb|lose` jumps to an ending, `?sheet=1` draws every sprite. Runs from these, or

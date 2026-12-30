@@ -565,7 +565,7 @@ const $ = id => document.getElementById(id);
 const num = n => Number(n).toLocaleString('en-US');
 const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const TS = +Q.get('ts') || 1, CARD = Q.has('card'), SAVED = Q.has('run') ? SIM.unpack(Q.get('run')) : null;
-let state = 'title', G = null, V = null, T = 0, endT = 0, paused = false, prevFit = 0, runs = [], ranked = false;
+let state = 'title', G = null, V = null, T = 0, endT = 0, paused = false, count = 0, prevFit = 0, runs = [], ranked = false;
 let best = 0; try { best = +localStorage.getItem('gc-top') || 0; } catch (e) {}
 const input = { keys: new Set(), latch: 0, pad: false };
 const letGo = () => { input.keys.clear(); input.latch = 0; };
@@ -578,7 +578,7 @@ function start() {
   prevFit = LEVELS[G.lvl].fit;
   go();
 }
-function go() { paused = false; state = 'play'; letGo(); AU.music = false; musicSync(); AU.pos = Math.min(2, G.lvl) * BLOCK; AU.music = true; show('play'); tell('Level ' + (G.lvl + 1) + ', ' + LEVELS[G.lvl].n + '.'); }
+function go() { paused = false; count = 0; state = 'play'; letGo(); AU.music = false; musicSync(); AU.pos = Math.min(2, G.lvl) * BLOCK; AU.music = true; show('play'); tell('Level ' + (G.lvl + 1) + ', ' + LEVELS[G.lvl].n + '.'); }
 /* is the one button down on this tick? A quick tap between two frames still counts for two ticks. */
 function button() {
   if (SAVED) { if (SAVED[V.n] === G.tick + 1) { V.held = !V.held; V.n++; } return V.held; }
@@ -594,7 +594,7 @@ function tick() {
   if (was >= 10 && now < 10) tell('Ten seconds left.');
   if (G.p.energy < 0.25 && !V.warned) { V.warned = true; tell('Slowing down. Grab a donut.'); } else if (G.p.energy > 0.3) V.warned = false;
 }
-const ROSE = '#ff9ccb', WARN = 110;      // WARN: how far past the right edge a bird or a running fan already shows its "!"
+const COUNT = 1.8, ROSE = '#ff9ccb', WARN = 110;      // WARN: how far past the right edge a bird or a running fan already shows its "!"
 const say = (s, x, y, c = CREAM, sc = 1) => V.say.push({ s, x, y, c, sc, t: 0 });
 function puff(x, y, n, o = {}) {
   if (REDUCED) return;
@@ -696,6 +696,7 @@ function drawPlay() {
   if (V.flash > 0) { cx.fillStyle = 'rgba(255,244,230,.35)'; cx.fillRect(0, 0, W, H); }
   gy = base;
   drawHUD();
+  if (count) { const n = String(Math.ceil(count / COUNT * 3)), y = Math.round(safe.t + hudH + (base - hudH - safe.t) * 0.24); cx.fillStyle = INK; cx.fillRect(Math.round(W / 2) - 26, y - 7, 52, 56); text(n, W / 2, y, 6, CREAM, 0.5); }
 }
 function drawHUD() {
   const p = G.p, x0 = 6 + safe.l, y0 = 6 + safe.t, left = SIM.secondsLeft(G), low = left < 10, rx = W - 6 - safe.r - pauseW - 4, blink = REDUCED || Math.floor(T * 2.5) % 2;
@@ -719,7 +720,7 @@ function drawHUD() {
   const by = hudH < 45 ? base + 18 : y0 + 29, bw2 = W - x0 - 6 - safe.r, at = v => x0 + Math.round(bw2 * v), done = SIM.progress(G);
   cx.fillStyle = INK; cx.fillRect(x0 - 1, by - 1, bw2 + 2, 4); cx.fillStyle = '#4a3478'; cx.fillRect(x0, by, bw2, 2);
   cx.fillStyle = PINK; cx.fillRect(x0, by, at(done) - x0, 2);
-  let acc = 0; SIM.LEN.forEach((l, i) => { acc += l; if (i < SIM.LEN.length - 1) { cx.fillStyle = CREAM; cx.fillRect(at(acc / SIM.TOTAL), by - 1, 1, 4); } if (i === 2) text('SUNBAR', at(acc / SIM.TOTAL), by + 6, 1, '#c9b6e6', 1); });
+  let acc = 0; SIM.LEN.forEach((l, i) => { acc += l; if (i < SIM.LEN.length - 1) { cx.fillStyle = CREAM; cx.fillRect(at(acc / SIM.TOTAL), by - 1, 1, 4); } if (i === 2) text('SUNBAR', Math.min(at(acc / SIM.TOTAL), x0 + bw2 - textW('DECADENCE', 1) - 7), by + 6, 1, '#c9b6e6', 1); });
   cx.fillStyle = CREAM; cx.fillRect(at(done) - 1, by - 2, 3, 6);
   text('LEVEL ' + (G.lvl + 1), x0, by + 6, 1, '#c9b6e6'); text('DECADENCE', x0 + bw2, by + 6, 1, '#c9b6e6', 1); cx.globalAlpha = 1;
 }
@@ -880,7 +881,8 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0); lastT = now;
   gamepad();
-  if (!paused) {
+  if (!paused && count > 0) { count -= dt; if (count <= 0) { count = 0; AU.music = true; tell('Running.'); } }
+  else if (!paused) {
     T += dt; endT += dt;
     if (state === 'play') {
       const p = G.p, v0 = SIM.speed(G);
@@ -903,11 +905,11 @@ function frame(now) {
 }
 
 /* ---------- input: touch, mouse, keys or a gamepad, one button ---------- */
-const hold = k => { if (state !== 'play' || paused) return; if (!input.keys.size) input.latch = 2; input.keys.add(k); };
+const hold = k => { if (state !== 'play' || paused || count) return; if (!input.keys.size) input.latch = 2; input.keys.add(k); };
 const drop = k => input.keys.delete(k);
 function pause(on) {
   if (state !== 'play' || paused === on) return;
-  paused = on; letGo(); AU.music = !on; if (on) { musicSync(); show('pause'); tell('Paused.'); } else { show('play'); tell('Running.'); }
+  paused = on; letGo(); AU.music = false; count = on ? 0 : COUNT; if (on) { musicSync(); show('pause'); tell('Paused.'); } else { show('play'); tell('3, 2, 1.'); }
 }
 const JUMP = { Space: 1, ArrowUp: 1, KeyW: 1, Enter: 1 };
 cv.addEventListener('pointerdown', e => { e.preventDefault(); audioInit(); hold('p' + e.pointerId); });
@@ -1005,7 +1007,7 @@ else {
   else show('title', -1);
   const end = Q.get('end');
   if (end) { start(); G.lvl = end === 'lose' ? 2 : 3; G.over = end; G.usb = end === 'nousb' ? 0 : 184; G.score = end === 'nousb' ? 600 : 6120; G.bonus = 600; G.tick = (SIM.CLOCK - (end === 'lose' ? 0 : 12)) * SIM.HZ; G.p.x = end === 'nousb' ? SIM.LEN[3] : 1400; ranked = true; finish(); }
-  window.__gc = { get state() { return state; }, get G() { return G; }, get V() { return V; }, get W() { return W; }, get S() { return S; }, get paused() { return paused; }, get run() { return SIM.pack(runs); }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
+  window.__gc = { get state() { return state; }, get G() { return G; }, get V() { return V; }, get W() { return W; }, get S() { return S; }, get paused() { return paused; }, get count() { return count; }, get run() { return SIM.pack(runs); }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
   requestAnimationFrame(frame);
 }
 })();
