@@ -411,7 +411,7 @@ the booking form and admin publishing will fail locally, which is expected.
   `prefers-reduced-motion` that JS is skipped, so a CSS rule forces them visible.
   Don't remove it — without it, reduced-motion users see empty sections.
 
-## /play: "Run to Sunbar" game (rebuilt 2026-12-29; live version until Luke says publish = the 11-24 MVP)
+## /play: "Run to Sunbar" game (rebuilt and published 2026-12-29)
 
 One-thumb auto-runner on a canvas, every sprite and sound made in code. Luke's rulings: auto-run with tap to jump; a fangirl stops
 you for a selfie and costs clock time (no lives); full-colour 16-bit look; outfits from his photos. 12-29: scoreboard + Decadence
@@ -436,7 +436,8 @@ bonus, clean-level bonus, confetti, "TAP TO JUMP" signs in the world, muffled mu
   right edge before a bird or a running fan comes on screen (`WARN` in `game.js`). **Tall phones:** `tall()` scales the sun, mountains and dunes.
 - **Countdown:** 3, 2, 1 (`COUNT`, 1.8 s) after Keep running; taps are ignored until it ends (Luke 12-29: yes, though no viral video shows it).
 - **Storage:** `api/_store.js` uses Upstash REST when its two env vars exist, else the board reads "offline" and the game still works.
-  Key prefix `gcplay:`. Luke's one free database is shared with his other apps: never flush it.
+  Key prefix `gcplay:`. The database is Luke's free Upstash one, `getting-head-on-a-trip`, linked to `grlscry-site` for Production only
+  (12-29, his yes), so previews read "offline". His other apps share it: never flush it.
 - **Checks:** `?lvl=4` starts at a level, `?end=win|nousb|lose` jumps to an ending, `?sheet=1` draws every sprite. Runs from these, or
   with `?ts=`, can't be posted.
 - Music (Luke, 2026-11-24: "make a 16-bit version of EcstacyV8 ... and use it as the game's audio"): `play/run-loop.mp3`,
