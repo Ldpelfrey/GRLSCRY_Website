@@ -923,6 +923,7 @@ function sound() { setSound(!AU.on); label(); }
 function label() { for (const b of document.querySelectorAll('.snd')) b.textContent = 'Sound ' + (AU.on ? 'on' : 'off'); }
 function back() { if (G && G.over) { state = 'end'; $('e-form').hidden = posted || !ranked || !G.score; $('e-msg').textContent = ''; show('end'); } else { state = 'title'; show('title'); } }
 for (const b of document.querySelectorAll('[data-do]')) b.addEventListener('click', () => { audioInit(); ({ run: start, next: go, resume: () => pause(false), pause: () => pause(true), sound, board: () => board(), back })[b.dataset.do](); });
+$('s-title').addEventListener('click', e => { if (!e.target.closest('button, a') && state === 'title') { audioInit(); start(); } });
 $('s-card').addEventListener('click', e => { if (!e.target.closest('button') && state === 'card') go(); });
 $('e-form').addEventListener('submit', send);
 addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault(); });
