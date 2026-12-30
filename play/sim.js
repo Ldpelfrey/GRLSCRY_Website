@@ -8,10 +8,10 @@
 'use strict';
 
 const VERSION = 1, HZ = 120, DT = 1 / HZ;
-const CLOCK = 140;                                   // seconds for the whole run, all four levels
+const CLOCK = 150;                                   // seconds for the whole run, all four levels
 const SPEED = [100, 110, 120, 130];                  // px a second on a full tank, one per level
 const WALK = 22, RUSH = 30, FLAP = 25;               // how fast walkers, chasers and birds come at you
-const JUMP = 310, GRAVITY = 950, TAP = 230;          // a tap clears one fan, a hold reaches a roof
+const JUMP = 310, GRAVITY = 950, HOP = 243, CUT = 150; // let go early and the rise is cut to CUT, from HOP on: 0.07 to 0.17 s of hold is the whole range
 const STOP = 1.25, SAFE = 0.8, STAR = 6;             // seconds: stopped by a fan or bird, safe after it, headphones on
 const USB_PTS = 10, STREAK = 10, MAX_MULT = 4, SEC_PTS = 50;
 const ROOF = 34, HIGH = 66;                          // height of a train roof or low ledge, and of the ledge above it
@@ -19,20 +19,20 @@ const ROOF = 34, HIGH = 66;                          // height of a train roof o
 /* ---------- levels: [gap since the last thing, what, extra] ---------- */
 const PLAN = [
   [ // 1 the warm-up: one new thing at a time
-    [190, 'fan'], [120, 'row', 4], [110, 'fan'], [90, 'donut'], [90, 'roof', 190], [120, 'fan'], [130, 'walk'], [100, 'row', 4],
-    [90, 'roof', 210, 'fan'], [100, 'donut'], [70, 'pair'], [140, 'high'], [130, 'pair'],
+    [310, 'fan'], [120, 'row', 4], [110, 'fan'], [90, 'donut'], [90, 'roof', 190], [120, 'fan'], [130, 'walk'], [100, 'row', 4],
+    [90, 'roof', 210, 'fan'], [100, 'donut'], [90, 'high'], [130, 'pair'], [130, 'pair'],
   ],
-  [ // 2 last mile: birds and headphones arrive
-    [220, 'fan'], [150, 'bird'], [110, 'donut'], [80, 'pair'], [130, 'roof', 200, 'fan'], [110, 'rush'], [120, 'bird'], [110, 'donut'],
-    [90, 'phones', 13], [80, 'crowd', 4], [130, 'high'], [120, 'roof', 170, 'walk'], [90, 'donut'], [100, 'rush'], [130, 'pair'],
+  [ // 2 last mile: birds. Stay down for low ones, hop short under high ones
+    [220, 'fan'], [150, 'bird'], [130, 'flock', 3], [100, 'donut'], [110, 'hopbird'], [130, 'roof', 190, 'fan'], [120, 'under'], [110, 'donut'],
+    [110, 'gate'], [110, 'phones', 13], [80, 'crowd', 4], [120, 'under'], [110, 'rush'], [100, 'donut'], [110, 'gate'], [120, 'pair'],
   ],
-  [ // 3 the line: the queue outside Sunbar
-    [220, 'pair'], [140, 'rush'], [110, 'donut'], [90, 'roof', 230, 'bird'], [120, 'trio'], [150, 'hopbird'], [110, 'donuthigh'], [100, 'roof', 170, 'fan', 'phones'],
-    [50, 'crowd', 5], [120, 'rush'], [110, 'donut'], [100, 'bird'], [130, 'roof', 160, 'fan'], [120, 'trio'], [130, 'pair'],
+  [ // 3 the line: the queue outside Sunbar, hop after hop
+    [220, 'pair'], [130, 'rush'], [100, 'rush'], [110, 'donut'], [100, 'queue', 4], [110, 'roof', 210, 'bird'], [110, 'donuthigh'], [100, 'roof', 150, 'fan', 'phones'],
+    [50, 'crowd', 4], [120, 'under'], [110, 'donut'], [100, 'rush'], [120, 'queue', 5], [130, 'trio'],
   ],
   [ // 4 decadence: ledges two high, everything faster
-    [230, 'fan'], [130, 'ledges', 260], [120, 'rush'], [110, 'donut'], [110, 'hopbird'], [140, 'trio'], [130, 'ledges', 290, 'bird'], [110, 'donut'], [110, 'rush'],
-    [130, 'high'], [120, 'hopbird'], [120, 'donuthigh'], [120, 'ledges', 300, 'phones'], [60, 'crowd', 6], [130, 'rush'], [130, 'trio'],
+    [230, 'fan'], [130, 'ledges', 260], [120, 'rush'], [110, 'donut'], [110, 'under'], [140, 'trio'], [130, 'ledges', 290, 'bird'], [110, 'donut'],
+    [120, 'gate'], [110, 'rush'], [120, 'donuthigh'], [120, 'ledges', 300, 'phones'], [60, 'crowd', 6], [130, 'under'], [130, 'trio'],
   ],
 ];
 const TAIL = [170, 170, 330, 300];                   // clear road before the end of each level
@@ -62,6 +62,10 @@ function build(i) {
     else if (kind === 'phones') put({ t: 'phones', x, y: n });
     else if (kind === 'bird') { bird(x, 54); row(x - 27, 4, 13); x += 27; }
     else if (kind === 'hopbird') { fan(x); arc(x, 0); bird(x + 76, 54); x += 76; }
+    else if (kind === 'under') { fan(x); arc(x, 0); bird(x, 84); }
+    else if (kind === 'flock') { for (let j = 0; j < n; j++) bird(x + j * 62, 54); row(x - 20, Math.round(n * 62 / 18), 13); x += (n - 1) * 62; }
+    else if (kind === 'gate') { bird(x, 54); fan(x + 62); arc(x + 62, 0); bird(x + 124, 54); x += 124; }
+    else if (kind === 'queue') { for (let j = 0; j < n; j++) { fan(x + j * 104); if (j % 2) fan(x + 13 + j * 104); arc(x + (j % 2 ? 6 : 0) + j * 104, 0); } x += (n - 1) * 104 + 13; }
     else if (kind === 'roof') {
       R.push({ x, w: n, y: ROOF });
       for (let a = x + 34; a <= x + n - 12; a += 18) usb(a, ROOF + 13);
@@ -116,9 +120,10 @@ function over(G, kind) {
 }
 function halt(G, k, e) {
   const p = G.p;
+  const was = mult(G);
   e.done = true; p.stop = STOP; p.why = k; G.stops++; G.streak = 0;
   if (k === 'fan') { e.x = p.x + 12; e.pic = STOP; }
-  G.ev.push({ k, x: p.x, y: p.y });
+  G.ev.push({ k, x: p.x, y: p.y, was });
 }
 
 /* one tick (1/120 s). `held` = the one button is down. What happened is left in G.ev for the page to draw and play. */
@@ -136,7 +141,7 @@ function step(G, held) {
   if (p.stop > 0) { p.stop -= DT; if (p.stop <= 0) { p.stop = 0; p.safe = SAFE; G.ev.push({ k: 'go' }); } }
   else if (G.buf > 0 && (!p.air || p.late > 0)) { p.vy = JUMP; p.air = true; p.late = 0; G.buf = 0; G.ev.push({ k: 'jump', x: p.x, y: p.y }); }
   if (p.air) {
-    if (!held && p.vy > TAP) p.vy = TAP;
+    if (!held && p.vy > CUT && p.vy <= HOP) p.vy = CUT;
     const y0 = p.y;
     p.vy -= GRAVITY * DT; p.y += p.vy * DT;
     let floor = p.y <= 0 ? 0 : -1;
@@ -196,5 +201,5 @@ function replay(ticks) {
   return G;
 }
 
-return { VERSION, HZ, DT, CLOCK, STAR, STREAK, MAX_MULT, SEC_PTS, ROOF, HIGH, LEVELS, LEN, TOTAL, newRun, step, secondsLeft, mult, speed, progress, pack, unpack, replay };
+return { VERSION, HZ, DT, CLOCK, STAR, STOP, STREAK, MAX_MULT, SEC_PTS, ROOF, HIGH, LEVELS, LEN, TOTAL, newRun, step, secondsLeft, mult, speed, progress, pack, unpack, replay };
 });
