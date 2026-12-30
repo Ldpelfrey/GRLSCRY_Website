@@ -97,7 +97,8 @@ v3 "B photo-led" (2026-11-20, branch `redesign-b`; Luke picked it from the desig
 - **Hero** rests on Callan Ottum's Nov 22 2026 portraits (2026-11-23, Luke: the Sunbar patio still made his face look
   heavy): `images/reel/hero-callan-booth-w.webp` (desktop, the booth shot, crop chosen so the logo ends before his face)
   and `images/reel/hero-callan-hex-t.webp` (phones, the neon-hex shot). Originals: Photos, "2026_11_22_Spencer_Party_-3"
-  and "-9" (Sony FX3, sent by Spencer). The footer carries "Hero photos by Callan Ottum" (static `.fc-credit`, not CMS).
+  and "-9" (Sony FX3, sent by Spencer). The footer carries "Hero photos by Callan Ottum. Show card and baby tee photos by The Lonely Lenze." (static `.fc-credit`, not CMS; Luke named The
+  Lonely Lenze 12-29 for the baby tee, balcony, studio and Dec 26 photos).
   `sunbar-nov8-{w,t}.webp` stays: the Played row uses it. (`<picture>` in `.hero-plate`; on phones the plate is the top 64%
   so the logo sits below Luke's face). No hero video any more (the loader exits when `#hero-video` is absent, so `--amb`
   stays at its default). Eyebrow, pull-quote, `.h-ctx` and the scroll cue are gone; the tagline under the logo is Luke's
@@ -301,7 +302,7 @@ it; a tap opens one full-screen product view. Keep it that short: no headline, n
 - **Fulfilment is manual.** Tapstitch has no public API; orders are typed in by hand. **Change `dims` if a blank changes.**
   Tapstitch allows 1-3 cm of variation.
 - **Pictures** (`images/shop/`): `cut-*` are cut from the Tapstitch mockups (`~/Client-Sites/grls-cry/mockups/`) and Luke's boxy
-  mockup PSD; the rest is the baby tee shoot (Good Girls back is cropped above the waistband; photographer not known).
+  mockup PSD; the rest is the baby tee shoot by The Lonely Lenze (Good Girls back is cropped above the waistband).
 - `sold_out: true` on a product swaps its button for "Sold out" and hides its sizes. A product with no link reads "Coming soon".
 - **Autographed Plan B** ($15 + shipping, Luke 12-29) is not on the page: what the item is, its shipping price, stock and a
   photo are open questions for Luke.
