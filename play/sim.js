@@ -27,8 +27,8 @@ const PLAN = [
     [110, 'gate'], [110, 'phones', 13], [80, 'crowd', 4], [120, 'under'], [110, 'rush'], [100, 'donut'], [110, 'gate'], [120, 'pair'],
   ],
   [ // 3 the line: the queue outside Sunbar, hop after hop
-    [220, 'pair'], [130, 'rush'], [100, 'rush'], [110, 'donut'], [100, 'queue', 4], [110, 'roof', 210, 'bird'], [110, 'donuthigh'], [100, 'roof', 150, 'fan', 'phones'],
-    [50, 'crowd', 4], [120, 'under'], [110, 'donut'], [100, 'rush'], [120, 'queue', 5], [130, 'trio'],
+    [200, 'pair'], [120, 'rush'], [110, 'flock', 2], [90, 'donut'], [100, 'queue', 4], [100, 'roof', 180, 'bird'], [100, 'donuthigh'], [100, 'roof', 150, 'fan', 'phones'],
+    [50, 'crowd', 4], [120, 'under'], [90, 'donut'], [100, 'hopbird'], [120, 'queue', 4], [120, 'trio'],
   ],
   [ // 4 decadence: ledges two high, everything faster
     [230, 'fan'], [130, 'ledges', 260], [120, 'rush'], [110, 'donut'], [110, 'under'], [140, 'trio'], [130, 'ledges', 290, 'bird'], [110, 'donut'],
@@ -81,7 +81,7 @@ function build(i) {
       if (extra === 'phones') put({ t: 'phones', x: x + n - 30, y: HIGH + 13 });
       x += n;
     } else if (kind === 'crowd') {
-      for (let j = 0; j < n; j++) { fan(x + 30 + j * 96); fan(x + 43 + j * 96); if (j) row(x - 29 + j * 96, 3, 13); }
+      for (let j = 0; j < n; j++) { fan(x + 30 + j * 96); fan(x + 43 + j * 96); if (j) arc(x - 11 + j * 96, j % 2 ? 0 : 14); }
       x += 43 + (n - 1) * 96;
     }
   }
@@ -153,6 +153,7 @@ function step(G, held) {
     const dx = e.x - p.x;
     if (dx < -80) continue;
     if (dx > 440) break;
+    if (e.t === 'usb' && !e.got && !e.gone && dx < -11) { e.gone = true; const was = mult(G); G.streak = 0; if (was > mult(G)) G.ev.push({ k: 'miss', x: p.x, y: p.y, was }); }
     if (e.t === 'fan') {
       if (e.pic > 0) { e.pic -= DT; continue; }
       if (e.done) continue;

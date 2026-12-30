@@ -16,7 +16,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pixel-art GRLS CRY running past a fan with a phone at sunset. Run to Sunbar: grab the USBs, donuts = pace, jump the selfies.">
+<meta property="og:image:alt" content="Pixel-art GRLS CRY running past a fan with a phone at sunset. Run to Sunbar: grab the USBs, donuts = speed, jump the selfies.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/play/pixel.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -71,6 +71,8 @@
   }
   .only-wide { display: none !important; } .wide .only-wide { display: flex !important; } .wide .not-wide { display: none; }
   .wide .scr .how { margin-top: calc(var(--u) * 4); padding-top: calc(var(--u) * 3); padding-bottom: calc(var(--u) * 3); gap: 0; } .wide #s-title h1 { padding-top: 0; gap: calc(var(--u) * 2); } .wide #s-title { padding-bottom: calc(var(--u) * 5); }
+  .wide #s-title .how { translate: max(0px, min(20vw + var(--s) * 22 - 50vw + 50%, 50vw - 50% - 4px)); } #e-msg { text-wrap: balance; }
+  .wide #s-end .panel { padding-top: calc(var(--u) * 5 + env(safe-area-inset-top)); padding-bottom: calc(var(--u) * 5 + env(safe-area-inset-bottom)); }
   .wide .foot.line { flex-direction: row; } .wide .panel { gap: calc(var(--u) * 3); }
   #pause { position: absolute; top: env(safe-area-inset-top); right: env(safe-area-inset-right); width: max(48px, calc(var(--s) * 18)); height: max(48px, calc(var(--s) * 18)); border: 0; background: none; cursor: pointer; padding: 0; display: grid; place-items: center; touch-action: manipulation; }
   #pause::before { content: ''; width: max(14px, calc(var(--s) * 7)); height: max(16px, calc(var(--s) * 9)); box-sizing: border-box; border: solid var(--cream); border-width: 0 max(5px, calc(var(--s) * 2.5)); }
@@ -87,7 +89,7 @@
       <h1 id="t-h"><span class="x4">GRLS CRY</span> <span class="x2 plate">Run to Sunbar</span></h1>
       <ul class="how plate">
         <li><i><canvas data-i="usb" aria-hidden="true"></canvas></i>Grab the USBs</li>
-        <li><i><canvas data-i="donut" aria-hidden="true"></canvas></i>Donuts = pace</li>
+        <li><i><canvas data-i="donut" aria-hidden="true"></canvas></i>Donuts = speed</li>
         <li><i><canvas data-i="cam" aria-hidden="true"></canvas></i>Jump the selfies</li>
         <li><i><canvas data-i="bird" aria-hidden="true"></canvas></i>Stay under birds</li>
         <li class="only-wide lv"><i></i><span><span class="key">Tap</span> = jump, hold = higher</span></li>

@@ -432,6 +432,8 @@ bonus, clean-level bonus, confetti, "TAP TO JUMP" signs in the world, muffled mu
 - **Levels:** 1 warm-up, 2 birds (stay down for low ones, short hop under high ones), 3 the queue outside Sunbar, 4 Decadence (desert,
   sunset to night, ledges two high). One 2:30 clock (`CLOCK`) for all four. Raise `VERSION` in `sim.js` when a published rule changes: the
   server refuses runs from another version, and the version is in the board's key, so the scoreboard starts again empty.
+- **Streak:** ten USBs in a row raise the multiplier, up to ×4; a USB that goes past, a selfie or a bird resets it. **Edge warning:** a "!" blinks at the
+  right edge before a bird or a running fan comes on screen (`WARN` in `game.js`). **Tall phones:** `tall()` scales the sun, mountains and dunes.
 - **Storage:** `api/_store.js` uses Upstash REST when its two env vars exist, else the board reads "offline" and the game still works.
   Key prefix `gcplay:`. Luke's one free database is shared with his other apps: never flush it.
 - **Checks:** `?lvl=4` starts at a level, `?end=win|nousb|lose` jumps to an ending, `?sheet=1` draws every sprite. Runs from these, or

@@ -227,8 +227,8 @@ const DONUT = sprite(['....fffff....', '..ffwffffff..', '.fffffffwfff.', 'ffwff.
 const CAM = sprite(['.kkkkk.', 'kwwwwwk', 'kwccCwk', 'kwcccwk', 'kwppcwk', 'kwppcwk', 'kwccCwk', 'kwwwwwk', '.kkkkk.'], { k: '#17121d', w: '#f4f2ee', c: '#5fd3ee', C: '#c9f6ff', p: '#ff5aa0' });
 const PHONES = sprite(['...wwwwwww...', '..ww.....ww..', '.ww.......ww.', '.w.........w.', 'ccc.......ccc', 'cCc.......cCc', 'cCc.......cCc', 'cCc.......cCc', 'ccc.......ccc'], { w: '#f4f2ee', c: '#38d3f2', C: '#0d5f78' });
 const BIRD = [
-  sprite(['......ww.......', '.....wwww......', '.o..wwwww......', 'oewwgwwwwwww...', '.wwwwggwwwwwwww', '...wwwwwwwww...', '.....www.......'], { w: '#eceaf2', g: '#a7a3bb', e: '#17121d', o: '#ff9a3c' }),
-  sprite(['...............', '...............', '.o.www.........', 'oewwwwwwwwww...', '.wwwwgggwwwwwww', '...wwggwwwww...', '....wwww.......', '.....ww........'], { w: '#eceaf2', g: '#a7a3bb', e: '#17121d', o: '#ff9a3c' }),
+  sprite(['.........kk........', '........kwwk.......', '.......kwwwk.......', '..kk...kwwwwk......', '.kwwk.kwwwwwk......', 'okewwkkwgwwwwkk....', 'oowwwwwggwwwwwwkkk.', '..kwwwwwggwwwwwwwwk', '...kwwwwwwwwwwkkkk.', '....kkwwwwwwkk.....', '......kkkkkk.......'], { w: '#f4f2ee', g: '#a7a3bb', e: '#17121d', o: '#ff9a3c', k: '#17121d' }),
+  sprite(['..kk...............', '.kwwkkkkkkk........', 'okewwwwwwwwkkk.....', 'oowwwwwwwwwwwwkkkk.', '..kwwwwgggwwwwwwwwk', '...kwwgwwwwgwwkkkk.', '....kkwwwwwwkk.....', '......kwwwwk.......', '......kwwwk........', '.......kwwk........', '........kk.........'], { w: '#f4f2ee', g: '#a7a3bb', e: '#17121d', o: '#ff9a3c', k: '#17121d' }),
 ];
 const BANG = sprite(['yy', 'yy', 'yy', 'yy', '..', 'yy'], { y: '#ffe07a' });
 
@@ -278,7 +278,7 @@ const LEVELS = [
     sky: ['#211c57', '#5b3380', '#b3487b', '#ea7f55', '#ffc77e'], sun: '#ffe6a6', mtn: '#6d3f7d', mtn2: '#4f2d68', city: '#33204f', lit: 0.2,
     near: '#1c1232', walk: '#b3948f', walk2: '#9c7f7c', curb: '#5f4763', road: '#2c2040', line: '#c9a560', train: '#53406f' },
   { n: 'LAST MILE', fit: 1, end: 'sign',
-    sky: ['#0f0d33', '#2f1b63', '#74297f', '#c93f78', '#f27c62'], mtn: '#4a2a6b', mtn2: '#341d55', city: '#231643', lit: 0.4,
+    sky: ['#0f0d33', '#2f1b63', '#74297f', '#c93f78', '#f27c62'], stars: true, mtn: '#4a2a6b', mtn2: '#341d55', city: '#231643', lit: 0.4,
     near: '#130c26', walk: '#8d7488', walk2: '#79637a', curb: '#473652', road: '#211733', line: '#a98a58', train: '#433460' },
   { n: 'THE LINE', fit: 2, end: 'sunbar',
     sky: ['#05051a', '#0b0b2e', '#161042', '#2a1558', '#4f2170'], moon: '#f2e3c8', stars: true, mtn: '#211446', mtn2: '#170e33', city: '#150d2c', lit: 0.6, neon: true,
@@ -316,6 +316,7 @@ function crescent(g, x, y, r, col) {      // disc minus a smaller disc up and to
     if (b < x + w) g.fillRect(b, y + j, x + w - b, 1);
   }
 }
+const tall = () => Math.max(1, Math.min(1.7, base / 210));      // how much taller than a wide screen the sky is
 function skyOn(L) {      // banded, with a dithered row between bands
   const [c, g] = mk(W, base), steps = 18;
   for (let y = 0; y < base; y++) {
@@ -331,13 +332,14 @@ function buildDesert(L) {
   const o = {};
   seed = 777;
   o.sky = skyOn(L);
-  let [c, g] = mk(TILE, 96);
-  const dune = (col, base, a, k, ph) => {
-    const top = x => { const u = x / TILE * TAU; return base + a * Math.sin(u * k + ph) + a * 0.45 * Math.sin(u * (k * 2 + 1) + ph * 2); };
+  const k = tall(), dh = Math.round(96 * k);
+  let [c, g] = mk(TILE, dh);
+  const dune = (col, base, a, n, ph) => {
+    const top = x => { const u = x / TILE * TAU; return (base + a * Math.sin(u * n + ph) + a * 0.45 * Math.sin(u * (n * 2 + 1) + ph * 2)) * k; };
     for (let x = 0; x < TILE; x++) {
       const h = top(x), lee = top(x + 2) < h;      // the side facing away from the sun is darker
-      g.fillStyle = lee ? shade(col, 0.86) : col; g.fillRect(x, 96 - Math.round(h), 1, Math.round(h));
-      g.fillStyle = mix(col, '#ffe9c4', 0.22); if (!lee) g.fillRect(x, 96 - Math.round(h), 1, 1);
+      g.fillStyle = lee ? shade(col, 0.86) : col; g.fillRect(x, dh - Math.round(h), 1, Math.round(h));
+      g.fillStyle = mix(col, '#ffe9c4', 0.22); if (!lee) g.fillRect(x, dh - Math.round(h), 1, 1);
     }
   };
   dune(L.dunes[0], 52, 15, 2, 0.6); dune(L.dunes[1], 34, 11, 3, 2.1); dune(L.dunes[2], 18, 7, 4, 4.0);
@@ -359,11 +361,13 @@ function buildBG(i) {
   o.sky = skyOn(L);
   let c = o.sky, g = c.getContext('2d');
   const orb = (x, y, r, col) => orbOn(g, x, y, r, col);
-  if (L.sun) { orb(Math.round(W * 0.68), base - 44, 30, mix(L.sun, L.sky[4], 0.55)); orb(Math.round(W * 0.68), base - 44, 24, L.sun); }
+  const k = tall(), sy = Math.round(base - 44 - (k - 1) * 90);
+  if (L.sun) { orb(Math.round(W * 0.68), sy, Math.round(30 * k), mix(L.sun, L.sky[4], 0.55)); orb(Math.round(W * 0.68), sy, Math.round(24 * k), L.sun); }
   if (L.moon) { crescent(g, Math.round(W * 0.72), Math.round(Math.max(hudH + 23 + safe.t, base * 0.3)), 11, L.moon); }
   // mountains
-  [c, g] = mk(TILE, 80);
-  const ridge = (col, base, a, p) => { g.fillStyle = col; for (let x = 0; x < TILE; x++) { const t = x / TILE * TAU, h = base + a * Math.sin(t * 2 + p) + a * 0.6 * Math.sin(t * 5 + p * 2) + a * 0.25 * Math.sin(t * 11 + p * 3); g.fillRect(x, 80 - Math.round(h), 1, Math.round(h)); } };
+  const mh = Math.round(80 * k);
+  [c, g] = mk(TILE, mh);
+  const ridge = (col, base, a, p) => { g.fillStyle = col; for (let x = 0; x < TILE; x++) { const t = x / TILE * TAU, h = base + a * Math.sin(t * 2 + p) + a * 0.6 * Math.sin(t * 5 + p * 2) + a * 0.25 * Math.sin(t * 11 + p * 3), z = Math.round(h * k); g.fillRect(x, mh - z, 1, z); } };
   ridge(L.mtn, 40, 14, 1); ridge(L.mtn2, 24, 9, 2.4);
   o.mtn = c;
   // skyline
@@ -439,12 +443,12 @@ function drawWorld(i, cam, night = 0) {
   if (L.desert) {
     const layer = fn => { fn(bg); if (night > 0) { cx.globalAlpha = night; fn(bg.night); cx.globalAlpha = 1; } };
     if (night > 0) { cx.globalAlpha = night; cx.drawImage(bg.night.sky, 0, 0); cx.globalAlpha = 1; }
-    const sx = Math.round(W * 0.66), sy = Math.round(Math.max(hudH + 42 + safe.t, base - 82) + night * 110);
-    if (night < 0.9) { orbOn(cx, sx, sy, 31, mix(L.sky[3], L.sun, 0.45)); orbOn(cx, sx, sy, 24, L.sun); }
+    const sx = Math.round(W * 0.66), sy = Math.round(Math.max(hudH + 42 + safe.t, base - 82 - (tall() - 1) * 90) + night * 110 * tall());
+    if (night < 0.9) { orbOn(cx, sx, sy, Math.round(31 * tall()), mix(L.sky[3], L.sun, 0.45)); orbOn(cx, sx, sy, Math.round(24 * tall()), L.sun); }
     if (night > 0.35) { cx.globalAlpha = ease((night - 0.35) / 0.4); const my = Math.round(Math.max(hudH + 23 + safe.t, base * 0.3) + (1 - night) * 40), mx = Math.round(W * 0.74); crescent(cx, mx, my, 11, '#f2e3c8'); cx.globalAlpha = 1; }
-    layer(b => tile(b.dunes, 0.12, gy - 96)); layer(b => tile(b.near, 0.45, gy - 96));
+    layer(b => tile(b.dunes, 0.12, gy - b.dunes.height)); layer(b => tile(b.near, 0.45, gy - 96));
   } else {
-    tile(bg.mtn, 0.06, gy - 80 - 14);
+    tile(bg.mtn, 0.06, gy - bg.mtn.height - 14);
     tile(bg.city, 0.2, gy - 90);
     tile(bg.near, 0.5, gy - 96);
   }
@@ -590,7 +594,7 @@ function tick() {
   if (was >= 10 && now < 10) tell('Ten seconds left.');
   if (G.p.energy < 0.25 && !V.warned) { V.warned = true; tell('Slowing down. Grab a donut.'); } else if (G.p.energy > 0.3) V.warned = false;
 }
-const ROSE = '#ff9ccb';
+const ROSE = '#ff9ccb', WARN = 110;      // WARN: how far past the right edge a bird or a running fan already shows its "!"
 const say = (s, x, y, c = CREAM, sc = 1) => V.say.push({ s, x, y, c, sc, t: 0 });
 function puff(x, y, n, o = {}) {
   if (REDUCED) return;
@@ -605,6 +609,7 @@ function react(e) {
   else if (e.k === 'land') puff(e.x - 2, e.y + 2, 9, { v: 100, vy: 8, vu: 22, l: 0.45, s: 3 });
   else if (e.k === 'fan') { SFX.oops(); hit('SELFIE!', p.x + 8, p.y + 84, e.was); V.snap = 0.55; tell('Stopped for a selfie.'); }
   else if (e.k === 'bird') { SFX.oops(); hit('BIRD!', p.x, p.y + 84, e.was); puff(p.x + 4, p.y + 38, 8, { c: '#eceaf2', v: 70, vy: 0, vu: 30, g: -40, l: 0.7 }); tell('Hit a bird.'); }
+  else if (e.k === 'miss') say('×' + e.was + ' LOST', p.x, p.y + 78, ROSE);
   else if (e.k === 'past') spark(e.x, 24, GOLD, 8);
   else if (e.k === 'usb') {
     SFX.usb(); spark(e.x, e.y, ROSE); V.say = V.say.filter(q => !q.plain); V.say.push({ s: '+' + e.pts, x: e.x, y: e.y + 12, c: ROSE, sc: 1, t: 0.3, plain: true }); V.pop = 0.18;
@@ -651,15 +656,18 @@ function drawPlay() {
   }
   for (const r of G.roofs) if (r.y > 40) drawRoof(L, r, X, night);
   for (const r of G.roofs) if (r.y < 40) drawRoof(L, r, X, night);
+  const warn = {};
   for (const e of G.ents) {
-    const sx = X(e.x); if (sx < -30 || sx > W + 30) continue;
+    const sx = X(e.x);
+    if (sx > W + 8 && sx < W + WARN && (e.t === 'bird' || e.mode === 'rush')) warn[e.t] = Math.round(e.t === 'bird' ? e.y : 30);
+    if (sx < -30 || sx > W + 30) continue;
     const ph = T * 4 + e.id;
     if (e.t === 'fan') {
       const F = FAN[e.look]; shadow(sx);
       const img = e.pic > 0 ? F.selfie : e.mode === 'stand' || (e.mode === 'rush' && !e.act) || e.done ? F.idle[Math.floor(ph / 2) % 2] : F.run[Math.floor(ph * (e.mode === 'rush' ? 2 : 1)) % RUN_N];
       big(img, sx - 16, gy - GROUND - 1, 1, true);
       if (e.pic > 0) cx.drawImage(CAM, sx - 12, gy - 68);
-      else if (e.mode === 'rush' && e.act && !e.done) cx.drawImage(BANG, sx - 2, gy - 52);
+      else if (e.mode === 'rush' && e.act && !e.done) big(BANG, sx - 2, gy - 58, 2);
     } else if (e.t === 'bird') {
       const b = BIRD[Math.floor(ph * 1.6) % 2]; cx.drawImage(b, sx - (b.width >> 1), gy - Math.round(e.y) - (b.height >> 1) - (e.done ? Math.round(Math.min(40, (T - (e.off = e.off || T)) * 90)) : 0));
     } else if (!e.got) {
@@ -667,6 +675,7 @@ function drawPlay() {
       cx.drawImage(img, sx - (img.width >> 1), gy - e.y - (img.height >> 1) + bob);
     }
   }
+  for (const k in warn) if (REDUCED || Math.floor(T * 8) % 3) { cx.fillStyle = INK; cx.fillRect(W - safe.r - 13, gy - warn[k] - 9, 10, 18); big(BANG, W - safe.r - 10, gy - warn[k] - 6, 2); }
   shadow(px, p.air ? 8 : 12, floorUnder(p.x, p.y));
   const py = gy - Math.round(p.y);
   if (!(p.safe > 0 && Math.floor(T * 14) % 2)) cx.drawImage(playerSprite(p, L.fit), px - 16, py - GROUND - 1);
@@ -679,7 +688,7 @@ function drawPlay() {
   cx.globalAlpha = 1;
   for (const q of V.say) {
     const w = textW(q.s, q.sc), x = Math.round(Math.max(6 + safe.l + w / 2, Math.min(W - 6 - safe.r - w / 2, X(q.x))) - w / 2), y = Math.max(safe.t + hudH + 10 + (q.under || 0), Math.round(gy - q.y - Math.min(16, q.t * 40)));
-    cx.globalAlpha = Math.min(1, (0.9 - q.t) * 5); if (!q.plain) { cx.fillStyle = INK; cx.fillRect(x - 3, y - 2, w + 6, 7 * q.sc + 4); } text(q.s, x, y, q.sc, q.c, 0, q.plain ? INK : null);
+    cx.globalAlpha = Math.min(1, (0.9 - q.t) * 5); if (!q.plain) { cx.fillStyle = INK; cx.fillRect(x - 3, y - 2, w + 6, 7 * q.sc + 4); } if (q.plain) for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) text(q.s, x + ox, y + oy, 1, INK, 0, null); text(q.s, x, y, q.sc, q.c, 0, null);
   }
   cx.globalAlpha = 1;
   drawFore(G.lvl, cam);
@@ -715,15 +724,15 @@ function drawHUD() {
   text('LEVEL ' + (G.lvl + 1), x0, by + 6, 1, '#c9b6e6'); text('DECADENCE', x0 + bw2, by + 6, 1, '#c9b6e6', 1); cx.globalAlpha = 1;
 }
 function drawTitle() {
-  const t = REDUCED ? 0 : T, cam = t * 40, px = Math.round(W * (W > 280 ? 0.2 : 0.52)), fx = px - 38 - Math.round(Math.sin(t * 1.3) * 5);
+  const t = REDUCED ? 0 : T, cam = t * 40, px = Math.round(W * (H < 260 ? 0.2 : 0.52)), fx = px - 38 - Math.round(Math.sin(t * 1.3) * 5);
   drawWorld(0, cam);
   shadow(px); cx.drawImage(LIT[0].run[Math.floor(t * 10) % RUN_N], px - 16, gy - GROUND - 1);
   shadow(fx); big(FAN[0].run[Math.floor(t * 8) % RUN_N], fx - 16, gy - GROUND - 1, 1, false);
   drawFore(0, cam);
   if (CARD) {
     const sc = W >= 300 ? 4 : 3, ty = Math.round(gy * 0.16), ly = ty + sc * 7 + 32, lx = Math.round(W / 2 - 52);
-    text('GRLS CRY', W / 2, ty, sc, CREAM, 0.5, '#7a2a55'); text('RUN TO SUNBAR', W / 2, ty + sc * 7 + 6, 2, CREAM, 0.5);
-    cx.drawImage(USB, lx + 2, ly - 2); text('GRAB THE USBS', lx + 20, ly + 2); cx.drawImage(DONUT, lx, ly + 15); text('DONUTS = PACE', lx + 20, ly + 17); cx.drawImage(CAM, lx + 3, ly + 30); text('JUMP THE SELFIES', lx + 20, ly + 33);
+    text('GRLS CRY', W / 2, ty, sc, CREAM, 0.5, '#7a2a55'); const rw = textW('RUN TO SUNBAR', 2); cx.fillStyle = INK; cx.fillRect(Math.round((W - rw) / 2) - 5, ty + sc * 7 + 3, rw + 10, 20); text('RUN TO SUNBAR', W / 2, ty + sc * 7 + 6, 2, CREAM, 0.5);
+    cx.drawImage(USB, lx + 2, ly - 2); text('GRAB THE USBS', lx + 20, ly + 2); cx.drawImage(DONUT, lx, ly + 15); text('DONUTS = SPEED', lx + 20, ly + 17); cx.drawImage(CAM, lx + 3, ly + 30); text('JUMP THE SELFIES', lx + 20, ly + 33);
   }
 }
 /* the part of the canvas the open menu leaves free */
@@ -743,12 +752,12 @@ function drawCard() {
 function drawEnd() {
   const a = free(), mx = Math.round(a.x + a.w / 2), t = REDUCED ? 1 : T;
   cx.fillStyle = '#0b0820'; cx.fillRect(0, 0, W, H);
-  if (G.over === 'lose') {
+  if (G.over !== 'win') {
     const floor = Math.round(a.y + a.h - 14), z = a.h > 150 && a.w > 150 ? 2 : 1;
     cx.save(); cx.translate(mx, floor); cx.scale(z, z); cx.translate(-mx, -floor);
     gy = floor; drawWorld(G.lvl, G.p.x - mx, nightOf());
     shadow(mx - 12); cx.drawImage(LIT[LEVELS[G.lvl].fit].stand, mx - 28, floor - GROUND - 1);
-    shadow(mx + 12); big(FAN[0].selfie, mx - 4, floor - GROUND - 1, 1, true); cx.drawImage(CAM, mx, floor - 68);
+    if (G.over === 'lose') { shadow(mx + 12); big(FAN[0].selfie, mx - 4, floor - GROUND - 1, 1, true); cx.drawImage(CAM, mx, floor - 68); }
     gy = base; cx.restore();
     return;
   }
@@ -756,8 +765,7 @@ function drawEnd() {
   const u = Math.max(1, Math.min(5, Math.floor(Math.min(a.w / 50, (a.h - 4) / 54)))), floor = Math.round(a.y + a.h);
   cx.fillStyle = '#1a0f33'; cx.fillRect(0, 0, W, floor);
   orbOn(cx, mx, floor - 27 * u, 22 * u, '#5a2620'); orbOn(cx, mx, floor - 27 * u, 18 * u, '#e8862f'); orbOn(cx, mx, floor - 27 * u, 14 * u, '#ffd35c');
-  const won = G.over === 'win';
-  if (won) {
+  {
     cx.save(); cx.globalCompositeOperation = 'lighter';
     const beam = (ox, ang, w, c) => { const len = floor * 1.4 + 80; cx.fillStyle = c; cx.beginPath(); cx.moveTo(ox - 0.5, 0); cx.lineTo(ox + 0.5, 0); cx.lineTo(ox + Math.sin(ang) * len + w, Math.cos(ang) * len); cx.lineTo(ox + Math.sin(ang) * len - w, Math.cos(ang) * len); cx.closePath(); cx.fill(); };
     for (const side of [-1, 1]) for (let k = 0; k < 7; k++) {
@@ -775,12 +783,12 @@ function drawEnd() {
     cx.fillStyle = '#a9a4b5'; cx.fillRect(tx + gx * u, ty - u, gw * u, u);
     cx.fillStyle = k === 1 ? PINK : '#3a3344'; cx.fillRect(tx + (gx + 2) * u, ty - 4 * u, (gw - 4) * u, u);
   });
-  if (won) cx.drawImage(USB, tx + 22 * u, ty - 4 * u - 12, USB.width * (u > 2 ? 2 : 1), USB.height * (u > 2 ? 2 : 1));
+  cx.drawImage(USB, tx + 22 * u, ty - 4 * u - 12, USB.width * (u > 2 ? 2 : 1), USB.height * (u > 2 ? 2 : 1));
   for (let i = 0; i < W / (7 * u) + 1; i++) {
-    const b = won ? Math.round(Math.abs(Math.sin(t * 5 + i * 1.7)) * 2) * u : 0, x = Math.round(i * 7 * u - 3 * u), y = floor - 5 * u - (i % 3) * u - b;
+    const b = Math.round(Math.abs(Math.sin(t * 5 + i * 1.7)) * 2) * u, x = Math.round(i * 7 * u - 3 * u), y = floor - 5 * u - (i % 3) * u - b;
     cx.fillStyle = i % 2 ? '#07051a' : '#0f0926';
     cx.fillRect(x, y, 6 * u, floor - y); cx.fillRect(x + u, y - u, 4 * u, u); cx.fillRect(x + 2 * u, y - 4 * u, 2 * u, 3 * u); cx.fillRect(x + 1.5 * u, y - 3.5 * u, 3 * u, 2 * u);
-    if (won) { cx.fillRect(x, y - 7 * u, u, 7 * u); cx.fillRect(x + 5 * u, y - (6 + i % 2) * u, u, 6 * u); }
+    cx.fillRect(x, y - 7 * u, u, 7 * u); cx.fillRect(x + 5 * u, y - (6 + i % 2) * u, u, 6 * u);
   }
 }
 
@@ -832,7 +840,7 @@ function target() {
 }
 function lead(post) {
   const run = document.querySelector('#s-end [data-do=run]'), send = $('e-send'), on = document.activeElement;
-  run.classList.toggle('go', !post); send.classList.toggle('go', post); run.toggleAttribute('data-first', !post); send.toggleAttribute('data-first', post);
+  send.classList.toggle('go', post); run.toggleAttribute('data-first', !post); send.toggleAttribute('data-first', post);
   if (post && on === run) land(send);
 }
 /* ---------- scoreboard ---------- */
@@ -962,7 +970,7 @@ function resize() {
   document.documentElement.style.setProperty('--u', U + 'px'); document.documentElement.style.setProperty('--s', S + 'px'); document.documentElement.classList.toggle('wide', H < 260);
   const cs = getComputedStyle($('safe')), n = k => Math.ceil((parseFloat(cs[k]) || 0) / S);
   safe = { t: n('paddingTop'), r: n('paddingRight'), b: n('paddingBottom'), l: n('paddingLeft') };
-  hudH = H < 260 ? 28 : 45; gy = base = H < 260 ? H - 32 - safe.b : Math.round(H * 0.7);
+  hudH = H < 260 ? 28 : 45; gy = base = H < 260 ? H - 32 - safe.b : Math.round(H * 0.72);
   pauseW = Math.ceil(Math.max(48, 18 * S) / S) - 4;
   for (const k in BG) delete BG[k];
   icons();
@@ -996,7 +1004,7 @@ else {
   else if (SAVED || Q.has('lvl')) start();
   else show('title', -1);
   const end = Q.get('end');
-  if (end) { start(); G.lvl = end === 'lose' ? 2 : 3; G.over = end; G.usb = end === 'nousb' ? 0 : 184; G.score = end === 'nousb' ? 600 : 6120; G.bonus = 600; G.tick = (SIM.CLOCK - (end === 'lose' ? 0 : 12)) * SIM.HZ; G.p.x = 1400; ranked = true; finish(); }
+  if (end) { start(); G.lvl = end === 'lose' ? 2 : 3; G.over = end; G.usb = end === 'nousb' ? 0 : 184; G.score = end === 'nousb' ? 600 : 6120; G.bonus = 600; G.tick = (SIM.CLOCK - (end === 'lose' ? 0 : 12)) * SIM.HZ; G.p.x = end === 'nousb' ? SIM.LEN[3] : 1400; ranked = true; finish(); }
   window.__gc = { get state() { return state; }, get G() { return G; }, get V() { return V; }, get W() { return W; }, get S() { return S; }, get paused() { return paused; }, get run() { return SIM.pack(runs); }, DUDE, FINAL, get au() { return { buf: AU.buf && AU.buf.duration, playing: !!AU.src, pos: AU.src ? (AU.pos + AU.ctx.currentTime - AU.t0) % LOOP : AU.pos, ctx: AU.ctx && AU.ctx.state }; } };
   requestAnimationFrame(frame);
 }
