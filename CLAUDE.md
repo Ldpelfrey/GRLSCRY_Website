@@ -281,7 +281,7 @@ it; a tap opens one full-screen product view. Keep it that short: no headline, n
   `--r` degrees), one set for desktop and one for phones. 7 or 8 pieces get `.more` (taller on phones), over 8 get `.many` (a plain
   grid). The names are in the image alts.
 - **Labels** (`tag`, `.sw-t`; Luke 2026-12-29: "Add a hover to show ones cropped and ones baby tee so people know what is what"):
-  the boxy reads "Cropped", both baby tees "Baby tee". They show on hover and keyboard focus; touch screens have no hover, so there
+  the boxy reads "Boxy" (he picked it over "Cropped" the same day: the baby tee is the shorter one), both baby tees "Baby tee". They show on hover and keyboard focus; touch screens have no hover, so there
   they always show under each tee.
 - **Product view:** one `<dialog class="pdv" id="shop-<sku>">` each. Opening adds `#shop-<sku>` to the address, so Back closes it and
   the address can be shared. Lenis and the page scroll stop while it is open.
