@@ -709,6 +709,8 @@
         <div class="fg"><label>Code <span style="color:var(--gray);font-weight:300">(shows in Stripe, e.g. TEE-M)</span></label>
           <input type="text" class="p-sku" placeholder="TEE" value="${esc(d.sku||'')}"></div>
       </div>
+      <div class="fg"><label>Label <span style="color:var(--gray);font-weight:300">(shows on hover, and under the tee on phones, e.g. Baby tee)</span></label>
+        <input type="text" class="p-tag" value="${esc(d.tag||'')}"></div>
       <div class="fg"><label>Blurb</label>
         <textarea class="p-blurb">${esc(d.blurb||'')}</textarea></div>
       <div class="fr">
@@ -756,7 +758,7 @@
     const pics = [[v('.p-img1'), v('.p-lb1')], [v('.p-img2'), v('.p-lb2')]].filter(x => x[0]);
     return {
       ...card._rest,
-      sku: v('.p-sku'), name: v('.p-name'), blurb: v('.p-blurb'),
+      sku: v('.p-sku'), name: v('.p-name'), tag: v('.p-tag'), blurb: v('.p-blurb'),
       price: v('.p-price'), shipping: v('.p-shipping'), ships_note: v('.p-ships'),
       sizes: splitList(v('.p-sizes')),
       images: pics.map(x => x[0]), image_labels: pics.map(x => x[1]),

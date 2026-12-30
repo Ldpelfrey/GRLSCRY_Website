@@ -580,7 +580,8 @@
       {
         "sku": "TEE",
         "name": "Boxy Tee",
-        "blurb": "Heavyweight loose fit. Front and back print.",
+        "tag": "Cropped",
+        "blurb": "Cropped loose fit, heavyweight. Front and back print.",
         "price": "35",
         "shipping": "6",
         "ships_note": "Made to order, ships in 2–3 weeks.",
@@ -625,7 +626,8 @@
       {
         "sku": "BABY-GG",
         "name": "Baby Tee, Good Girls",
-        "blurb": "Cropped fit, 200 gsm. Front and back print.",
+        "tag": "Baby tee",
+        "blurb": "200 gsm. Front and back print.",
         "price": "35",
         "shipping": "6",
         "ships_note": "Made to order, ships in 2–3 weeks.",
@@ -661,7 +663,8 @@
       {
         "sku": "BABY-BD",
         "name": "Baby Tee, But Daddy",
-        "blurb": "Cropped fit, 200 gsm. Front and back print.",
+        "tag": "Baby tee",
+        "blurb": "200 gsm. Front and back print.",
         "price": "35",
         "shipping": "6",
         "ships_note": "Made to order, ships in 2–3 weeks.",
