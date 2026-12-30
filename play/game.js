@@ -609,7 +609,7 @@ function react(e) {
   else if (e.k === 'land') puff(e.x - 2, e.y + 2, 9, { v: 100, vy: 8, vu: 22, l: 0.45, s: 3 });
   else if (e.k === 'fan') { SFX.oops(); hit('SELFIE!', p.x + 8, p.y + 84, e.was); V.snap = 0.55; tell('Stopped for a selfie.'); }
   else if (e.k === 'bird') { SFX.oops(); hit('BIRD!', p.x, p.y + 84, e.was); puff(p.x + 4, p.y + 38, 8, { c: '#eceaf2', v: 70, vy: 0, vu: 30, g: -40, l: 0.7 }); tell('Hit a bird.'); }
-  else if (e.k === 'miss') say('×' + e.was + ' LOST', p.x, p.y + 78, ROSE);
+  else if (e.k === 'miss') { V.say = V.say.filter(q => q.sc < 2); say('×' + e.was + ' LOST', p.x, p.y + 78, ROSE); }
   else if (e.k === 'past') spark(e.x, 24, GOLD, 8);
   else if (e.k === 'usb') {
     SFX.usb(); spark(e.x, e.y, ROSE); V.say = V.say.filter(q => !q.plain); V.say.push({ s: '+' + e.pts, x: e.x, y: e.y + 12, c: ROSE, sc: 1, t: 0.3, plain: true }); V.pop = 0.18;
