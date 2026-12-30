@@ -411,18 +411,34 @@ the booking form and admin publishing will fail locally, which is expected.
   `prefers-reduced-motion` that JS is skipped, so a CSS rule forces them visible.
   Don't remove it — without it, reduced-motion users see empty sections.
 
-## /play: "Run to Sunbar" game (MVP, 2026-11-24)
+## /play: "Run to Sunbar" game (rebuilt 2026-12-29; live version until Luke says publish = the 11-24 MVP)
 
-`play/index.html` + `play/game.js`: a one-thumb auto-runner on a canvas. No assets and no dependencies: every sprite,
-backdrop, the 5x7 font and the sounds are made in `game.js`. Luke's picks (2026-11-24): auto-run with tap to jump, a
-fangirl stops you for a selfie and costs clock time (no lives), full-colour 16-bit look, outfits taken from the site's
-photos. Three levels, one clock (`CLOCK`), a fit per level (`FITS`), the booth ending in the black tank + shades.
-- The page loads `game.js` as a file, so the site CSP (`script-src 'self'`) needs no new hash. Keep it free of inline script.
-- Checks: `?sheet=1` draws every sprite and the font; `?bot=1&ts=4` plays itself fast; `?lvl=3` starts at a level;
-  `?end=win|nousb|lose` jumps to an ending. `proto/game-lineup.png` is the outfit line-up next to its source photos.
+One-thumb auto-runner on a canvas, every sprite and sound made in code. Luke's rulings: auto-run with tap to jump; a fangirl stops
+you for a selfie and costs clock time (no lives); full-colour 16-bit look; outfits from his photos. 12-29: scoreboard + Decadence
+level; **every idea that isn't his needs a viral video beside it or it changes** (list, videos and what was dropped:
+`~/Client-Sites/grls-cry/GAME-DECISIONS-1229.md`). Dropped on that rule, so don't add back: countdown after a pause, close-call
+bonus, clean-level bonus, confetti, "TAP TO JUMP" signs in the world, muffled music, time pickups.
+
+| File | Holds |
+|---|---|
+| `play/sim.js` | The rules: levels (`PLAN`), jump, clock, points. No drawing. The page and the server both run it. Only `+ - * /` and `Math.sqrt`, so every browser gets the same score. |
+| `play/game.js` | Drawing, sound, menus, input (touch, mouse, keys, gamepad). |
+| `play/index.html` | Menus as real buttons and text. No inline script (CSP). |
+| `api/scores.js`, `api/_store.js` | The scoreboard. The browser sends its button presses, the server replays them through `sim.js` and scores the run itself; a score sent by the browser is ignored. |
+| `tools/play_dev.js` | Local server with real headers and an in-memory board: `node tools/play_dev.js`, then `http://127.0.0.1:8898/play/`. |
+| `tools/scores_test.js` | Scoreboard tests. |
+| `tools/play_font.py` | Rebuilds `play/pixel.woff2` after a letter in `GLY` changes. |
+
+- **Levels:** 1 warm-up, 2 birds (stay down for low ones, short hop under high ones), 3 the queue outside Sunbar, 4 Decadence (desert,
+  sunset to night, ledges two high). One 2:30 clock (`CLOCK`) for all four. Raise `VERSION` in `sim.js` when a published rule changes: the
+  server refuses runs from another version, and the version is in the board's key, so the scoreboard starts again empty.
+- **Storage:** `api/_store.js` uses Upstash REST when its two env vars exist, else the board reads "offline" and the game still works.
+  Key prefix `gcplay:`. Luke's one free database is shared with his other apps: never flush it.
+- **Checks:** `?lvl=4` starts at a level, `?end=win|nousb|lose` jumps to an ending, `?sheet=1` draws every sprite. Runs from these, or
+  with `?ts=`, can't be posted.
 - Music (Luke, 2026-11-24: "make a 16-bit version of EcstacyV8 ... and use it as the game's audio"): `play/run-loop.mp3`,
   a 48-bar chiptune loop made from the V8 set's own MIDI by `~/Track-Formula/chip16.py` (no vocal in it). One 16-bar
-  block per level: `AU.pos = level * BLOCK`. The file has 0.25 s of wrap-around on each side and the loop points sit
+  block per level (`AU.pos` in `go()`); level 4 shares level 3's block. The file has 0.25 s of wrap-around on each side and the loop points sit
   inside it, so the MP3 decoder's padding cannot open a gap. Luke cleared the loop to go public with the game on 2026-11-24
   ("ship it", after being told Ecstacy is unreleased and the parts are the TPS pack's MIDI), so `run-loop.mp3` is in git.
   That covers this loop only: the full track, its analysis and graphic stay local (`~/Track-Formula/CLAUDE.md`).
@@ -442,7 +458,7 @@ photos. Three levels, one clock (`CLOCK`), a fit per level (`FITS`), the booth e
   Luke's own phone). Only the X keeps him away, for 24 hours (Luke, 2026-11-25: "make the rule 24 hours"; localStorage `gc-invite-x`, a
   stored value more than a day ahead is an old 30-day one and is ignored). `/?invite=1` ignores that
   memory; `/?invite=stay` also holds him on screen. Sprite sheet = the game's own frames (`window.__gc.DUDE[FINAL]`) with a 1 px cream outline.
-- Open: the run kit is a guess (no photo of it on the site). The page is indexable and has a link-preview card
+- The run kit is drawn from his running photos (12-29). The page is indexable and has a link-preview card
   (`play/card.png`, the title art from `/play?card=1`).
 
 - Push `main` on its own. On 2026-11-24 `git push origin game game:main` sent one commit to two branches at once and
