@@ -37,7 +37,7 @@
   .x4 { font-size: calc(var(--u) * 32) !important; line-height: 1.1; }
   .pk { color: var(--pink); } .gd { color: var(--gold); } .lv { color: var(--lav); }
   .scr .plate { background: var(--ink); padding: calc(var(--u) * 3) calc(var(--u) * 5); }
-  .b { font: inherit; text-transform: inherit; color: var(--cream); background: #2a1848; border: 0; border-radius: 0; box-sizing: border-box; min-height: max(44px, calc(var(--u) * 20)); padding: calc(var(--u) * 3) calc(var(--u) * 7);
+  .b { font: inherit; text-transform: inherit; color: var(--cream); background: #2a1848; border: 0; border-radius: 0; box-sizing: border-box; min-width: 48px; min-height: max(44px, calc(var(--u) * 20)); padding: calc(var(--u) * 3) calc(var(--u) * 7);
        display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 var(--u) #5a3b8c, inset 0 calc(var(--u) * -2) #170d29; }
   .b.go { color: var(--ink); background: var(--cream); box-shadow: inset 0 var(--u) #fff, inset 0 calc(var(--u) * -2) #c9b48f; }
   .b:active { transform: translateY(var(--u)); }
@@ -60,6 +60,7 @@
   #s-board .panel { width: 100%; max-width: calc(var(--u) * 210); max-height: 100%; padding: calc(var(--u) * 8); }
   #b-list { width: 100%; } #b-list li { display: flex; gap: calc(var(--u) * 5); padding: calc(var(--u) * 1.5) calc(var(--u) * 4); line-height: 1; } #b-list li:nth-child(odd) { background: #1a1036; }
   #b-list li.me { background: var(--cream); color: var(--ink); } #b-list span:first-child { width: calc(var(--u) * 12); text-align: right; } #b-list span:nth-child(2) { flex: 1; text-align: left; } 
+  #s-end .row { gap: calc(var(--u) * 3); } #s-end .row .b { padding-left: calc(var(--u) * 4); padding-right: calc(var(--u) * 4); }
   #e-form { display: flex; gap: calc(var(--u) * 4); align-items: stretch; width: 100%; max-width: calc(var(--u) * 200); }
   #e-name { font: inherit; font-size: max(16px, calc(var(--u) * 8)); text-transform: uppercase; color: var(--ink); background: #fff8ea; border: 0; border-radius: 0; min-width: 0; flex: 1; padding: 0 calc(var(--u) * 5); min-height: max(44px, calc(var(--u) * 20)); box-sizing: border-box; -webkit-user-select: text; user-select: text; }
   #e-name::placeholder { color: #6a5a78; opacity: 1; }

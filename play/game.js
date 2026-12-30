@@ -293,7 +293,7 @@ const FINAL = FITS.length - 1;
 
 /* ---------- backdrops ---------- */
 const TILE = 512;
-let W = 200, H = 200, S = 2, gy = 150, base = 150, safe = { t: 0, r: 0, b: 0, l: 0 };      // gy = where the ground is drawn now, base = where it rests
+let W = 200, H = 200, S = 2, gy = 150, base = 150, hudH = 45, safe = { t: 0, r: 0, b: 0, l: 0 };      // gy = where the ground is drawn now, base = where it rests
 const BG = {};
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 function skyColor(L, t) { const n = L.sky.length - 1, f = Math.max(0, Math.min(0.9999, t)) * n, i = Math.floor(f); return mix(L.sky[i], L.sky[i + 1], f - i); }
@@ -306,6 +306,16 @@ function palm(g, x, base, h, c) {
     for (let i = 0; i <= 10; i++) g.fillRect(Math.round(tx + dx * i / 10), Math.round(ty + dy * i / 10 + (i / 10) ** 2 * 3), 2, 1);
 }
 const orbOn = (g, x, y, r, col) => { g.fillStyle = col; for (let j = -r; j <= r; j++) { const w = Math.round(Math.sqrt(r * r - j * j)); g.fillRect(x - w, y + j, w * 2, 1); } };
+function crescent(g, x, y, r, col) {      // disc minus a smaller disc up and to the right
+  const c = r - 2; g.fillStyle = col;
+  for (let j = -r; j <= r; j++) {
+    const w = Math.round(Math.sqrt(r * r - j * j)), k = j + 3;
+    if (Math.abs(k) > c) { g.fillRect(x - w, y + j, w * 2, 1); continue; }
+    const v = Math.round(Math.sqrt(c * c - k * k)), a = Math.min(x + w, x + 5 - v), b = x + 5 + v;
+    if (a > x - w) g.fillRect(x - w, y + j, a - x + w, 1);
+    if (b < x + w) g.fillRect(b, y + j, x + w - b, 1);
+  }
+}
 function skyOn(L) {      // banded, with a dithered row between bands
   const [c, g] = mk(W, base), steps = 18;
   for (let y = 0; y < base; y++) {
@@ -350,7 +360,7 @@ function buildBG(i) {
   let c = o.sky, g = c.getContext('2d');
   const orb = (x, y, r, col) => orbOn(g, x, y, r, col);
   if (L.sun) { orb(Math.round(W * 0.68), base - 44, 30, mix(L.sun, L.sky[4], 0.55)); orb(Math.round(W * 0.68), base - 44, 24, L.sun); }
-  if (L.moon) { orb(Math.round(W * 0.72), Math.round(base * 0.3), 11, L.moon); orb(Math.round(W * 0.72) + 5, Math.round(base * 0.3) - 3, 9, skyColor(L, 0.3)); }
+  if (L.moon) { crescent(g, Math.round(W * 0.72), Math.round(Math.max(hudH + 23 + safe.t, base * 0.3)), 11, L.moon); }
   // mountains
   [c, g] = mk(TILE, 80);
   const ridge = (col, base, a, p) => { g.fillStyle = col; for (let x = 0; x < TILE; x++) { const t = x / TILE * TAU, h = base + a * Math.sin(t * 2 + p) + a * 0.6 * Math.sin(t * 5 + p * 2) + a * 0.25 * Math.sin(t * 11 + p * 3); g.fillRect(x, 80 - Math.round(h), 1, Math.round(h)); } };
@@ -400,13 +410,13 @@ function buildBG(i) {
   return o;
 }
 function drawBar(L, bg, sx, t) {
-  const dy = gy - 120 < safe.t + 52 ? 28 : 0;      // short screen: the sign comes down onto the front of the building, clear of the clock
+  const dy = Math.max(0, Math.min(28, safe.t + hudH + 9 - (base - 120)));      // short screen: the sign comes down onto the front of the building, clear of the clock
   if (dy) { cx.drawImage(bg.bar, 0, 22, 230, 98, sx, gy - 98, 230, 98); cx.drawImage(bg.bar, 0, 0, 230, 22, sx, gy - 120 + dy, 230, 22); }
   else cx.drawImage(bg.bar, sx, gy - 120);
   text('SUNBAR', sx + 115, gy - 116 + dy, 2, CREAM, 0.5, '#7a2a55');
   const cols = [PINK, '#ffb36b', CREAM];
   cx.lineWidth = 1;
-  [[30, 62], [46, 80], [30, 98], [196, 70], [212, 88]].forEach(([x, y], k) => { cx.strokeStyle = cols[k % 3]; hexPath(cx, sx + x, gy - 120 + y, 10); cx.stroke(); });
+  [[14, 62], [30, 72], [14, 82], [196, 62], [212, 72]].forEach(([x, y], k) => { cx.strokeStyle = cols[k % 3]; hexPath(cx, sx + x, gy - 120 + y, 10); cx.stroke(); });
   // door
   cx.fillStyle = '#0c071a'; cx.fillRect(sx + 136, gy - 44, 30, 44);
   cx.fillStyle = '#ffb36b'; cx.fillRect(sx + 139, gy - 41, 24, 41);
@@ -429,9 +439,9 @@ function drawWorld(i, cam, night = 0) {
   if (L.desert) {
     const layer = fn => { fn(bg); if (night > 0) { cx.globalAlpha = night; fn(bg.night); cx.globalAlpha = 1; } };
     if (night > 0) { cx.globalAlpha = night; cx.drawImage(bg.night.sky, 0, 0); cx.globalAlpha = 1; }
-    const sx = Math.round(W * 0.66), sy = Math.round(base - 82 + night * 110);
+    const sx = Math.round(W * 0.66), sy = Math.round(Math.max(hudH + 42 + safe.t, base - 82) + night * 110);
     if (night < 0.9) { orbOn(cx, sx, sy, 31, mix(L.sky[3], L.sun, 0.45)); orbOn(cx, sx, sy, 24, L.sun); }
-    if (night > 0.35) { cx.globalAlpha = ease((night - 0.35) / 0.4); const my = Math.round(base * 0.3 + (1 - night) * 40), mx = Math.round(W * 0.74); orbOn(cx, mx, my, 11, '#f2e3c8'); orbOn(cx, mx + 5, my - 3, 9, skyColor(L.night, 0.3)); cx.globalAlpha = 1; }
+    if (night > 0.35) { cx.globalAlpha = ease((night - 0.35) / 0.4); const my = Math.round(Math.max(hudH + 23 + safe.t, base * 0.3) + (1 - night) * 40), mx = Math.round(W * 0.74); crescent(cx, mx, my, 11, '#f2e3c8'); cx.globalAlpha = 1; }
     layer(b => tile(b.dunes, 0.12, gy - 96)); layer(b => tile(b.near, 0.45, gy - 96));
   } else {
     tile(bg.mtn, 0.06, gy - 80 - 14);
@@ -473,7 +483,7 @@ function drawRoof(L, r, X, night, all) {
 }
 /* the gate at the end of Decadence: an arch, the stage light behind it */
 function drawGate(x, t) {
-  const top = gy - 104 < safe.t + 50 ? 84 : 104, c = '#f3b63f', hi = '#ffe7a1', lo = '#a86a1c';
+  const top = base - 104 < safe.t + hudH + 7 ? 84 : 104, c = '#f3b63f', hi = '#ffe7a1', lo = '#a86a1c';
   for (const px of [x - 44, x + 34]) { cx.fillStyle = lo; cx.fillRect(px, gy - top + 18, 12, top - 18); cx.fillStyle = c; cx.fillRect(px, gy - top + 18, 9, top - 18); cx.fillStyle = hi; cx.fillRect(px, gy - top + 18, 2, top - 18); }
   cx.fillStyle = lo; cx.fillRect(x - 50, gy - top, 102, 20); cx.fillStyle = c; cx.fillRect(x - 50, gy - top, 102, 18); cx.fillStyle = hi; cx.fillRect(x - 50, gy - top, 102, 2);
   text('DECADENCE', x + 1, gy - top + 6, 1, INK, 0.5, null);
@@ -594,7 +604,7 @@ function react(e) {
   else if (e.k === 'bird') { SFX.oops(); say('BIRD!', p.x, p.y + 76, ROSE); V.shake = REDUCED ? 0 : 0.2; puff(p.x + 4, p.y + 38, 8, { c: '#eceaf2', v: 70, vy: 0, vu: 30, g: -40, l: 0.7 }); tell('Hit a bird.'); }
   else if (e.k === 'past') spark(e.x, 24, GOLD, 8);
   else if (e.k === 'usb') {
-    SFX.usb(); spark(e.x, e.y, ROSE); say('+' + e.pts, e.x, e.y + 8, ROSE); V.pop = 0.18;
+    SFX.usb(); spark(e.x, e.y, ROSE); V.say = V.say.filter(q => !q.plain); V.say.push({ s: '+' + e.pts, x: e.x, y: e.y + 12, c: ROSE, sc: 1, t: 0.3, plain: true }); V.pop = 0.18;
     if (e.up) say('×' + e.up, p.x, p.y + 60, GOLD, 2);
   } else if (e.k === 'donut') { SFX.donut(); say('REFUEL', p.x, p.y + 48, GOLD); spark(e.x, e.y, GOLD, 8); }
   else if (e.k === 'phones') { SFX.donut(); say('HEADPHONES ON', p.x, p.y + 52, '#8fe9ff'); spark(e.x, e.y, '#8fe9ff', 12); tell('Headphones on. Run through the fans.'); }
@@ -665,8 +675,8 @@ function drawPlay() {
   }
   cx.globalAlpha = 1;
   for (const q of V.say) {
-    const w = textW(q.s, q.sc), x = Math.round(Math.max(6 + w / 2, X(q.x)) - w / 2), y = Math.round(gy - q.y - Math.min(16, q.t * 40));
-    cx.globalAlpha = Math.min(1, (0.9 - q.t) * 5); cx.fillStyle = INK; cx.fillRect(x - 3, y - 2, w + 6, 7 * q.sc + 4); text(q.s, x, y, q.sc, q.c, 0, null);
+    const w = textW(q.s, q.sc), x = Math.round(Math.max(6 + safe.l + w / 2, Math.min(W - 6 - safe.r - w / 2, X(q.x))) - w / 2), y = Math.max(safe.t + hudH + 10, Math.round(gy - q.y - Math.min(16, q.t * 40)));
+    cx.globalAlpha = Math.min(1, (0.9 - q.t) * 5); if (!q.plain) { cx.fillStyle = INK; cx.fillRect(x - 3, y - 2, w + 6, 7 * q.sc + 4); } text(q.s, x, y, q.sc, q.c, 0, q.plain ? INK : null);
   }
   cx.globalAlpha = 1;
   drawFore(G.lvl, cam);
@@ -677,7 +687,7 @@ function drawPlay() {
 }
 function drawHUD() {
   const p = G.p, x0 = 6 + safe.l, y0 = 6 + safe.t, left = SIM.secondsLeft(G), low = left < 10, rx = W - 6 - safe.r - pauseW - 4, blink = REDUCED || Math.floor(T * 2.5) % 2;
-  cx.fillStyle = 'rgba(11,8,32,.62)'; cx.fillRect(0, 0, W, y0 + 45);
+  cx.fillStyle = 'rgba(11,8,32,.62)'; cx.fillRect(0, 0, W, y0 + hudH); 
   text('SET IN', x0, y0, 1, '#c9b6e6');
   text(fmt(left), x0, y0 + 10, 2, low && blink ? '#ff7a86' : CREAM);
   // pace
@@ -692,13 +702,14 @@ function drawHUD() {
   const m = SIM.mult(G), full = m === SIM.MAX_MULT, n = full ? SIM.STREAK : G.streak % SIM.STREAK;
   for (let i = 0; i < SIM.STREAK; i++) { cx.fillStyle = i < n ? (full ? GOLD : PINK) : '#4a3478'; cx.fillRect(rx - SIM.STREAK * 4 + i * 4 + 1, y0 + 1, 3, 5); }
   text('×' + m, rx - SIM.STREAK * 4 - 3, y0, 1, full ? GOLD : CREAM, 1);
-  // route
-  const by = y0 + 29, bw2 = W - x0 - 6 - safe.r, at = v => x0 + Math.round(bw2 * v), done = SIM.progress(G);
+  // route: under the score on a tall screen; along the foot of a wide one, where it clears off while the view lifts
+  if (hudH < 45) { cx.globalAlpha = Math.max(0, 1 - V.cam / 14); if (V.cam > 13) { cx.globalAlpha = 1; return; } cx.fillStyle = 'rgba(11,8,32,.62)'; cx.fillRect(0, base + 13, W, H); }
+  const by = hudH < 45 ? base + 18 : y0 + 29, bw2 = W - x0 - 6 - safe.r, at = v => x0 + Math.round(bw2 * v), done = SIM.progress(G);
   cx.fillStyle = INK; cx.fillRect(x0 - 1, by - 1, bw2 + 2, 4); cx.fillStyle = '#4a3478'; cx.fillRect(x0, by, bw2, 2);
   cx.fillStyle = PINK; cx.fillRect(x0, by, at(done) - x0, 2);
   let acc = 0; SIM.LEN.forEach((l, i) => { acc += l; if (i < SIM.LEN.length - 1) { cx.fillStyle = CREAM; cx.fillRect(at(acc / SIM.TOTAL), by - 1, 1, 4); } if (i === 2) text('SUNBAR', at(acc / SIM.TOTAL), by + 6, 1, '#c9b6e6', 1); });
   cx.fillStyle = CREAM; cx.fillRect(at(done) - 1, by - 2, 3, 6);
-  text('LEVEL ' + (G.lvl + 1), x0, by + 6, 1, '#c9b6e6'); text('DECADENCE', x0 + bw2, by + 6, 1, '#c9b6e6', 1);
+  text('LEVEL ' + (G.lvl + 1), x0, by + 6, 1, '#c9b6e6'); text('DECADENCE', x0 + bw2, by + 6, 1, '#c9b6e6', 1); cx.globalAlpha = 1;
 }
 function drawTitle() {
   const t = REDUCED ? 0 : T, cam = t * 40, px = Math.round(W * (W > 280 ? 0.2 : 0.52)), fx = px - 38 - Math.round(Math.sin(t * 1.3) * 5);
@@ -720,7 +731,7 @@ function free() {
 function drawCard() {
   const L = LEVELS[G.lvl], bg = BG[G.lvl] || (BG[G.lvl] = buildBG(G.lvl)), a = free();
   cx.fillStyle = INK; cx.fillRect(0, 0, W, H);
-  cx.globalAlpha = 0.6; cx.drawImage(bg.sky, 0, 0, W, base); cx.globalAlpha = 1;
+  cx.globalAlpha = 0.6; cx.drawImage(bg.sky, 0, 0, W, Math.max(base, a.y + a.h)); cx.globalAlpha = 1;
   const sc = Math.max(1, Math.min(6, Math.floor(Math.min(a.w / CW, (a.h - 8) / CH)))), x = Math.round(a.x + a.w / 2), y = Math.round(a.y + a.h - 6 - CH * sc), swapped = endT > 0.5;
   cx.fillStyle = 'rgba(11,8,32,.55)'; cx.fillRect(x - 9 * sc, y + 38 * sc, 18 * sc, 2 * sc);
   big((G.lvl > 1 ? LIT : DUDE)[swapped ? L.fit : prevFit].stand, x - CW * sc / 2, y, sc);
@@ -789,7 +800,9 @@ function card() {
   prevFit = LEVELS[G.lvl - 1].fit;
   show('card', 500); tell('Level ' + (G.lvl + 1) + ', ' + L.n + '. Score ' + num(G.score) + '.');
 }
+let posted = false;
 function ending(old) {
+  posted = false;
   const w = G.over, left = Math.floor(SIM.secondsLeft(G)), line = [];
   $('e-head').textContent = w === 'win' ? 'You made it' : w === 'lose' ? 'Late.' : 'No USB.';
   $('e-sub').textContent = w === 'win' ? 'Set time. Decadence is yours.' : w === 'lose' ? 'Set time came and went.' : 'Your music didn\'t make it.';
@@ -828,7 +841,7 @@ async function send(ev) {
   let r = null, d = {};
   try { r = await fetch('/api/scores', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, v: SIM.VERSION, run: SIM.pack(runs) }) }); d = await r.json(); } catch (e) {}
   if (state !== 'end') return;
-  if (r && r.ok) { try { localStorage.setItem('gc-name', name); } catch (e) {} top10 = d.top; board({ name, rank: d.rank, total: d.total }); tell('Posted. You are number ' + d.rank + ' of ' + d.total + '.'); return; }
+  if (r && r.ok) { posted = true; try { localStorage.setItem('gc-name', name); } catch (e) {} top10 = d.top; board({ name, rank: d.rank, total: d.total }); tell('Posted. You are number ' + d.rank + ' of ' + d.total + '.'); return; }
   msg.textContent = d.error || 'The scoreboard is offline. Try again in a minute.'; $('e-send').disabled = false;
   if (r && r.status === 422) el.focus();
 }
@@ -850,7 +863,7 @@ function frame(now) {
       V.fx = V.fx.filter(f => f.t < f.l); for (const q of V.say) q.t += dt; V.say = V.say.filter(q => q.t < 0.9);
       V.pop = Math.max(0, V.pop - dt); V.shake = Math.max(0, V.shake - dt); V.flash = Math.max(0, V.flash - dt);
       if (V.snap > 0) { V.snap -= dt; if (V.snap <= 0) { SFX.snap(); if (!REDUCED) V.flash = 0.1; } }
-      const want = Math.max(0, Math.min(90, p.y + 62 - (base - 52 - safe.t))); V.cam += (want - V.cam) * Math.min(1, dt * 9);
+      const want = Math.max(0, Math.min(90, p.y + 48 - (base - hudH - 7 - safe.t))); V.cam += (want - V.cam) * Math.min(1, dt * 9);
     } else if (state === 'card' && SAVED && endT > 1.1) go();
   }
   musicSync();
@@ -908,7 +921,7 @@ function gamepad() {
 }
 function sound() { setSound(!AU.on); label(); }
 function label() { for (const b of document.querySelectorAll('.snd')) b.textContent = 'Sound ' + (AU.on ? 'on' : 'off'); }
-function back() { if (G && G.over) { state = 'end'; $('e-form').hidden = true; $('e-msg').textContent = ''; show('end'); } else { state = 'title'; show('title'); } }
+function back() { if (G && G.over) { state = 'end'; $('e-form').hidden = posted || !ranked || !G.score; $('e-msg').textContent = ''; show('end'); } else { state = 'title'; show('title'); } }
 for (const b of document.querySelectorAll('[data-do]')) b.addEventListener('click', () => { audioInit(); ({ run: start, next: go, resume: () => pause(false), pause: () => pause(true), sound, board: () => board(), back })[b.dataset.do](); });
 $('s-card').addEventListener('click', e => { if (!e.target.closest('button') && state === 'card') go(); });
 $('e-form').addEventListener('submit', send);
@@ -923,10 +936,10 @@ function resize() {
   U = Math.max(1, Math.floor(Math.min(S, vh / 186, vw / 214) * d) / d);
   W = Math.ceil(vw / S); H = Math.ceil(vh / S);
   cv.width = W; cv.height = H; cv.style.width = W * S + 'px'; cv.style.height = H * S + 'px';
-  gy = base = H < 260 ? H - 30 : Math.round(H * 0.66);
   document.documentElement.style.setProperty('--u', U + 'px'); document.documentElement.style.setProperty('--s', S + 'px'); document.documentElement.classList.toggle('wide', H < 260);
   const cs = getComputedStyle($('safe')), n = k => Math.ceil((parseFloat(cs[k]) || 0) / S);
   safe = { t: n('paddingTop'), r: n('paddingRight'), b: n('paddingBottom'), l: n('paddingLeft') };
+  hudH = H < 260 ? 28 : 45; gy = base = H < 260 ? H - 32 - safe.b : Math.round(H * 0.66);
   pauseW = Math.ceil(Math.max(48, 18 * S) / S) - 4;
   for (const k in BG) delete BG[k];
   icons();
